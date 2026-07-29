@@ -1,0 +1,1 @@
+[Repository](https://github.com/cataseven/Statistics-Graph-Chart-Card) · [Latest release](https://github.com/cataseven/Statistics-Graph-Chart-Card/releases/latest) · [Issues](https://github.com/cataseven/Statistics-Graph-Chart-Card/issues)
