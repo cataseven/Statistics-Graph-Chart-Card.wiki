@@ -1,7 +1,6 @@
 # Statistics Graph Chart Card
 
-This wiki was originally written by [@andyblac](https://github.com/andyblac) and is maintained here with his permission.
-Contributions are welcome — anyone with a GitHub account can edit these pages directly.
+This wiki was originally written by [@andyblac](https://github.com/andyblac) and is maintained here with his permission. Thanks him for his great contribution.
 
 A feature-rich custom card for [Home Assistant](https://www.home-assistant.io/) that combines a time-series graph with live state rows in a single card. It has no external dependencies and can be configured through either the visual editor or YAML.
 
