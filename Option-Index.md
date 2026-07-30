@@ -104,6 +104,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 
 | Option | Scope | Section | Type | Default |
 |---|---|---|---|---|
+| [`fill_opacity`](Entity-Settings#option-fill_opacity) | Entity | [Colors](Entity-Settings#colors) | number | `0.4` |
 | [`fixed_value`](Entity-Settings#option-fixed_value) | Entity | [Advanced](Entity-Settings#advanced) | boolean | `false` |
 | [`forecast_horizon`](Entity-Settings#option-forecast_horizon) | Entity | [Advanced](Entity-Settings#advanced) | number | `null` |
 
