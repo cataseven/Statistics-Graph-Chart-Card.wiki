@@ -477,6 +477,7 @@ Since **v3.32** the visual editor also hides options per chart mode, down to the
 | Period compare | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Annotations | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Zoom brush | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Drill down | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Scroll | ✅ | ✅ | — | — | — | — | — | — | — | — | — | — | — | — |
 | Sparkline | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Range Band | ✅ | — | — | — | — | — | — | — | — | — | Arc = range | Box = spread | — | — |

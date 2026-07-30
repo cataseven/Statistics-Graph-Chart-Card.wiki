@@ -62,7 +62,7 @@ In this setup:
 
 1. You hover over Card A — the card shares the hovered moment (the timestamp) with the rest of the page
 2. Every other card with Tooltip Sync enabled listens for it
-3. If the group matches (or either card has no group), the receiving card moves its own crosshair and tooltip to that same moment
+3. If the group matches exactly, the receiving card moves its own crosshair and tooltip to that same moment. An empty group is a group in its own right: ungrouped cards sync only with other ungrouped cards, and never with a named group
 4. When you move the mouse away, all synced tooltips clear together
 
 Cards with different `hours_to_show` ranges still sync correctly — the shared language is the **timestamp**, not the pixel position. A card showing 24H and a card showing 7D will both jump to 2:35 PM if that's where your mouse is.
@@ -111,12 +111,16 @@ In this setup, brush-zooming Card 1 zooms Card 2 to the same window — Card 3 k
 
 1. You brush-zoom on Card A — once the zoom completes, the start and end of the new window are shared with the rest of the page
 2. Every other card with Zoom Sync enabled listens for it
-3. If the group matches (or either card has no group), the receiving card adopts the same time window
+3. If the group matches exactly, the receiving card adopts the same time window. An empty group is a group in its own right: ungrouped cards sync only with other ungrouped cards, and never with a named group
 4. Resetting the zoom on any synced card clears the zoom on every card in the group
 
 The time window is shared in real time (timestamps, not pixels) so cards with different `hours_to_show` or `points_per_hour` still land on exactly the same zoomed range.
 
 Pinch zoom *(new in v3.25)* participates too — the pinched window is broadcast **once at gesture end**, not continuously while the fingers move. And since double-click / double-tap now steps **back one zoom level at a time** (see [Brush Zoom → Zoom History](Zoom-Export-and-Tools#-brush-zoom)), each step is broadcast as well, so every card in the group walks back through the levels together.
+
+[Drill Down](Zoom-Export-and-Tools#-drill-down) *(new in v3.33)* rides the same channel: every drill step and every step back out broadcasts its window, so the group stays on the same period. The receiving cards narrow to that window from the data they already hold — the finer refetch happens on the card you clicked, so set `drill_down: true` on each card you want to fetch detail rather than just follow along.
+
+A date picker or interval picker change arriving from another card — through [`date_picker_group`](General-Settings#option-date_picker_group) or [`interval_picker_group`](General-Settings#option-interval_picker_group) — also clears any drill levels on the receiving card, so a synced period change never leaves a partner card stuck inside an old drilled slice.
 
 ### Combining with Tooltip and Scroll Sync
 

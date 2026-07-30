@@ -70,6 +70,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`data_time_field`](Entity-Settings#option-data_time_field) | Entity | [Advanced](Entity-Settings#advanced) | string | `"start_time"` |
 | [`data_time_unit`](Entity-Settings#option-data_time_unit) | Entity | [Advanced](Entity-Settings#advanced) | string | `"iso"` |
 | [`data_time_year`](Entity-Settings#option-data_time_year) | Entity | [Advanced](Entity-Settings#advanced) | number | `null` |
+| [`drill_down`](General-Settings#option-drill_down) | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
 | [`data_value_expression`](Entity-Settings#option-data_value_expression) | Entity | [Advanced](Entity-Settings#advanced) | string | `null` |
 | [`data_value_field`](Entity-Settings#option-data_value_field) | Entity | [Advanced](Entity-Settings#advanced) | string | `"price_per_kwh"` |
 | [`data_vars`](Entity-Settings#option-data_vars) | Entity | [Advanced](Entity-Settings#advanced) | map | `null` |

@@ -3,6 +3,7 @@
 ## Jump to
 
 - [🔍 Brush Zoom](#-brush-zoom)
+- [🔽 Drill Down](#-drill-down)
 - [📥 PNG / CSV Export](#-png--csv-export)
 - [📌 Annotations](#-annotations)
 - [🙈 Auto Hide Entities](#-auto-hide-entities)
@@ -19,7 +20,7 @@ Click and drag on any Timeline mode graph to zoom into a specific time range. No
 
 1. **Click and drag** horizontally — a blue selection overlay appears with formatted timestamps at both edges
 2. **Release** — the graph zooms into the selected range, recalculating Y axis, grid, statistics (Min/Avg/Max), extrema labels, and legend values
-3. **Step back / reset** — double-click the graph to step back one zoom level (see [Zoom History](#zoom-history-new-in-v325)), or click the **"Reset zoom"** button in the top-right corner to restore the full window in one go
+3. **Step back** — double-click the graph (double-tap on mobile) to step back one zoom level (see [Zoom History](#zoom-history-new-in-v325)). Keep double-clicking to unwind every level and return to the full window
 
 **Key details:**
 
@@ -51,7 +52,7 @@ Every committed zoom — a released brush selection or a finished pinch — push
 - With an empty stack, double-click shows the full window
 - The stack resets whenever the data window itself refreshes — date/interval picker changes, the live window sliding forward, or a polling refresh
 
-> **Changed in v3.25:** double-click used to reset the zoom completely in one go. It now steps back level by level, so you can retrace a deep drill-down. The **"Reset zoom"** button still restores the full window in a single click.
+> **Changed in v3.25:** double-click used to reset the zoom completely in one go. It now steps back one level at a time, so you can retrace a deep zoom instead of losing it all at once. Double-click repeatedly to unwind every level.
 
 No new YAML options — pinch zoom and zoom history are part of the standard brush zoom behavior.
 
@@ -70,6 +71,41 @@ On phones and tablets, touch gestures separate tooltip exploration from brush zo
 | **Lift finger** | Tooltip and highlights clear |
 
 Holding still for 600ms prepares zoom but does not activate it — zoom only starts when the finger moves. This prevents the tooltip from disappearing while exploring a single data point.
+
+</details>
+
+<details>
+<summary><strong>🔽 Drill Down</strong> <em>(new in v3.33)</em></summary>
+<a id="-drill-down"></a>
+
+Brush zoom magnifies the points you already have. **Drill down** goes and gets more: click a single bucket and the card reloads the chart for just that period, re-reading history at the finer resolution that shorter window allows.
+
+```yaml
+type: custom:statistics-graph-chart-card
+drill_down: true
+entities:
+  - entity: sensor.power
+```
+
+### How it works
+
+1. **Click a bucket** — a single click on the graph, no dragging. The card takes the period under the cursor and makes it the whole chart
+2. **Keep going** — click again inside the new view to go one level deeper
+3. **Step back** — double-click steps out one level at a time, the same gesture that unwinds a brush zoom
+
+**Key details:**
+
+- **This refetches** — unlike zooming, the card re-reads history for the narrower window, so it shows detail that was never in the original chart. Expect a brief load, not an instant redraw
+- **Requires Brush Zooming** — drill down shares the click handler with the brush. With `brush_zoom: false` the toggle stays visible in the editor but clicking does nothing
+- **One-minute floor** — a bucket shorter than a minute will not drill further
+- **Already a single bucket** — clicking a bucket that fills the view does nothing, and clicking empty space does nothing
+- **20 levels** — the way back holds 20 steps; deeper than that and the oldest step is dropped
+- **Picking a new period resets it** — any date picker change (mode buttons, arrows, presets, a calendar day, *Now*) or interval picker change drops every drill level and returns you to that period. A synced change arriving from another card does the same. You never end up looking at a drilled slice of a range you have since moved away from
+- **Timeline only**, off by default. The toggle sits next to **Brush Zooming** in the editor's Overlay tab
+
+> **Sharing the double-click:** if you brush-zoomed after drilling, double-click unwinds the brush zoom levels first, then starts stepping out of the drill levels.
+
+With [Zoom Sync](Multi-Card-Sync#-zoom-sync) on, each drill step broadcasts its window to the other cards in the group, which follow along by narrowing to the same range.
 
 </details>
 
