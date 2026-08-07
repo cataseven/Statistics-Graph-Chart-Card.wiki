@@ -244,6 +244,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`show_fill`](Entity-Settings#option-show_fill) | Entity | [Graph](Entity-Settings#graph) | boolean | `true` |
 | [`show_full_period`](General-Settings#option-show_full_period) | General Settings | [Calendar](General-Settings#calendar) | boolean | `false` |
 | [`show_graph`](Entity-Settings#option-show_graph) | Entity | [Graph](Entity-Settings#graph) | boolean | `true` |
+| [`show_cell_values`](General-Settings#option-show_cell_values) | General Settings | [Chart](General-Settings#chart) | boolean | `true` |
 | [`show_grid`](General-Settings#option-show_grid) | General Settings | [Chart](General-Settings#chart) | boolean | `true` |
 | [`show_group_by_picker`](General-Settings#option-show_group_by_picker) | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
 | [`show_in_legend`](Entity-Settings#option-show_in_legend) | Entity | [State Row](Entity-Settings#state-row) | boolean | `false` |
@@ -327,6 +328,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`x_axis_color`](General-Settings#option-x_axis_color) | General Settings | [X Axis](General-Settings#x-axis) | string | `null` |
 | [`x_axis_date_color`](General-Settings#option-x_axis_date_color) | General Settings | [X Axis](General-Settings#x-axis) | string | `null` |
 | [`x_axis_font_opacity`](General-Settings#option-x_axis_font_opacity) | General Settings | [X Axis](General-Settings#x-axis) | number | `null` |
+| [`x_axis_datetime_format`](General-Settings#option-x_axis_datetime_format) | General Settings | [X Axis](General-Settings#x-axis) | string | `null` |
 | [`x_axis_font_size`](General-Settings#option-x_axis_font_size) | General Settings | [X Axis](General-Settings#x-axis) | number | `null` |
 | [`x_axis_interval`](General-Settings#option-x_axis_interval) | General Settings | [X Axis](General-Settings#x-axis) | string | `null` |
 | [`x_grid_color`](General-Settings#option-x_grid_color) | General Settings | [X Axis](General-Settings#x-axis) | string | `null` |

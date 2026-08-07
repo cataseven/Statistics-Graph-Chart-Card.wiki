@@ -7,23 +7,55 @@
 
 The card ships with a full visual editor — no YAML required. Every option in this documentation is reachable from the Lovelace UI. Changes apply immediately without a page reload.
 
+Since **v3.34** the editor is organized into three top-level panels, with a **search box** above them:
 
-### General Settings — Six Tabs
+| Panel | What lives there |
+|-------|------------------|
+| **Chart Settings** | Everything about the chart itself — Chart Mode plus five tabs (Chart, Overlay, X Axis, Y Axis, Calendar) |
+| **Card Settings** | Everything about the card around the chart — Header & Icon, Card Styling, Localization |
+| **Entities** | One expandable card per series, each with six tabs |
 
-The General Settings panel is divided into six tabs to reduce clutter:
+![Editor overview](wiki-images/editor-overview.png)
+
+Each tab button shows a small **badge with the number of options you have changed** in it, so you can see at a glance where your configuration lives.
+
+### 🔍 Search
+
+The search box at the top filters every setting live — type `opacity` or `border` and only the matching fields stay visible, with their panels and sections opened for you. Matching covers field labels **and** the ⓘ tooltip texts, so describing what you want (`decimals`, `stack`, `blur`…) usually finds it.
+
+Entity settings are included: entity cards with a match open up showing just the hits, and typing an entity's **name** (as shown in its header) reveals that entity's full settings. Options that don't apply to the current chart mode never appear in results, and clearing the search puts every panel, tab and entity card back exactly the way it was.
+
+### Chart Settings — Five Tabs
+
+**Chart Mode** sits pinned at the top of the panel — always visible, no matter which tab you're on. Below it, five tabs:
+
+![Chart Settings panel](wiki-images/general-settings.png)
 
 | Tab | Contents |
 |-----|----------|
-| [**Chart**](General-Settings#chart) | Chart mode, graph data (hours to show, points/hour, group by, update interval, visible window, scroll mode) and the visual options (grid, animate, stacked, sparkline, auto scale + custom scale rules, compact legend, auto hide, export button…) |
-| [**Card**](General-Settings#card) | Header (title, size, alignment, color), icon (MDI or image, position, size), card styling (height, background, border, radius, padding, background image + blur) and localization (card language, time zone) |
+| [**Chart**](General-Settings#chart) | Graph data (hours to show, points/hour, group by, update interval, visible window, scroll mode) and the visual options (grid, animate, stacked, sparkline, auto scale + custom scale rules, compact legend, auto hide, export button…) |
 | [**Overlay**](General-Settings#overlay) | On-card overlays: interval picker, attribute list, tooltip / zoom / scroll sync, energy date sync, battery icon, tooltip settings and annotations |
 | [**X Axis**](General-Settings#x-axis) | Labels (date format, font size, opacity, X axis interval), visibility and grid style |
 | [**Y Axis**](General-Settings#y-axis) | Labels (custom axis text, ticks, decimals, font), visibility (Y and Y2, logarithmic), grid style and bounds (min range, lower/upper bounds) |
 | [**Calendar**](General-Settings#calendar) | Date navigation (the built-in date picker: modes, position, sync group, presets) and the time window (graph start, show full period) |
 
+### Card Settings — Three Tabs
+
+The card around the chart is configured in its own top-level panel:
+
+| Tab | Contents |
+|-----|----------|
+| [**Header & Icon**](General-Settings#card) | Header (title, size, alignment, color) and icon (MDI or image, position, size) |
+| [**Card Styling**](General-Settings#card) | Height, background, border, radius, padding, shadow, background image + blur |
+| [**Localization**](General-Settings#card) | Card language and time zone |
+
+In YAML nothing moved — every option keeps its name; only the editor's layout changed in v3.34.
+
 Tabs that don't apply to the current chart mode are hidden entirely (see [Dynamic Editor Behavior](#-dynamic-editor-behavior)), and settings that depend on a toggle are automatically dimmed while the parent is off — for example, Sync Group is disabled when Tooltip Sync is off.
 
 ### Entity Configuration — Six Tabs
+
+![Entities panel](wiki-images/entity-settings.png)
 
 Each entity panel has six tabs in a 3×2 grid:
 
@@ -57,19 +89,19 @@ The visual editor adapts in real time based on the current configuration. Option
 
 The rule for hiding is deliberately conservative: an option is hidden only where it provably has no effect. Anything that reaches the shared data pipeline, the legend, the state row or the tooltip counts as in use and stays visible everywhere — which is why `break_on_null`, `points_per_hour`, `invert` and the colour thresholds show in every mode even though they are not all "drawing" options.
 
-#### Chart Mode → General Settings
+#### Chart Mode → Chart Settings
 
-Changing the Chart Mode dropdown instantly reconfigures the entire editor. The card-level settings are organized into six tabs (**Chart**, **Card**, **Overlay**, **X Axis**, **Y Axis**, **Calendar**) — irrelevant tabs disappear entirely based on the chart mode.
+Changing the Chart Mode dropdown instantly reconfigures the entire editor. Chart Settings has five tabs (**Chart**, **Overlay**, **X Axis**, **Y Axis**, **Calendar**) — irrelevant tabs disappear entirely based on the chart mode. The **Card Settings** panel is mode-independent and stays as it is (except in sparkline mode, below).
 
 | When Chart Mode is… | Visible tabs | What's hidden inside |
 |---|---|---|
-| **Timeline** | All six tabs | Nothing — full editor |
-| **Scatter** | Chart, Card, Overlay, X Axis, Y Axis, Calendar | Stacked / Sparkline / Animate / Auto Scale (+ Custom Scale Rules) / Visible Window + Scroll Mode / Extended Window hidden in Chart. In X Axis the label options stay (X Label Size / Opacity / Color) — what goes is X Ticks, Date Label Color, X Axis Interval, Bar Spacing and the whole Grid block; in Y Axis the bounds, the Y2-Axis and Y Ticks toggles, Round Ticks, the grid block, Y Axis Format (number format) and Logarithmic go — the label, tick-count, decimals and tick-format options stay. |
-| **Pie / Ranking / Polar Area / Radial Bar / Radar** | Chart, Card, Overlay, Calendar | X Axis and Y Axis tabs gone. Chart keeps only the mode-relevant blocks (Pie block for pie, Ranking's Min Value, …). Overlay keeps the interval picker, attribute list, points/hour picker, group-by picker, tooltip and battery blocks. |
-| **Gauge / Box Plot / Waterfall / Histogram** | Chart, Card, Overlay, Calendar | X Axis and Y Axis tabs gone — these modes read no axis settings at all. Gauge adds its own block in Chart; Histogram its Bins; Waterfall its Total. |
-| **Heatmap / Calendar** | All six tabs | The Y Axis tab keeps only the label and format options — bounds, ticks, grid, number format and Logarithmic go. |
-| **State Timeline** | Chart, Card, Overlay, X Axis, Calendar | Y Axis tab gone (no Y values). The X Axis tab shows label options only — size, opacity, color, and date color. |
-| **Sparkline mode** | Chart, Card | Everything else gone — sparkline is chrome-free. Inside Card, only Card Styling and Localization remain. |
+| **Timeline** | All five tabs | Nothing — full editor |
+| **Scatter** | Chart, Overlay, X Axis, Y Axis, Calendar | Stacked / Sparkline / Animate / Auto Scale (+ Custom Scale Rules) / Visible Window + Scroll Mode / Extended Window hidden in Chart. In X Axis the label options stay (X Label Size / Opacity / Color) — what goes is X Ticks, Date Label Color, X Axis Interval, Bar Spacing and the whole Grid block; in Y Axis the bounds, the Y2-Axis and Y Ticks toggles, Round Ticks, the grid block, Y Axis Format (number format) and Logarithmic go — the label, tick-count, decimals and tick-format options stay. |
+| **Pie / Ranking / Polar Area / Radial Bar / Radar** | Chart, Overlay, Calendar | X Axis and Y Axis tabs gone. Chart keeps only the mode-relevant blocks (Pie block for pie, Ranking's Min Value, …). Overlay keeps the interval picker, attribute list, points/hour picker, group-by picker, tooltip and battery blocks. |
+| **Gauge / Box Plot / Waterfall / Histogram** | Chart, Overlay, Calendar | X Axis and Y Axis tabs gone — these modes read no axis settings at all. Gauge adds its own block in Chart; Histogram its Bins; Waterfall its Total. |
+| **Heatmap / Calendar** | All five tabs | The Y Axis tab keeps only the label and format options — bounds, ticks, grid, number format and Logarithmic go. |
+| **State Timeline** | Chart, Overlay, X Axis, Calendar | Y Axis tab gone (no Y values). The X Axis tab shows label options only — size, opacity, color, and date color. |
+| **Sparkline mode** | Chart | Everything else gone — sparkline is chrome-free. In **Card Settings**, the Header & Icon tab is hidden — Card Styling and Localization remain. |
 
 #### Chart Mode → Entity Settings
 
@@ -96,7 +128,7 @@ Below is the complete list of entity options that are mode-restricted. **Anythin
 
 When `sparkline` is enabled (Timeline mode only):
 
-- **Card tab**: Header and Icon sections disappear; Card Styling and Localization remain
+- **Card Settings**: the Header & Icon tab disappears; Card Styling and Localization remain
 - **Overlay tab**: Hidden entirely — overlays don't render in sparkline mode
 - **X Axis / Y Axis / Calendar tabs**: Hidden entirely
 - The card renders with zero chrome — no toolbar, axes, grid, or legend

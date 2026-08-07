@@ -2,9 +2,9 @@
 
 > **Navigate:** [Configuration overview](Configuration) · [Entity Settings](Entity-Settings) · [Visual Editor](Visual-Editor) · [Option Index](Option-Index)
 
-> Card-level options, organized to match the six tabs in the visual editor.
+> Card-level options. In the visual editor (since **v3.34**) they live in two top-level panels: **Chart Settings** — Chart Mode plus the [Chart](#chart), [Overlay](#overlay), [X Axis](#x-axis), [Y Axis](#y-axis) and [Calendar](#calendar) tabs — and **Card Settings** — Header & Icon, Card Styling and Localization (the [Card](#card) section below). This page keeps them all in one reference; option names in YAML are unchanged.
 
-![General Settings tabs](wiki-images/general-settings.png)
+![Chart Settings panel](wiki-images/general-settings.png)
 
 > Many rows below end with a mode restriction (*Timeline mode only*, *Pie mode only*, …). Since **v3.32** the visual editor enforces those restrictions for you: an option that does nothing in the selected chart mode is hidden, down to the individual field. A section heading disappears once every field under it is hidden, a tab once all its sections are, and you are moved to the first surviving tab. Nothing is lost when a field is hidden — the option keeps its YAML value and reappears as soon as you switch back to a mode that uses it.
 
@@ -36,6 +36,7 @@ Chart mode, data window, aggregation density, scrolling, legends, animation, exp
 | <a id="option-pie_center_font_size"></a>`pie_center_font_size` | number | `null` | Font size in pixels of the center total value shown in the donut hole. Requires `show_tooltip_total: true`. Leave empty for auto-size. Pie mode only. |
 | <a id="option-pie_center_color"></a>`pie_center_color` | string | `null` | Color of the center total value and its sub-label (which inherits the same color with reduced opacity). Accepts any CSS color or variable. Leave empty for the theme default. Pie mode only. |
 | <a id="option-show_grid"></a>`show_grid` | boolean | `true` | Show grid lines. Available in Timeline and Scatter modes. |
+| <a id="option-show_cell_values"></a>`show_cell_values` | boolean | `true` | Print each cell's value inside the Heatmap / Calendar boxes. Turn off for a clean colour-only grid — exact values stay available in the hover tooltip. The editor toggle sits next to *Grid* in the Chart tab. *(v3.34)* |
 | <a id="option-period_highlight"></a>`period_highlight` | boolean | `false` | Highlight the period under the cursor on bar charts. Hovering a bar shades a background band spanning that whole period, making it easy to see where each period begins and ends — especially with multiple entities drawn side by side. Works whether or not `show_tooltip` is enabled. Timeline mode, bar charts. See [Period Highlight](Examples#-period-highlight). |
 | <a id="option-period_highlight_color"></a>`period_highlight_color` | string | `null` | Color of the period-highlight band. Accepts any CSS color (hex, rgba, name) or variable; you can also theme it globally with the `--sgc-period-highlight-color` CSS variable. Leave empty for a subtle theme grey. Requires `period_highlight: true`. |
 | <a id="option-show_legend"></a>`show_legend` | boolean | `false` | Show a compact color-coded entity name key below the graph. Click any item to temporarily toggle that entity's visibility on the graph. For per-entity stats, use the entity-level Legend toggle. |
@@ -61,6 +62,8 @@ Chart mode, data window, aggregation density, scrolling, legends, animation, exp
 ## Card
 
 Header, icon, card sizing, layout, borders, background, and typography.
+
+> In the editor these options live in the top-level **Card Settings** panel, under its **Header & Icon**, **Card Styling** and **Localization** tabs.
 
 > **card-mod:** since **v3.32** styles injected by card-mod survive a page reload — the card no longer discards them when it builds its insides on the first history fetch. Where a `card_*` option and a card-mod rule set the same property (e.g. `card_background_color` vs. `ha-card { background: ... }`), the built-in option wins, because the card writes it as an inline style. Use one or the other, or add `!important` to the card-mod rule.
 
@@ -136,6 +139,7 @@ Time labels, tick spacing, visibility, grid styling, and the current-time marker
 | <a id="option-x_axis_color"></a>`x_axis_color` | string | `null` | Custom color for X-axis time labels and tick marks. Accepts any CSS color or CSS variable. Leave empty for theme default. Applies in Timeline, State Timeline, Scatter, Heatmap and Calendar. |
 | <a id="option-x_axis_date_color"></a>`x_axis_date_color` | string | `null` | Custom color for X-axis date markers (the bold date dividers shown in 12+ hour views). Defaults to `--primary-color` so dates stand out. Set to match `x_axis_color` for a uniform axis. In State Timeline it colors the labels when the visible range spans more than a day, and defaults to the X label color there. |
 | <a id="option-x_axis_interval"></a>`x_axis_interval` | string | `null` | Manual X-axis tick spacing. Values: `1h`–`12h`, `1d`, `2d`, `7d`, `1w`, `2w`, `1M`, `3M`. Ticks snap to clean boundaries (hour starts, midnight, Mondays, 1st of month). Leave empty for auto. |
+| <a id="option-x_axis_datetime_format"></a>`x_axis_datetime_format` | string | `null` | Custom pattern for the X-axis tick labels, independent of `datetime_format` (which drives the tooltip). Same tokens: `YYYY` `YY` `MMMM` `MMM` `MM` `DD` `dddd` `ddd` `HH` `hh` `mm` `ss` `A` `a`. Examples: `MMM` → *Jan, Feb…*; `ddd DD` → *Mon 27, Tue 28…*. Also available per rule inside `auto_scale_rules`. YAML only. *(v3.34)* |
 | <a id="option-datetime_format"></a>`datetime_format` | string | `"system"` | Controls how timestamps appear on the X-axis, tooltips, and extrema labels. See [Date Formats](Reference#-date-formats). |
 | <a id="option-x_grid_style"></a>`x_grid_style` | string | `"dashed"` | Line pattern for vertical (X-axis) grid lines: `dashed`, `solid`, `dotted`, or `long-dash`. |
 | <a id="option-x_grid_width"></a>`x_grid_width` | number | `1` | Thickness of vertical grid lines in pixels. |

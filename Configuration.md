@@ -1,19 +1,26 @@
 # Configuration
 
-The configuration reference mirrors the card's visual editor. Start with the card-wide **General Settings**, then configure each series under **Entities**.
+The configuration reference mirrors the card's visual editor. Since **v3.34** the editor has three top-level panels — **Chart Settings**, **Card Settings** and **Entities** — with a live search box above them that filters every setting, entity options included.
 
-## General Settings
+![Editor overview](wiki-images/editor-overview.png)
 
-![General Settings tabs](wiki-images/general-settings.png)
+## Chart Settings
 
-Card-wide display, data, layout, axes, overlays, and calendar behavior.
+Chart Mode plus everything about the chart itself — data window, overlays, axes, and calendar behavior.
 
 - [Chart](General-Settings#chart)
-- [Card](General-Settings#card)
 - [Overlay](General-Settings#overlay)
 - [X Axis](General-Settings#x-axis)
 - [Y Axis](General-Settings#y-axis)
 - [Calendar](General-Settings#calendar)
+
+## Card Settings
+
+Everything about the card around the chart — all documented in the [Card](General-Settings#card) section:
+
+- Header & Icon
+- Card Styling
+- Localization
 
 [Open the complete General Settings reference →](General-Settings)
 
