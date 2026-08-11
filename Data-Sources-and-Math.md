@@ -2,6 +2,7 @@
 
 ## Jump to
 
+- [🗄️ Data Source (data_source)](#-data-source-data_source)
 - [🎚️ On-Card Pickers (Points/Hour & Group By)](#-on-card-pickers-pointshour--group-by)
 - [🧲 Raw Grouping (group_by: raw)](#-raw-grouping-group_by-raw)
 - [🔀 Value Transform](#-value-transform)
@@ -12,6 +13,39 @@
 - [🕳️ Break on Gaps](#-break-on-gaps)
 - [📡 Attribute Data Source](#-attribute-data-source)
 - [🔌 External Statistics](#-external-statistics)
+
+<details>
+<summary><strong>🗄️ Data Source (data_source)</strong></summary>
+<a id="-data-source-data_source"></a>
+
+Home Assistant keeps two copies of most sensors: **raw recorder history** (every recorded sample) and **long-term statistics** (5-minute summaries). The `data_source` option chooses which one the card fetches — for the whole card or per entity:
+
+```yaml
+type: custom:statistics-graph-chart-card
+data_source: statistics      # card-wide preference
+entities:
+  - entity: sensor.power_meter
+  - entity: sensor.grid_voltage
+    data_source: history     # this entity keeps raw samples
+```
+
+An entity-level `data_source` overrides the card-level one; entities without their own setting follow the card. This is a YAML option — there is no editor control for it.
+
+### Which source should I use?
+
+| Value | What you get | When to use it |
+|---|---|---|
+| `auto` *(default)* | The card decides per entity and window — including the high-frequency detection below. | Almost always. Leave it alone unless a specific series needs forcing. |
+| `statistics` | 5-minute long-term statistics — roughly **50× less data** for chatty sensors, so fetches are far cheaper and faster. Values track raw history closely but are not tick-identical. | Power meters, CPU load, network counters — anything that updates every few seconds, especially over long windows. |
+| `history` | Raw recorder history — every individual sample, exactly as recorded. | You need exact raw values or detail finer than 5 minutes. |
+
+### Automatic high-frequency detection *(new in v4.02)*
+
+Under `auto`, the card watches what its history queries actually return. When one comes back flood-sized — **more than 1,000 rows** and **more than 200 rows per hour** of window — the card marks that sensor as high-frequency, switches it to the statistics source on the spot, and remembers the decision in your browser for a week, so the expensive query only runs once. A one-time console note reports which sensor was switched.
+
+To keep raw samples for a sensor anyway, set `data_source: history` on that entity — explicit `data_source` settings always win over the detection.
+
+</details>
 
 <details>
 <summary><strong>🎚️ On-Card Pickers (Points/Hour & Group By)</strong></summary>

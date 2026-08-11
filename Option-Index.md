@@ -67,6 +67,8 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`damp_reset_boundary`](Entity-Settings#option-damp_reset_boundary) | Entity | [Basic](Entity-Settings#basic) | boolean | `true` |
 | [`data_attribute`](Entity-Settings#option-data_attribute) | Entity | [Advanced](Entity-Settings#advanced) | string | `null` |
 | [`data_labels_font_size`](Entity-Settings#option-data_labels_font_size) | Entity | [Graph](Entity-Settings#graph) | number | `null` |
+| [`data_source`](Entity-Settings#option-data_source) | Entity | [General](Entity-Settings#general) | string | `null` |
+| [`data_source`](General-Settings#option-data_source) | General Settings | [Chart](General-Settings#chart) | string | `"auto"` |
 | [`data_time_field`](Entity-Settings#option-data_time_field) | Entity | [Advanced](Entity-Settings#advanced) | string | `"start_time"` |
 | [`data_time_unit`](Entity-Settings#option-data_time_unit) | Entity | [Advanced](Entity-Settings#advanced) | string | `"iso"` |
 | [`data_time_year`](Entity-Settings#option-data_time_year) | Entity | [Advanced](Entity-Settings#advanced) | number | `null` |
@@ -83,6 +85,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`date_picker_step`](General-Settings#option-date_picker_step) | General Settings | [Calendar](General-Settings#calendar) | number | `1` |
 | [`datetime_format`](Entity-Settings#option-datetime_format) | Entity | [Advanced](Entity-Settings#advanced) | string | `"system"` |
 | [`datetime_format`](General-Settings#option-datetime_format) | General Settings | [X Axis](General-Settings#x-axis) | string | `"system"` |
+| [`debug_fetch`](General-Settings#option-debug_fetch) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`decimals`](Entity-Settings#option-decimals) | Entity | [Basic](Entity-Settings#basic) | number | `1` |
 | [`duration_unit`](General-Settings#option-duration_unit) | General Settings | [Y Axis](General-Settings#y-axis) | string | `"s"` |
 
@@ -91,7 +94,8 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | Option | Scope | Section | Type | Default |
 |---|---|---|---|---|
 | [`enabled`](Entity-Settings#option-enabled) | Entity | [General](Entity-Settings#general) | boolean | `true` |
-| [`energy_date_sync`](General-Settings#option-energy_date_sync) | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
+| [`energy_collection_key`](General-Settings#option-energy_collection_key) | General Settings | [Calendar](General-Settings#calendar) | string | `null` |
+| [`energy_date_sync`](General-Settings#option-energy_date_sync) | General Settings | [Calendar](General-Settings#calendar) | boolean | `false` |
 | [`entity`](Entity-Settings#option-entity) | Entity | [General](Entity-Settings#general) | string | **required** |
 | [`extended_window_multiplier`](General-Settings#option-extended_window_multiplier) | General Settings | [Chart](General-Settings#chart) | number | `null` |
 | [`extrema_bg_color`](Entity-Settings#option-extrema_bg_color) | Entity | [Graph](Entity-Settings#graph) | string | `null` |

@@ -310,9 +310,23 @@ Place the card on the same dashboard as an Energy date picker. When the user sel
 - [energy-period-selector-plus](https://github.com/flixlix/energy-period-selector-plus) custom card
 - Any card that uses HA's energy data collection system
 
+### Multiple date pickers *(new in v4.02)*
+
+By default the card follows HA's **default** energy collection — the one the built-in Energy dashboard and a plain `energy-date-selection` card use, so every synced card on every dashboard shares one date selection. If you run several dashboards, each with its own `energy-date-selection` card carrying a `collection_key`, set `energy_collection_key` to the same key to bind this card to that specific picker:
+
+```yaml
+type: custom:statistics-graph-chart-card
+energy_date_sync: true
+energy_collection_key: energy_dashboard2   # matches the energy-date-selection card's collection_key
+entities:
+  - entity: sensor.energy_consumption
+```
+
+Each dashboard then keeps its own independent date picker. Leave `energy_collection_key` empty to follow the default energy collection. Home Assistant requires an `energy-date-selection` card's `collection_key` to start with `energy_`, so a working key always carries that prefix.
+
 ### Editor
 
-General Settings → **Calendar** tab → *Date Navigation* → **Energy Date Sync** toggle.
+General Settings → **Calendar** tab → *Date Navigation* → **Energy Date Sync** toggle, with the **Key** input inline next to it for `energy_collection_key`.
 
 ### Notes
 
@@ -396,12 +410,13 @@ When `group_by` is set to `date`, `week`, `month`, or `year`, the card fetches d
 
 ### Auto-Routing to Long-Term Statistics
 
-Even in `interval` mode with short ranges (`hours_to_show ≤ 24`), the card auto-routes to long-term statistics in two cases:
+Even in `interval` mode with short ranges (`hours_to_show ≤ 24`), the card auto-routes to long-term statistics in three cases:
 
 1. **Any entity declares `statistic_id` explicitly** — the user vouches that the entity has long-term statistics available. Useful for entities that exist only in the statistics database (Gazpar, Linky, etc.) or for forcing the route.
 2. **`hours_to_show > 240`** (≈ 10 days, the typical recorder retention) — statistics is the only source that can serve the range, so the card switches automatically.
+3. **High-frequency auto-detection** *(new in v4.02)* — when a history query returns flood-size data (more than 1,000 rows *and* more than 200 rows per hour of window), the card marks that sensor high-frequency, switches it to the statistics source on the spot, and remembers the decision in the browser for a week, so the expensive query happens only once. A one-time console note reports the switch. Setting `data_source: history` on the entity opts it out.
 
-In both cases the route is **conditional on every relevant entity having long-term statistics available** — meaning a `state_class` of `measurement`, `total`, or `total_increasing`, or an explicit `statistic_id`. If any entity in the card lacks LTS, the route falls back to the regular history API to keep that entity working.
+Auto-routing operates under the default `data_source: auto` — an explicit `data_source` value, on the card or on the entity, always wins. The route is **conditional on every relevant entity having long-term statistics available** — meaning a `state_class` of `measurement`, `total`, or `total_increasing`, or an explicit `statistic_id`. If any entity in the card lacks LTS, the route falls back to the regular history API to keep that entity working.
 
 When the requested range exceeds 10 days but some entities lack LTS, a console warning is printed once listing the offending entities and explaining how to enable `state_class` in HA.
 
@@ -644,6 +659,7 @@ entities:
 | Sub-option | Default | Description |
 |---|---|---|
 | `period` | `previous_period` | Which period the ghost shows — same values as the short forms above (`previous_period`, `yesterday`, `last_week`, `last_month`, `last_year`, or a number of hours). |
+| `layout` | `overlay` | *(new in v4.02)* How the comparison is drawn. `overlay` places the ghost on top of the current window; `sequential` extends the X-axis backward by one window and draws the previous period at its **real position**, before the live data — see [Sequential layout](#sequential-layout-new-in-v402). Sequential applies to `period: previous_period` on line/bar Timeline charts; other periods and chart modes keep the overlay drawing. |
 | `periods_back` | `1` | *(new in v3.26)* How many periods back this comparison reaches — an integer ≥ 1, max `520`. `1` = the previous period, `2` = two periods ago, and so on; the value multiplies the shift of `period` (e.g. `period: last_week` + `periods_back: 2` = two weeks ago). Most useful in the [list form](#multiple-comparisons-list-form-new-in-v326) below. |
 | `hide_on_load` | `false` | *(new in v3.26)* This comparison starts hidden when the card loads — click its legend entry to reveal it (the reveal sticks; it is not re-hidden). Note that clicking the **main** series in the legend still toggles the whole comparison group together. Also available as a *Hide on Load* toggle on each editor row. |
 | `color` | `null` | Ghost color. Empty = a faded version of the main entity color. The editor offers the standard color picker for this field, with `{{ }}` template support. |
@@ -682,6 +698,31 @@ entities:
 - Every entry still takes the full style set (`period`, `color`, `opacity`, `line_style`, `line_width`, `show_fill`, `show_average`, `show_points`, `show_in_legend`, `show_delta`, `hide_on_load`), and hiding the main series from the legend hides all of its ghosts.
 - Existing single string/object `compare` configs are untouched — the list form is purely additive.
 
+### Sequential layout *(new in v4.02)*
+
+By default a comparison is an **overlay** — the ghost is drawn on top of the current window, hour aligned with hour. `layout: sequential` instead draws the previous period **at its real position**: the X-axis extends backward by one window, the previous period fills the left half as a dashed line, the live data fills the right half as a solid one, and the two meet in the middle as one continuous timeline.
+
+```yaml
+type: custom:statistics-graph-chart-card
+card_header: Power — last 24h in context
+hours_to_show: 24
+entities:
+  - entity: sensor.power_consumption
+    compare:
+      period: previous_period
+      layout: sequential
+```
+
+- The tooltip on each half shows its **real date and time** — no shifted timestamps.
+- The Δ% does not apply in this layout: the two halves never share an X position.
+- Brush zoom works across the whole extended axis.
+- Sequential applies to `period: previous_period` on line/bar Timeline charts; other periods and chart modes keep the overlay drawing.
+- In the editor, pick it from the **Layout** dropdown on the comparison row (enabled when *Compare With* is **Previous Period**).
+
+### On State Timeline charts *(new in v4.02)*
+
+`compare` also works in **State Timeline** mode. Each comparison renders as its **own row** directly under the main entity's row, labeled like *"Landing Motion (yesterday)"*, using the same state colors at reduced opacity. The comparison row is time-aligned with the main one — yesterday's 14:00 sits under today's 14:00 — while the tooltip on it shows the **real historical time**. Clicking the legend toggles the main row and its comparisons together. All compare forms work here — string, object, and the list form with `periods_back`; a period that reaches beyond your recorder retention simply shows an empty row.
+
 ### Behavior
 
 - The ghost is drawn faded and dashed **under** the main series and is named *"&lt;main name&gt; (previous period)"* — the suffix follows the dashboard language.
@@ -691,14 +732,14 @@ entities:
 - *(improved in v3.28)* Under `stacked: true`, ghosts stack **with each other** — the previous period appears as its own faded stacked column next to the current one (one ghost stack per comparison entry, honoring `stack_group`). Ghosts never stack onto the current period and stay excluded from the tooltip's grand Total.
 - *(new in v3.28)* With stacked comparisons the tooltip also shows the **previous period's stack total** — e.g. *"Aktuell Total (previous period)"*, fully translated — and the current stack's Total row carries a Δ% against it.
 - Ghost values go through **exactly the same aggregation pipeline** as the main entity (`aggregate_func`, `points_per_hour`, `group_by`, transforms) — the comparison is truly like-for-like.
-- Timeline charts only. Ignored for `candlestick`, `fixed_value`, and `data_attribute` entities, and in sparkline mode.
+- Works in the **Timeline** and **State Timeline** chart modes. Ignored for `candlestick`, `fixed_value`, and `data_attribute` entities, and in sparkline mode.
 
 ### Editor
 
-Per-entity → **Graph** tab → **Period Comparison** section (shown in Timeline mode; also hidden on a candlestick entity). Since v3.32 that kind of hiding is systematic: the editor drops every option that does nothing for the selected chart mode, field by field, and a section vanishes once all of its fields have gone — as does a tab once all of its sections have, moving you to the first surviving tab. Your YAML is untouched by it: a hidden option keeps its value and reappears when you switch back. Redesigned as a **list** in v3.26:
+Per-entity → **Graph** tab → **Period Comparison** section (shown in Timeline and State Timeline modes; also hidden on a candlestick entity). Since v3.32 that kind of hiding is systematic: the editor drops every option that does nothing for the selected chart mode, field by field, and a section vanishes once all of its fields have gone — as does a tab once all of its sections have, moving you to the first surviving tab. Your YAML is untouched by it: a hidden option keeps its value and reappears when you switch back. Redesigned as a **list** in v3.26:
 
 - The section starts empty with an **Add Comparison** button; each click adds one comparison row and steps the default *Periods Back* automatically (1, 2, 3 …).
-- Each row holds a period select (labels now read **Previous Period** / **Day Before** / **Week Before** / **Month Before** / **Year Before** — only the labels changed, the YAML values are still `previous_period`, `yesterday`, `last_week`, `last_month`, `last_year`), a **Periods Back** input, line style, color, opacity, a **Show Δ% in tooltip** toggle, and a delete button.
+- Each row holds a period select (labels now read **Previous Period** / **Day Before** / **Week Before** / **Month Before** / **Year Before** — only the labels changed, the YAML values are still `previous_period`, `yesterday`, `last_week`, `last_month`, `last_year`), a **Periods Back** input, a **Layout** dropdown (enabled only when *Compare With* is **Previous Period** — see [Sequential layout](#sequential-layout-new-in-v402)), line style, color, opacity, a **Show Δ% in tooltip** toggle, and a delete button.
 - Legacy string/object `compare` configs load into the list unchanged, and a one-row list commits back to the legacy short form — your YAML stays as compact as before.
 
 </details>

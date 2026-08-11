@@ -351,6 +351,18 @@ entities:
 - **Row labels wrap instead of being cropped** — the entity-name column is **measured against the actual text** (not estimated from character counts), so it is exactly as wide as the longest name needs, capped at about a third of the card. A name that still doesn't fit **wraps onto up to three lines**, left-aligned, with the row growing to match — so a long friendly name stays fully readable even on a narrow card, a More Info dialog or a phone, and a short one gives all its space back to the timeline. Only a name too long for three lines is ellipsized, and it keeps the full text as a hover tooltip. The label is also clipped to its own column, so it can never paint past the edge of the card. *(v3.31)*
 - **Label size** — `state_timeline_label_font_size` sets the font size in pixels (6–40) for **both** the state label inside each segment (default 10) and the entity name in the label column on the left (default 11) *(v3.32)*. Both budgets follow it: a bigger segment label shows fewer characters with an ellipsis instead of spilling out, and a bigger entity name re-wraps across up to three lines with the row growing to fit. The editor field sits next to *Show State Labels* in state_timeline mode and is no longer tied to that toggle — because the size now also drives the entity-name column, it stays available for the whole of State Timeline mode even with *Show State Labels* off. *(v3.32)*
 
+**v4.02 addition:**
+- **Period comparison** — the per-entity `compare` option works in State Timeline too. Each comparison draws as its **own row directly under the entity's main row**, labeled with its period (e.g. *Landing Motion (yesterday)*), using the same state colors at reduced opacity and time-aligned with the current window — yesterday 14:00 sits directly under today 14:00. The tooltip on a comparison row shows the **real historical time**, and clicking the entity in the legend toggles the main row and its comparison rows together. All `compare` forms apply — short string, object, or a list with `periods_back`. See [Period Comparison](Time-History-and-Comparison#-period-comparison).
+
+```yaml
+type: custom:statistics-graph-chart-card
+chart_mode: state_timeline
+entities:
+  - entity: binary_sensor.landing_motion
+    name: Landing Motion
+    compare: yesterday
+```
+
 ### Box Plot *(new in v3.21)*
 
 ![box Example](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/box.png)
@@ -474,7 +486,7 @@ Since **v3.32** the visual editor also hides options per chart mode, down to the
 | Grid | ✅ | — | ✅ | — | — | — | Grid circles | Polygon grid | — | — | — | Own grid | Own grid | Own grid |
 | Stacked | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Offset | ✅ | — | — | — | — | — | — | — | — | — | — | ✅ | ✅ | ✅ |
-| Period compare | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Period compare | ✅ | ✅ | — | — | — | — | — | — | — | — | — | — | — | — |
 | Annotations | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Zoom brush | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Drill down | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |

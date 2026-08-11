@@ -25,6 +25,7 @@ Click and drag on any Timeline mode graph to zoom into a specific time range. No
 **Key details:**
 
 - **Instant zoom** — zooming never re-fetches data from Home Assistant; zoom and reset are immediate.
+- **Y axis follows the zoom** — the Y axis rescales to the data visible in the zoomed range, so small variations that looked flat in the full window become readable. Hard bounds (`lower_bound` / `upper_bound`) and `min_bound_range` still win, and double-clicking (double-tapping) back to the full window restores the full axis
 - **Progressive zoom** — zoom again within an already-zoomed view to drill deeper into spikes or anomalies
 - **Touch support** — works on mobile: touch and drag to select
 - **Minimum 15px selection** — prevents accidental zoom from regular clicks or taps
@@ -40,6 +41,7 @@ On touch devices, a **two-finger pinch** zooms the timeline directly — no long
 - **Bring them together** to zoom back out — zooming all the way out returns to the full window
 - **Any pinch angle works** *(improved in v3.26)* — the gesture measures the true 2D distance between the fingers, so vertical and diagonal pinches (thumb below, index above — the most natural grip) zoom just like horizontal ones
 - **Amplified response** *(improved in v3.26)* — zoom follows an amplified (squared) curve, so a small real-world pinch zooms meaningfully instead of barely moving the window; pinching inward zooms out just as strongly
+- **The Y axis rescales too** — just like the brush, the pinched-in window drives the Y axis from its visible data; hard bounds and `min_bound_range` still win, and zooming back out to the full window restores the full axis
 - **Double-tap** still steps back one zoom level at a time — see [Zoom History](#zoom-history-new-in-v325) below
 - Available whenever the drag brush is — the same gate applies (Timeline mode, brush zoom not disabled)
 - Works with cross-card [Zoom Sync](Multi-Card-Sync#-zoom-sync): the final window is broadcast **once at gesture end**, not continuously during the pinch

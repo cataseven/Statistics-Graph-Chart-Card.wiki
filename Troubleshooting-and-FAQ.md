@@ -97,6 +97,8 @@ If the same property is set both ways — `card_background_color:` in the config
 
 The distributed bundle is minified and readable source is not published. Report reproducible problems or feature requests in [project Issues](https://github.com/cataseven/Statistics-Graph-Chart-Card/issues), including the card YAML, Home Assistant version, card version, browser console errors, and a screenshot where useful.
 
+For anything involving data loading, set `debug_fetch: true` on the card and include the console output in the report — it logs every backend fetch with its path, row count, duration, and cache hits, which makes the report far more actionable.
+
 ---
 
 ## Related pages
