@@ -13,7 +13,7 @@ Since **v3.34** the editor is organized into three top-level panels, with a **se
 |-------|------------------|
 | **Chart Settings** | Everything about the chart itself — Chart Mode plus five tabs (Chart, X Axis, Y Axis, Overlay, Calendar) |
 | **Card Settings** | Everything about the card around the chart — Header & Icon, Card Styling, Localization |
-| **Entities** | One expandable card per series, each with six tabs |
+| **Entities** | One expandable card per series, each with six tabs — the whole panel disappears when Chart Mode is **Controller** *(v4.03)* |
 
 ![Editor overview](wiki-images/editor-overview.png)
 
@@ -27,17 +27,25 @@ Entity settings are included: entity cards with a match open up showing just the
 
 ### Chart Settings — Five Tabs
 
-**Chart Mode** sits pinned at the top of the panel — always visible, no matter which tab you're on. Below it, five tabs:
+**Chart Mode** sits pinned at the top of the panel — always visible, no matter which tab you're on. Besides the chart modes, the dropdown offers **Controller** *(v4.03)*: a chart-less card that carries only the date-picker bar and drives the cards sharing its Sync Group — see [Dynamic Editor Behavior](#-dynamic-editor-behavior) for what the editor keeps in that mode. Below it, five tabs:
 
 ![Chart Settings panel](wiki-images/general-settings.png)
 
 | Tab | Contents |
 |-----|----------|
-| [**Chart**](General-Settings#chart) | Graph data (hours to show, points/hour, group by, update interval, visible window, scroll mode) and the visual options (grid, animate, stacked, sparkline, auto scale + custom scale rules, compact legend, auto hide, export button…) |
+| [**Chart**](General-Settings#chart) | Graph data (hours to show, points/hour, group by, update interval, visible window, scroll mode) and the visual options (grid, animate, stacked, sparkline, auto scale + custom scale rules, compact legend, auto hide, export button, bar spacing with **Corner Radius** *(v4.03)* below it…) |
 | [**X Axis**](General-Settings#x-axis) | Labels (date format, font size, opacity, X axis interval), visibility and grid style |
 | [**Y Axis**](General-Settings#y-axis) | Labels (custom axis text, ticks, decimals, font), visibility (Y and Y2, logarithmic), grid style and bounds (min range, lower/upper bounds) |
-| [**Overlay**](General-Settings#overlay) | On-card overlays: interval picker, attribute list, tooltip / zoom / scroll sync, battery icon, tooltip settings and annotations |
-| [**Calendar**](General-Settings#calendar) | Date navigation (the built-in date picker: modes, position, sync group, presets), the time window (graph start, show full period) and Energy Date Picker Sync with its Key input (`energy_collection_key`, v4.02) |
+| [**Overlay**](General-Settings#overlay) | On-card overlays: interval picker, attribute list, tooltip / zoom / scroll sync, battery icon, tooltip settings (including **Crosshair Pins** *(v4.03)*) and annotations |
+| [**Calendar**](General-Settings#calendar) | Date navigation (the built-in date picker: modes, position, group, presets), a **Picker Sync** section *(v4.03)* with Sync Group and Reset Button, the time window (graph start, show full period) and Energy Date Picker Sync with its Key input (`energy_collection_key`, v4.02) |
+
+Where the fields added in v4.03 sit:
+
+- **Chart → Corner Radius** — the bar corner radius in pixels (`bar_corner_radius`), directly below Bar Spacing. Leave it empty for the automatic radius (up to 5 px, never more than half the bar's width or height), set `0` for square corners. In a stacked chart only the outer end of each stack is rounded. Timeline mode only.
+- **Overlay → Tooltip → Crosshair Pins** — the `crosshair` toggle, followed by **Pins** (`crosshair_pins`: `1` or `2`), **Pin Delta** (`crosshair_delta`) and **Pins in Legend** (`crosshair_legend`). What the pins do is described in [Crosshair Pins](Zoom-Export-and-Tools#-crosshair-pins).
+- **Overlay → Annotations** — an entity-driven `event` or `span` row shows **Entity**, **Attribute** and **State** side by side. Leave Attribute empty to match the entity's state; fill it (e.g. `percentage`, dots reach nested attributes) and State holds the attribute value to match. See [Annotations](Zoom-Export-and-Tools#-annotations).
+- **Calendar → Picker Sync** — **Sync Group** (`sync_group`, one name that fills every picker group key left empty: `date_picker_group`, `interval_picker_group`, `pph_picker_group`, `group_by_picker_group`) and **Reset Button** (`date_picker_reset`, the ↺ button that returns to the Default Mode or the first visible mode and clears any custom range). See [Picker Group Sync](Multi-Card-Sync#-picker-group-sync) and the [Date Picker](Time-History-and-Comparison#-date-picker).
+- **Calendar → Visible Modes / Default Mode** — the rolling-window chips under *Rolling windows* start at **1H**, **6H** and **12H** (`last_1h`, `last_6h`, `last_12h`) ahead of 24H … 12M, and the Default Mode dropdown lists the same rolling windows next to Day / Week / Month / Year.
 
 ### Card Settings — Three Tabs
 
@@ -51,7 +59,7 @@ The card around the chart is configured in its own top-level panel:
 
 In YAML nothing moved — every option keeps its name; only the editor's layout changed in v3.34.
 
-Tabs that don't apply to the current chart mode are hidden entirely (see [Dynamic Editor Behavior](#-dynamic-editor-behavior)), and settings that depend on a toggle are automatically dimmed while the parent is off — for example, Sync Group is disabled when Tooltip Sync is off.
+Tabs that don't apply to the current chart mode are hidden entirely (see [Dynamic Editor Behavior](#-dynamic-editor-behavior)), and settings that depend on a toggle are automatically dimmed while the parent is off — for example, Tooltip Sync's own Sync Group field is disabled when Tooltip Sync is off.
 
 ### Entity Configuration — Six Tabs
 
@@ -63,7 +71,7 @@ Each entity panel has six tabs in a 3×2 grid:
 |-----|----------|
 | [**General**](Entity-Settings#general) | Enabled toggle, entity picker, statistic ID, custom name, custom unit, tooltip name and tap action |
 | [**Basic**](Entity-Settings#basic) | Data settings: Y axis, aggregation (plus Damp midnight reset artifacts / Ignore transient zeros), attribute, decimals, points/hour, number format — and the Legend block: Show in Legend with Min / Avg / Max / Last / Sum / Live |
-| [**Graph**](Entity-Settings#graph) | Graph type (line / step / bar / candlestick), extrema, average line, moving averages, range band, period comparison, break on gaps, line / fill / data points, Y axis range |
+| [**Graph**](Entity-Settings#graph) | Graph type (line / step / bar / candlestick / state strip *(v4.03)*), extrema, average line, moving averages, range band, period comparison, break on gaps, line / fill / data points, Y axis range |
 | [**State Row**](Entity-Settings#state-row) | State visibility and layout, primary state, trend icon, timestamp and name/state positioning |
 | [**Colors**](Entity-Settings#colors) | Base colors (line/fill, point, icon, state), rise/fall colors and color thresholds with transition mode |
 | [**Advanced**](Entity-Settings#advanced) | Advanced calculations (time offset, value transform, value factor, cost view, forecast horizon), state map and attribute data source |
@@ -91,7 +99,7 @@ The rule for hiding is deliberately conservative: an option is hidden only where
 
 #### Chart Mode → Chart Settings
 
-Changing the Chart Mode dropdown instantly reconfigures the entire editor. Chart Settings has five tabs (**Chart**, **X Axis**, **Y Axis**, **Overlay**, **Calendar**) — irrelevant tabs disappear entirely based on the chart mode. The **Card Settings** panel is mode-independent and stays as it is (except in sparkline mode, below).
+Changing the Chart Mode dropdown instantly reconfigures the entire editor. Chart Settings has five tabs (**Chart**, **X Axis**, **Y Axis**, **Overlay**, **Calendar**) — irrelevant tabs disappear entirely based on the chart mode. The **Card Settings** panel is mode-independent and stays as it is (except in sparkline mode, below). **Controller** *(v4.03)* goes furthest: it drops the chart tabs and the Entities panel altogether, leaving only the picker settings.
 
 | When Chart Mode is… | Visible tabs | What's hidden inside |
 |---|---|---|
@@ -101,6 +109,7 @@ Changing the Chart Mode dropdown instantly reconfigures the entire editor. Chart
 | **Gauge / Box Plot / Waterfall / Histogram** | Chart, Overlay, Calendar | X Axis and Y Axis tabs gone — these modes read no axis settings at all. Gauge adds its own block in Chart; Histogram its Bins; Waterfall its Total. |
 | **Heatmap / Calendar** | All five tabs | The Y Axis tab keeps only the label and format options — bounds, ticks, grid, number format and Logarithmic go. |
 | **State Timeline** | Chart, X Axis, Overlay, Calendar | Y Axis tab gone (no Y values). The X Axis tab shows label options only — size, opacity, color, and date color. |
+| **Controller** *(v4.03)* | Overlay, Calendar | Chart, X Axis and Y Axis are gone, and so is the **Entities** panel — a controller draws no chart and needs no entities. Calendar keeps the picker settings (Sync Group, Reset Button, Visible Modes, Default Mode, Window Step and the alignment dropdowns); Overlay is reduced to the Resolution / Group By pickers; the Card Settings panel stays. The same editor appears for the *Statistics Graph Chart Controller* card from the card picker. |
 | **Sparkline mode** | Chart | Everything else gone — sparkline is chrome-free. In **Card Settings**, the Header & Icon tab is hidden — Card Styling and Localization remain. |
 
 #### Chart Mode → Entity Settings
@@ -161,6 +170,7 @@ The "Add Entity" button automatically hides when the chart mode's limit is reach
 | Polar Area | Unlimited | Each entity = one equal-angle slice |
 | Radar | 3+ minimum | Each entity = one spoke of the polygon |
 | Heatmap / Calendar | 1 | Only the first entity is used |
+| Controller *(v4.03)* | None | The Entities panel is hidden entirely — a controller fetches no data and needs no entities |
 
 #### Option Interactions
 
@@ -196,6 +206,12 @@ Some options depend on or conflict with each other:
 | `show_legend: "{{ ... }}"` (or any templatable toggle) | Template is resolved server-side like color templates and updates live; the default applies until the first result arrives. The editor locks the checkbox — dimmed, with a `{…}` badge and a tooltip showing the template — and never overwrites it |
 | `aggregate_func: max` (per entity) | A **Damp midnight reset artifacts** checkbox appears under the Aggregation dropdown in the editor — the UI switch for `damp_reset_boundary`, shown only while the aggregate is `max` |
 | `aggregate_func: change` (per entity) | An **Ignore transient zeros** checkbox appears under the Aggregation dropdown — the UI switch for `change_ignore_zero`, shown only while the aggregate is `change` |
+| `chart_mode: controller` *(v4.03)* | The card becomes a chart-less picker bar that drives every card sharing its `sync_group` — the same thing as the *Statistics Graph Chart Controller* card from the card picker. The editor shows the Calendar tab, the Overlay tab reduced to the Resolution / Group By pickers and Card Settings; chart-only options are ignored. See [Controller card](Time-History-and-Comparison#controller-card--pickers-without-a-chart-v403) |
+| `graph_type: state_strip` (per entity) *(v4.03)* | The entity is drawn as a band of coloured states under the X axis instead of a curve — Timeline mode only, where the Graph Type dropdown offers **State Strip**. Strips take no part in the Y axis, totals, stacking or auto-scaling; a `state_map` with `color:` entries picks the band colours, and the card-level `state_strip_height` / `state_strip_labels` tune the rows. See [Entity Settings](Entity-Settings#graph) |
+| `crosshair: true` *(v4.03)* | A tap or click pins the crosshair and the tooltip stays on screen; `crosshair_pins`, `crosshair_delta` and `crosshair_legend` build on it (Overlay tab → Tooltip: **Pins**, **Pin Delta**, **Pins in Legend**). While it is on, a tap places a pin, so `drill_down` does not fire on a single tap. See [Crosshair Pins](Zoom-Export-and-Tools#-crosshair-pins) |
+| `sync_group` set *(v4.03)* | Fills `date_picker_group`, `interval_picker_group`, `pph_picker_group` and `group_by_picker_group` wherever they are left empty — a group key you set explicitly keeps its own value. Calendar tab → Picker Sync → **Sync Group** |
+| `date_picker_reset: true` *(v4.03)* | Adds a ↺ button to the date picker bar that returns to `date_picker_default_mode` (or the first visible mode) and clears any custom range. A controller shows the button by default and `false` hides it there. Calendar tab → Picker Sync → **Reset Button** |
+| `attribute` on an `event` / `span` annotation *(v4.03)* | The annotation matches that attribute's value instead of the entity's state — `state` then holds the value to match (numbers compare numerically, dots reach nested attributes). The editor's annotation row shows Entity, Attribute and State side by side. See [Annotations](Zoom-Export-and-Tools#-annotations) |
 
 ---
 

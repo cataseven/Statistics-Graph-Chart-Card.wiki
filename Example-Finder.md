@@ -11,7 +11,9 @@ The complete [Examples](Examples) page contains ready-to-use YAML. Use this inde
 ## Energy and comparison dashboards
 
 - [Bar chart with legend](Examples#-bar-chart-with-legend)
+- [Two inverters summed per month (ref_entity)](Examples#-two-inverters-summed-per-month-v403) *(v4.03)*
 - [Period highlight](Examples#-period-highlight)
+- [Crosshair pins on an energy meter](Examples#-crosshair-pins-on-an-energy-meter-v403) *(v4.03)*
 - [Average reference line](Examples#-average-line)
 - [Fixed-value reference line](Examples#-fixed-value-reference-line)
 - [Soft bounds](Examples#-soft-bounds)
@@ -28,6 +30,8 @@ The complete [Examples](Examples) page contains ready-to-use YAML. Use this inde
 
 - [Attribute reading](Examples#-attribute-reading)
 - [State Map for non-numeric entities](Examples#-state-map--non-numeric-entities)
+- [State strip under a temperature curve](Examples#-state-strip-under-a-temperature-curve-v403) *(v4.03)*
+- [Span annotation from a fan attribute](Examples#-span-annotation-from-a-fan-attribute-v403) *(v4.03)*
 - [Dynamic graph hours](Examples#-dynamic-graph-hours)
 - [Sparse data and points per hour](Examples#-sparse-data-with-points-per-hour)
 
@@ -36,6 +40,7 @@ The complete [Examples](Examples) page contains ready-to-use YAML. Use this inde
 - [Tap actions](Examples#-tap-actions)
 - [Interval picker and attribute switcher](Examples#-interval-picker--attribute-switcher)
 - [Scrollable graph](Examples#-scrollable-graph)
+- [Controller card with followers (sync_group)](Examples#-controller-card-with-followers-v403) *(v4.03)*
 
 ## Looking for a chart type?
 

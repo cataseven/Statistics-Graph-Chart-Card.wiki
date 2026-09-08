@@ -48,7 +48,7 @@ card_mod:
 | `.sgc-svg` | Main SVG | All vector chart elements live here. |
 | `.sgc-x-axis` / `.sgc-y-axis` | Axes | Axis `<g>` groups. Both the primary and the secondary (right) Y axis use `.sgc-y-axis` — there is no separate y2 class; the sticky secondary group additionally gets `.sgc-y-axis-sticky`. |
 | `.sgc-axis-label` / `.sgc-axis-tick` | Axes | Individual tick labels and tick marks; further qualified by `.sgc-x-label` / `.sgc-y-label` and `.sgc-x-tick` / `.sgc-y-tick` (date labels also get `.sgc-x-date-label`). |
-| `.sgc-grid` | Grid lines | The `<g>` wrapping all grid lines. To style the lines themselves target `.sgc-grid-line`, or `.sgc-y-grid-line` / `.sgc-x-grid-line` for one direction only. |
+| `.sgc-grid` | Grid lines | The `<g>` wrapping all grid lines. To style the lines themselves target `.sgc-grid-line`, or `.sgc-y-grid-line` / `.sgc-x-grid-line` for one direction only. Grid lines stay a neutral grey on every theme — see *Theme variables* below to tie them to the theme. |
 | `.sgc-now-line` | Now indicator | Vertical "now" line. |
 | **Tooltip** | | |
 | `.sgc-tooltip` | Hover tooltip | The floating box that follows the cursor (Timeline / Scatter). |
@@ -143,6 +143,37 @@ card_mod:
       color: transparent;
     }
 ```
+
+### Theme variables *(v4.03)*
+
+The card takes its colours from Home Assistant's theme, so a custom theme restyles it without any card-mod. Text, axes, legend, tooltip and fonts have always followed the theme; since v4.03 the remaining accents do too:
+
+| Part of the card | Theme variable |
+|---|---|
+| Active / hovered buttons of the date picker and interval picker (text) | `--text-primary-color` |
+| Bar hover outline | `--primary-text-color` |
+| Zoom brush edges and label | `--primary-color` |
+| Trend arrows and the tooltip's Δ (delta) rows | `--success-color` / `--error-color` — Home Assistant's own green and red on the default theme (candlestick change rows keep the candle's own colours) |
+| Labels inside State Timeline bands and state strips | dark or light text, picked automatically from the band's own colour |
+
+Grid lines are the one exception: they keep a neutral grey that works on light and dark themes alike. To tie them to the theme, set the grid colour options in the card config — no card-mod needed:
+
+```yaml
+x_grid_color: var(--divider-color)
+y_grid_color: var(--divider-color)
+```
+
+or, with card-mod, target the grid line classes (add `!important` so the rule also wins when `x_grid_color` / `y_grid_color` are set, because those are applied inline):
+
+```yaml
+card_mod:
+  style: |
+    .sgc-grid-line {
+      stroke: var(--divider-color) !important;
+    }
+```
+
+Style, width and opacity of the grid are options too — see [`x_grid_color`](General-Settings#option-x_grid_color) and [`y_grid_color`](General-Settings#option-y_grid_color) and their neighbours.
 
 ### Notes
 

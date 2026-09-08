@@ -3,6 +3,7 @@
 ## Jump to
 
 - [🔍 Brush Zoom](#-brush-zoom)
+- [📍 Crosshair Pins](#-crosshair-pins)
 - [🔽 Drill Down](#-drill-down)
 - [📥 PNG / CSV Export](#-png--csv-export)
 - [📌 Annotations](#-annotations)
@@ -27,7 +28,7 @@ Click and drag on any Timeline mode graph to zoom into a specific time range. No
 - **Instant zoom** — zooming never re-fetches data from Home Assistant; zoom and reset are immediate.
 - **Y axis follows the zoom** — the Y axis rescales to the data visible in the zoomed range, so small variations that looked flat in the full window become readable. Hard bounds (`lower_bound` / `upper_bound`) and `min_bound_range` still win, and double-clicking (double-tapping) back to the full window restores the full axis
 - **Progressive zoom** — zoom again within an already-zoomed view to drill deeper into spikes or anomalies
-- **Touch support** — works on mobile: touch and drag to select
+- **Touch support** — works on mobile: long-press, then drag to select; once zoomed, a one-finger drag pans the window *(v4.03)* — see [Mouse & Touch Behavior](#mouse--touch-behavior)
 - **Minimum 15px selection** — prevents accidental zoom from regular clicks or taps
 - **Time formatting** — selection labels show time only for ranges under 24H, date + time for longer ranges
 - **Interval picker aware** — changing the time range via the interval picker resets any active zoom and fetches fresh data
@@ -58,21 +59,72 @@ Every committed zoom — a released brush selection or a finished pinch — push
 
 No new YAML options — pinch zoom and zoom history are part of the standard brush zoom behavior.
 
-### Mobile Touch Behavior
+### Mouse & Touch Behavior
 
-On phones and tablets, touch gestures separate tooltip exploration from brush zoom:
+**Mouse (desktop)**
+
+- **Hover** — the tooltip follows the pointer; leaving the graph hides it.
+- **Click** with `crosshair: true` — pins the crosshair at that time and the tooltip stays (see [Crosshair Pins](#-crosshair-pins)). With `crosshair_pins: 2` a second click places pin **B**. Once all pins are placed, a click on empty graph area clears them.
+- **Press on a pin line** (within about 12 px) **and drag** — moves the pin; no brush zoom starts.
+- **Press and drag on empty area** — brush zoom (a drag shorter than 15 px does nothing).
+- **Double-click** — steps back one zoom level, or drills up when not zoomed. It also undoes whatever its first click did to the pins.
+- **Right and middle click** — ignored.
+- `drill_down: true` — a single click drills down. With `crosshair` on, the click places a pin instead, so combine drill-down with `crosshair: false`.
+- A zoomed window is **not** panned with the mouse — a mouse drag is always a brush. Wheel and scroll mode are unchanged.
+- Touch-screen Windows devices follow the touch rules below.
+
+**Touch (phones, tablets)**
+
+Touch gestures separate tooltip exploration from brush zoom:
 
 | Gesture | Action |
 |---|---|
-| **Tap** | Tooltip appears instantly with crosshair and values |
-| **Quick slide** | Tooltip follows finger across the graph |
-| **Hold on bar** | Tooltip + bar highlight stay visible as long as finger is held |
-| **Long press (600ms) + drag** | Brush zoom selection starts |
-| **Two-finger pinch** | Zooms the timeline live around the gesture midpoint — any finger angle, amplified response curve *(improved in v3.26)* |
-| **Double-tap** | Steps back one zoom level; full window once the history is empty *(v3.25)* |
-| **Lift finger** | Tooltip and highlights clear |
+| **Tap** | Tooltip appears instantly with crosshair and values. With `crosshair: true` it pins the crosshair instead and the tooltip stays after the finger lifts |
+| **Quick slide** | Tooltip follows the finger across the graph; while a pin is in view the finger no longer moves it |
+| **Touch a pin line and drag** | Moves the pin; the page does not scroll meanwhile |
+| **Hold on bar** | Tooltip + bar highlight stay visible as long as the finger is held |
+| **Long press (600ms) + drag** | Brush zoom selection starts (on a pin line it drags the pin instead) |
+| **Two-finger pinch** | Zooms the timeline live around the gesture midpoint — any finger angle, amplified response curve |
+| **Double-tap** | Steps back one zoom level; full window once the history is empty. Undoes whatever its first tap did to the pins |
+| **One-finger drag while zoomed** | Pans the zoomed window left or right, keeping its length and stopping at the loaded data; the released position is broadcast to Zoom Sync cards once at the end. A mostly vertical drag scrolls the page |
+| **Lift finger** | Tooltip and highlights clear — unless a pin holds them |
 
-Holding still for 600ms prepares zoom but does not activate it — zoom only starts when the finger moves. This prevents the tooltip from disappearing while exploring a single data point.
+Holding still for 600ms prepares zoom but does not activate it — zoom only starts when the finger moves. This prevents the tooltip from disappearing while exploring a single data point. In scroll mode (`max_visible_interval`) a horizontal drag scrolls the chart natively; the pan gesture only applies to a brush or pinch zoom.
+
+</details>
+
+<details>
+<summary><strong>📍 Crosshair Pins</strong></summary>
+<a id="-crosshair-pins"></a>
+
+A hover tooltip is gone the moment your finger leaves the screen. With `crosshair: true` a tap (or click) **pins** a crosshair at that time: the tooltip stays on screen, the pin can be dragged along the graph, and once all pins are placed a tap on empty graph area clears them.
+
+```yaml
+type: custom:statistics-graph-chart-card
+crosshair: true
+crosshair_pins: 2          # 1 (default) or 2
+crosshair_delta: true      # default: Δ rows when two pins are placed
+crosshair_legend: true     # optional: pinned values next to the legend entries
+entities:
+  - entity: sensor.energy_today
+  - entity: sensor.power
+```
+
+- **One pin** — the tooltip shows the values at the pinned time and stays put; hovering or sliding elsewhere no longer moves it. Drag the pin line to move it.
+- **Two pins** (`crosshair_pins: 2`) — the second tap adds pin **B**. The tooltip header becomes *A → B* with the time span between them, every series shows *value A → value B*, and with `crosshair_delta` a **Δ** row gives the change as a value and a percentage (green up, red down). With more than one numeric series a *Total A → B* row is added. For a cumulative meter that delta is the consumption between the two points. Series that show state labels instead of numbers get no Δ. When a zoom or pan leaves one pin outside the view, that side reads "—" until it is back in view.
+- **Legend readout** (`crosshair_legend: true`) — the same values appear next to each legend entry, coloured by trend when two pins are set.
+- **Sync** — the pinned time is broadcast through Tooltip Sync, so synced cards show their tooltip at that time; a card with its own pins ignores incoming hover updates.
+- Pins are session state: they are not saved, they clear when the card leaves the page, and they are not part of PNG exports. A pin outside the visible window is kept and reappears when the window covers it again; while no pin is in view the hover tooltip works as usual.
+- While `crosshair` is on, a tap is taken by the pin, so `drill_down` does not fire on tap (double-click still drills up). Double-tap and double-click undo what their first tap did to the pins.
+
+**Editor:** Overlay tab → Tooltip → **Crosshair Pins**, then **Pins**, **Pin Delta** and **Pins in Legend**.
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `crosshair` | boolean | `false` | Tap or click pins the crosshair; tooltip stays; drag the pin; tap empty area to clear when all pins are placed |
+| `crosshair_pins` | number | `1` | `1` or `2` (A → B comparison with a Total A → B row) |
+| `crosshair_delta` | boolean | `true` | Δ row per series and Δ in the Total row when two pins are set |
+| `crosshair_legend` | boolean | `false` | Show the pinned values next to each legend entry |
 
 </details>
 
@@ -197,11 +249,16 @@ annotations:
 |------|-------------|
 | `threshold` | Horizontal dashed line at a fixed value, entity state, or entity attribute |
 | `band` | Horizontal shaded band between `value` and `value_end`. Both accept numbers, entity IDs, or `entity.attribute` paths |
-| `event` | Vertical marker — entity-driven (at each state transition) or manual (fixed timestamp) |
-| `span` | Vertical shaded band — entity-driven (duration in a specific state) or manual (fixed start/end timestamps) |
+| `event` | Vertical marker — entity-driven (at each transition into a state or attribute value) or manual (fixed timestamp) |
+| `span` | Vertical shaded band — entity-driven (duration in a specific state or attribute value) or manual (fixed start/end timestamps) |
+
+An entity-driven `span` stops at *now* *(v4.03)*: the current state is never shaded into the future, even with `show_full_period: true` — the band ends where the graph lines do (see [Show Full Period](Time-History-and-Comparison#-show-full-period)).
 
 | Option | Applies to | Description |
 |--------|-----------|-------------|
+| `entity` | event, span | Entity whose history drives the annotation |
+| `state` | event, span | The state to match — or, with `attribute`, the attribute value to match. Default: `on`. Numbers compare numerically, so `100` also matches `100.0` |
+| `attribute` | event, span | Match one of the entity's attributes instead of its state, e.g. `percentage`. Dots reach nested attributes (`hvac_action`, `forecast.0.condition`) *(v4.03)* |
 | `opacity` | All types | Prominence of the annotation (0–1) — fill for bands/spans, stroke for thresholds/events, **and its label** *(v3.32)*. Default: 0.15 for bands/spans, 1 for thresholds/events |
 | `label_opacity` | All types | Opacity of the label only (0–1), overriding whatever `opacity` would give it. Default: none *(v3.32)* |
 | `show_values` | threshold, band | Show numeric values alongside the label. Default: true |
@@ -214,7 +271,7 @@ annotations:
 | `line_style` | threshold, event | `solid`, `dashed` or `dotted`. Default: `dashed` for thresholds, `dotted` for events |
 | `y_axis` | threshold, band | Set to `secondary` to position the annotation against the secondary Y axis |
 
-> The editor's annotation rows expose **Type**, **Source/Value**, **Label**, **Color**, **Opacity** and **Show Values**. The remaining options — `label_opacity`, `label_color`, `label_font_size`, `label_position`, `line_width`, `line_style` and `y_axis` — are YAML only.
+> The editor's annotation rows expose **Type**, **Source/Value** (for entity-driven events and spans: **Entity**, **Attribute** and **State**), **Label**, **Color**, **Opacity** and **Show Values**. The remaining options — `label_opacity`, `label_color`, `label_font_size`, `label_position`, `line_width`, `line_style` and `y_axis` — are YAML only.
 
 Threshold and band values accept: `22.5` (number), `sensor.x` (entity state), `sensor.x.attribute` (entity attribute with nested path support).
 
@@ -269,6 +326,24 @@ annotations:
     label: "Noon"
     color: "#e74c3c"
 ```
+
+**Attribute matching** *(v4.03)* — entity-driven spans and events normally follow the entity's **state**. Add `attribute` to follow one of its attributes instead; `state` then holds the attribute value to match. A fan that is always `on` at a low speed, for example, can highlight only the periods it ran at full speed:
+
+```yaml
+annotations:
+  - type: span
+    entity: fan.wetroom_extractor_fan
+    attribute: percentage     # follow this attribute instead of the state
+    state: 100                # …and match this value
+    label: "Boost"
+    color: "#ff6a00"
+  - type: event
+    entity: climate.living_room
+    attribute: hvac_action
+    state: heating            # a marker each time heating starts
+```
+
+Numbers compare numerically (`100` matches `100.0`), everything else compares as text. Nested attributes are reached with dots (`forecast.0.condition`). The card asks Home Assistant for the full attribute history of that entity, including updates that changed only the attribute, so a speed change while the fan stays `on` is seen. In the editor, switch the row to the Entity source and fill **Entity**, **Attribute** and **State**.
 
 **Opacity** — control the prominence of each annotation with the `opacity` option (0–1). Applies to all types: fill opacity for bands and spans, stroke opacity for threshold lines and event markers, **and the annotation's label** *(v3.32)* — so a faded annotation fades as a whole instead of keeping a solid caption on top.
 

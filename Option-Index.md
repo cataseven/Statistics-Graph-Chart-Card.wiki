@@ -2,7 +2,7 @@
 
 Find any YAML option alphabetically. Each option links directly to its row in the matching configuration reference.
 
-[A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z)
+[A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z) · [New in v4.03](#new-in-v403)
 
 ## A
 
@@ -24,6 +24,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 
 | Option | Scope | Section | Type | Default |
 |---|---|---|---|---|
+| [`bar_corner_radius`](General-Settings#option-bar_corner_radius) *(v4.03)* | General Settings | [Chart](General-Settings#chart) | number | `null` (auto) |
 | [`bar_spacing`](General-Settings#option-bar_spacing) | General Settings | [Chart](General-Settings#chart) | number | `4` |
 | [`battery_entity`](General-Settings#option-battery_entity) | General Settings | [Overlay](General-Settings#overlay) | string | `null` |
 | [`battery_low_threshold`](General-Settings#option-battery_low_threshold) | General Settings | [Overlay](General-Settings#overlay) | string/number | `20` |
@@ -59,6 +60,10 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`color`](Entity-Settings#option-color) | Entity | [Colors](Entity-Settings#colors) | string | `"#ff4757"` |
 | [`color_thresholds`](Entity-Settings#option-color_thresholds) | Entity | [Colors](Entity-Settings#colors) | object | `null` |
 | [`compare`](Entity-Settings#option-compare) | Entity | [Graph](Entity-Settings#graph) | string/number/object/list | `null` |
+| [`crosshair`](General-Settings#option-crosshair) *(v4.03)* | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
+| [`crosshair_delta`](General-Settings#option-crosshair_delta) *(v4.03)* | General Settings | [Overlay](General-Settings#overlay) | boolean | `true` |
+| [`crosshair_legend`](General-Settings#option-crosshair_legend) *(v4.03)* | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
+| [`crosshair_pins`](General-Settings#option-crosshair_pins) *(v4.03)* | General Settings | [Overlay](General-Settings#overlay) | number | `1` |
 
 ## D
 
@@ -81,6 +86,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`date_picker_modes`](General-Settings#option-date_picker_modes) | General Settings | [Calendar](General-Settings#calendar) | list | `null` |
 | [`date_picker_nav_position`](General-Settings#option-date_picker_nav_position) | General Settings | [Calendar](General-Settings#calendar) | string | `"left"` |
 | [`date_picker_position`](General-Settings#option-date_picker_position) | General Settings | [Calendar](General-Settings#calendar) | string | `top` |
+| [`date_picker_reset`](General-Settings#option-date_picker_reset) *(v4.03)* | General Settings | [Calendar](General-Settings#calendar) | boolean | `false` |
 | [`date_picker_shortcuts_position`](General-Settings#option-date_picker_shortcuts_position) | General Settings | [Calendar](General-Settings#calendar) | string | `"right"` |
 | [`date_picker_step`](General-Settings#option-date_picker_step) | General Settings | [Calendar](General-Settings#calendar) | number | `1` |
 | [`datetime_format`](Entity-Settings#option-datetime_format) | Entity | [Advanced](Entity-Settings#advanced) | string | `"system"` |
@@ -282,10 +288,13 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`state_layout`](General-Settings#option-state_layout) | General Settings | [Card](General-Settings#card) | string | `"default"` |
 | [`state_map`](Entity-Settings#option-state_map) | Entity | [Advanced](Entity-Settings#advanced) | list | `null` |
 | [`state_size`](Entity-Settings#option-state_size) | Entity | [State Row](Entity-Settings#state-row) | string | `null` |
+| [`state_strip_height`](General-Settings#option-state_strip_height) *(v4.03)* | General Settings | [Chart](General-Settings#chart) | number | `16` |
+| [`state_strip_labels`](General-Settings#option-state_strip_labels) *(v4.03)* | General Settings | [Chart](General-Settings#chart) | boolean | `true` |
 | [`state_timeline_corner_radius`](General-Settings#option-state_timeline_corner_radius) | General Settings | [Chart](General-Settings#chart) | number | `3` |
 | [`state_timeline_label_font_size`](General-Settings#option-state_timeline_label_font_size) | General Settings | [Chart](General-Settings#chart) | number | `10` / `11` |
 | [`state_timeline_show_labels`](General-Settings#option-state_timeline_show_labels) | General Settings | [Chart](General-Settings#chart) | boolean | `true` |
 | [`statistic_id`](Entity-Settings#option-statistic_id) | Entity | [General](Entity-Settings#general) | string | `null` |
+| [`sync_group`](General-Settings#option-sync_group) *(v4.03)* | General Settings | [Calendar](General-Settings#calendar) | string | `null` |
 
 ## T
 
@@ -368,6 +377,19 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`z_index`](Entity-Settings#option-z_index) | Entity | [Graph](Entity-Settings#graph) | number | `0` |
 | [`zoom_sync`](General-Settings#option-zoom_sync) | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
 | [`zoom_sync_group`](General-Settings#option-zoom_sync_group) | General Settings | [Overlay](General-Settings#overlay) | string | `null` |
+
+## New in v4.03
+
+New options (each also sits in its alphabetical table above): [`bar_corner_radius`](General-Settings#option-bar_corner_radius), [`crosshair`](General-Settings#option-crosshair), [`crosshair_pins`](General-Settings#option-crosshair_pins), [`crosshair_delta`](General-Settings#option-crosshair_delta), [`crosshair_legend`](General-Settings#option-crosshair_legend) (see [Crosshair Pins](Zoom-Export-and-Tools#-crosshair-pins)), [`date_picker_reset`](General-Settings#option-date_picker_reset), [`sync_group`](General-Settings#option-sync_group), [`state_strip_height`](General-Settings#option-state_strip_height), [`state_strip_labels`](General-Settings#option-state_strip_labels).
+
+New values on existing options:
+
+| Option | New value | What it does |
+|---|---|---|
+| [`graph_type`](Entity-Settings#option-graph_type) | `state_strip` | Draws the entity as a band of coloured states under the X axis instead of as a curve. Row height and in-band labels come from `state_strip_height` / `state_strip_labels`; binary and select-style entities are coloured automatically, or give the entity a `state_map` with a `color:` per state. |
+| [`chart_mode`](General-Settings#option-chart_mode) | `controller` | Turns the card into a chart-less one-row card that holds only the date-picker bar and drives every card in its `sync_group`. Also available from the card picker as `type: custom:statistics-graph-chart-controller`. See [Date Picker](Time-History-and-Comparison#controller-card--pickers-without-a-chart-v403). |
+| [`date_picker_modes`](General-Settings#option-date_picker_modes) / [`date_picker_default_mode`](General-Settings#option-date_picker_default_mode) | `last_1h`, `last_6h`, `last_12h` | Rolling windows ending at *now*, shown as the `1H` / `6H` / `12H` buttons — they count exact elapsed hours, even across a daylight-saving change. |
+| [`annotations`](General-Settings#option-annotations) | `attribute` (per entry) | Entity-driven `event` / `span` entries can match one of the entity's attributes instead of its state; `state` then holds the attribute value (dots reach nested attributes, numbers compare numerically). See [Annotations](Zoom-Export-and-Tools#-annotations). |
 
 ---
 

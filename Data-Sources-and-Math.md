@@ -39,11 +39,19 @@ An entity-level `data_source` overrides the card-level one; entities without the
 | `statistics` | 5-minute long-term statistics — roughly **50× less data** for chatty sensors, so fetches are far cheaper and faster. Values track raw history closely but are not tick-identical. | Power meters, CPU load, network counters — anything that updates every few seconds, especially over long windows. |
 | `history` | Raw recorder history — every individual sample, exactly as recorded. | You need exact raw values or detail finer than 5 minutes. |
 
+Raw history is requested over the WebSocket connection, the same way Home Assistant's own history cards fetch it; only a Home Assistant build too old to know that command falls back to the REST history API. *(v4.03)*
+
 ### Automatic high-frequency detection *(new in v4.02)*
 
-Under `auto`, the card watches what its history queries actually return. When one comes back flood-sized — **more than 1,000 rows** and **more than 200 rows per hour** of window — the card marks that sensor as high-frequency, switches it to the statistics source on the spot, and remembers the decision in your browser for a week, so the expensive query only runs once. A one-time console note reports which sensor was switched.
+Under `auto`, the card watches what its history queries actually return. When one comes back flood-sized — a window of **at least 6 hours** whose response holds **more than 5,000 rows** and **more than 200 rows per hour** *(thresholds v4.03)* — the card marks that sensor as high-frequency, switches it to the statistics source on the spot, and remembers the decision in your browser for a week, so the expensive query only runs once. A one-time console note reports which sensor was switched.
+
+A flagged sensor still falls back to raw history whenever you ask for finer detail than statistics can give — a window of 12 hours or less bucketed below the 5-minute statistics period. Each card decides for itself, so a close-up card keeps its full detail while day and week cards on the same sensor keep the cheap statistics path. *(v4.03)*
 
 To keep raw samples for a sensor anyway, set `data_source: history` on that entity — explicit `data_source` settings always win over the detection.
+
+### `aggregate_func: change` with `change_ignore_zero`
+
+When a series comes from long-term statistics and [`change_ignore_zero`](Entity-Settings#option-change_ignore_zero) is on, the per-bucket change is recomputed from the statistics `state` column so that a counter's transient `0` readings are not re-counted as consumption. *(v4.03)* That recomputed value can never exceed Home Assistant's own `change` for the same row, so the card never reports consumption Home Assistant did not count. Periodic utility meters — helpers with a `meter_period`, or any sensor whose `state` column keeps dropping between rows — use Home Assistant's `change` directly, because their `state` is a per-period counter rather than a running total; cumulative counters keep the transient-zero protection.
 
 </details>
 
@@ -275,12 +283,25 @@ entities:
 
 ### How it works
 
-The reference entity's own history is fetched alongside your data and read as a **step function**: every sample of the main entity is combined with the reference value that was valid at that moment. The math runs **before bucketing**, so `avg` over a bucket is the average *of the difference*, and `min`/`max` are the smallest/largest *instantaneous* gap — not `min(A) − min(B)`.
+The reference entity's own history is fetched alongside your data and read as a **step function**: every sample of the main entity is combined with the reference value that was valid at that moment. The math runs **before bucketing**, so `avg` over a bucket is the average *of the difference*, and `min`/`max` are the smallest/largest *instantaneous* gap — not `min(A) − min(B)`. With a delta aggregation (`change`, `diff`, `sum`, `delta`) the two entities are combined **per bucket** instead — see the next section. *(v4.03)*
 
 ### Rules worth knowing
 
 - **Reversed operators.** `reverse_subtract` gives `B − A` and `reverse_divide` gives `B ÷ A`. This is not the same as swapping the two entity ids: the **main** entity supplies the timeline the reference is sampled onto, plus the unit, aggregation, data source, colour and offset. Keep the better-sampled sensor as `entity:` and flip the arithmetic instead (e.g. `COP = heat ÷ power` while `power` stays the main series).
-- **`subtract` / `add` / `reverse_subtract` combine levels.** They are **refused** when `aggregate_func` is `change`, `diff`, `sum` or `delta` — those are already per-bucket deltas, so subtracting a level from them is meaningless. The series renders empty and logs one console warning. Use a level aggregation (`avg`, `min`, `max`, `last`, `first`, `median`) instead. `multiply` / `divide` are allowed with every aggregation — that is exactly what `price_entity` does.
+- **`subtract` / `add` / `reverse_subtract` combine levels — or, with a delta aggregation, whole buckets.** With `avg`, `min`, `max`, `last`, `first` or `median` the reference is sampled at each of the main entity's readings. With `change`, `diff`, `sum` or `delta` *(v4.03)* the two entities are first aggregated the same way (for statistics-fed series that is Home Assistant's own per-period `change`), then combined per bucket — the way to add two daily-production meters into one monthly total:
+
+  ```yaml
+  entities:
+    - entity: sensor.goodwe_today_s_pv_generation
+      name: Total production
+      ref_entity: sensor.solaredge_production_today
+      ref_op: add
+      aggregate_func: sum
+      graph_type: bar
+  group_by: month
+  ```
+
+  A bucket in which one side has no data counts that side as 0, so a month with only one inverter reporting still shows the other's production; `price_entity` is applied to both sides. The bucket-wise path needs an `entity:` series in a bucketed chart — a `statistic_id`-only or attribute series still renders empty with a console warning. `multiply` / `divide` are allowed with every aggregation — that is exactly what `price_entity` does.
 - **Carry-forward, but nothing invented.** The reference is held until it next changes — the same rule Home Assistant itself uses for a state, and the same one `price_entity` follows. That is what makes a step-shaped reference (a setpoint, an `input_number`, a mode) work. What the card will *not* do is invent a value **before** the reference's first sample: that stretch is a gap. Since the card carries values across gaps by default, a reference that dies mid-window shows as a flat line — add `break_on_null: true` if you would rather the line break there.
 - **Both operands should share a unit** for `subtract`/`add`; the result keeps the main entity's unit. For `multiply`/`divide` set `unit` yourself.
 - `value_factor` and `invert` apply to the **main entity only**, before the combination.

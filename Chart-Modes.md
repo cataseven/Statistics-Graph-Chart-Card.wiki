@@ -4,6 +4,7 @@
 
 - [Timeline *(default)*](#timeline-default)
 - [Candlestick (OHLC)](#candlestick-ohlc)
+- [State Strips *(new in v4.03)*](#state-strips-new-in-v403)
 - [Scatter](#scatter)
 - [Pie Chart](#pie-chart)
 - [Ranking](#ranking)
@@ -17,6 +18,7 @@
 - [Box Plot *(new in v3.21)*](#box-plot-new-in-v321)
 - [Waterfall *(new in v3.21)*](#waterfall-new-in-v321)
 - [Histogram *(new in v3.21)*](#histogram-new-in-v321)
+- [Controller *(new in v4.03)*](#controller-new-in-v403)
 - [Chart Mode Compatibility](#chart-mode-compatibility)
 
 ## 🎯 Chart Modes
@@ -26,9 +28,20 @@ The `chart_mode` option at the card level controls the overall visualization. Ea
 
 ### Timeline *(default)*
 
-Classic time-series chart. Entities can individually be `line`, `step`, `bar`, or `candlestick`. Interval bars and candles align to clean clock boundaries and sit centered on the X-axis ticks. All Timeline-specific options (axes, grid, stacked, scroll, annotations, offset, zoom) are available.
+Classic time-series chart. Entities can individually be `line`, `step`, `bar`, or `candlestick` — or, since **v4.03**, `state_strip`, a band of states drawn under the X axis (see [State Strips](#state-strips-new-in-v403)). Interval bars and candles align to clean clock boundaries and sit centered on the X-axis ticks. All Timeline-specific options (axes, grid, stacked, scroll, annotations, offset, zoom) are available.
 
 ![image2](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/bar.png)
+
+**Bar corners** *(v4.03)* — bar corners are rounded automatically: up to 5 px, and never more than half the bar's width or height, so a short bar keeps its shape instead of turning into an oval. Set `bar_corner_radius` to choose the radius in pixels yourself; `0` gives square corners (negative values count as `0`). In `stacked` charts only the outer end of each stack is rounded (up to the outer segment's own height) — the segments below stay square, so a stack reads as one bar with a rounded top (or bottom, for negative stacks); a stack with a single bar series keeps all four corners. Timeline mode only; in the editor the field sits in the Chart tab, below *Bar Spacing*.
+
+```yaml
+type: custom:statistics-graph-chart-card
+bar_spacing: 4
+bar_corner_radius: 0     # square corners; leave empty for automatic rounding (up to 5 px)
+entities:
+  - entity: sensor.daily_energy
+    graph_type: bar
+```
 
 ### Candlestick (OHLC)
 
@@ -59,6 +72,30 @@ points_per_hour: 12   # 12 → one candle every 5 minutes
 ```
 
 **Tip:** each candle covers exactly one data bucket. Use `points_per_hour` (history) or `group_by: date` / `week` / `month` (long-range statistics) to choose how much time a candle spans. Fewer, wider candles give clearer wicks; very high point counts produce thin single-sample candles with little or no wick.
+
+### State Strips *(new in v4.03)*
+
+Set `graph_type: state_strip` on an entity to draw it as a band of colored states **under the X axis** instead of as a curve — on the same time scale as the lines above it. This is the way to see *why* a curve moved: when the air conditioner ran, when a door was open, when someone was home. It is a Timeline-mode feature: the numeric entities in the same card keep every Timeline option. In the editor, pick **State Strip** from the entity's Graph Type.
+
+```yaml
+type: custom:statistics-graph-chart-card
+hours_to_show: 24
+entities:
+  - entity: sensor.room_temperature
+  - entity: sensor.outdoor_temperature
+  - entity: binary_sensor.air_conditioner
+    name: AC
+    graph_type: state_strip
+```
+
+- **Any number of strips.** Each one gets its own row under the axis, in configuration order.
+- **Colors.** Binary and select-style entities are colored automatically, one color per state. To choose your own, give the entity a [`state_map`](Entity-Settings#option-state_map) with a `color:` per state — the same option [State Timeline](#state-timeline) mode uses.
+- **Reading values.** Hovering the chart adds the strip's state to the tooltip next to the numeric values (*AC on*), and the strip's current state also appears in the state row. Strips never take part in the Y axis, the totals, stacking or auto-scaling — they carry states, not numbers.
+- **Space.** Strips are drawn inside the card's existing height, so the curve area shrinks a little for each row. Raise `height` (or `state_strip_height`, default `16` px, range 6–60) to taste.
+- **Labels.** `state_strip_labels` (default `true`) draws the state name inside each band where it is wide enough; set it to `false` for clean color bands — the tooltip still names the state.
+- **Live edge.** A strip stops at *now*: the last known state is never drawn into the future, even with `show_full_period: true`.
+
+Strips need per-state history, so they always read raw recorder history and are never bucketed or downsampled; on `group_by: month` / `year` views (where the X axis is slotted rather than linear) they are not drawn. Want a whole card of state rows instead? Use [State Timeline](#state-timeline) mode.
 
 ### Scatter
 
@@ -304,7 +341,7 @@ Requires at least 3 entities. Each entity's value is normalized to its `lower_bo
 
 ### State Timeline
 
-Displays horizontal colored bars showing state changes over time — one row per entity. Entity names appear on the left, state labels inside each segment when wide enough. Hover for a tooltip showing state name, duration, and time range. Works with `binary_sensor`, `input_boolean`, `input_select`, and any entity with a `state_map`.
+Displays horizontal colored bars showing state changes over time — one row per entity. Entity names appear on the left, state labels inside each segment when wide enough. Hover for a tooltip showing state name, duration, and time range. Works with `binary_sensor`, `input_boolean`, `input_select`, and any entity with a `state_map`. Want the same state bands **under a numeric graph** instead of a whole card of rows? Stay in Timeline mode and set `graph_type: state_strip` on the entity — see [State Strips](#state-strips-new-in-v403) *(v4.03)*.
 
 
 ```yaml
@@ -474,25 +511,52 @@ directly comparable; the tooltip shows the bin range, the count, and the share (
 follows `show_tooltip_total`).
 
 
+### Controller *(new in v4.03)*
+
+`chart_mode: controller` draws **no chart at all**: the card becomes a one-row bar holding only the date picker, and it drives every chart card that shares its `sync_group`. The same thing is available as its own card type — **Statistics Graph Chart Controller** (`custom:statistics-graph-chart-controller`), straight from the card picker. It fetches no data and needs no entities; chart-only options are ignored.
+
+```yaml
+# the controller
+type: custom:statistics-graph-chart-controller
+sync_group: home
+card_header: Period
+
+# a chart it drives — no picker of its own, just the same group
+type: custom:statistics-graph-chart-card
+sync_group: home
+entities:
+  - entity: sensor.living_room_temperature
+```
+
+- **One bar, one active state** — calendar periods (D/W/M/Y with ◀ ▶ and the calendar popup) and rolling windows share the bar. A controller defaults to D/W/M/Y + `1H`, `6H`, `12H`, `24H`, `7D`, `30D`; `date_picker_modes` chooses the buttons and `date_picker_default_mode` the starting view.
+- **Reset** — the ↺ button returns to `date_picker_default_mode` (or the first visible mode) and clears a custom range. A controller shows it by default; `date_picker_reset: false` hides it.
+- **Late joiners** — a chart card that loads after the controller asks for the current period when it connects, so it never starts out of step; the selection is remembered per group in the browser.
+- **More pickers** — it can also host the **Resolution** and **Group By** pickers (`show_pph_picker: true` / `show_group_by_picker: true`); Reset clears those overrides too.
+- **Layout** — the card reports one row (`rows: auto`, full width in Sections view by default); override with `grid_options`.
+
+In the editor, Chart Mode → **Controller** keeps only the picker settings: the Calendar tab, the Overlay tab reduced to the Resolution / Group By pickers, and the Card Settings panel. Full guide — `sync_group`, the rolling `1H` / `6H` / `12H` modes and group behavior: [Controller card](Time-History-and-Comparison#controller-card--pickers-without-a-chart-v403) and [Multi-Card Sync](Multi-Card-Sync).
+
 ### Chart Mode Compatibility
 
 Not all card options apply to every mode — the ✅ / — cells below describe what each mode actually *draws*.
 
 Since **v3.32** the visual editor also hides options per chart mode, down to the individual toggle: a heading disappears once everything under it is hidden, a tab once all its headings are, and you are moved to the first surviving tab. It only hides what provably does nothing — anything that reaches the shared data pipeline, the legend, the state row or the tooltip stays visible in every mode, so entity **Graph Type**, **Range Band**, `y_axis`, `break_on_null`, `points_per_hour`, `invert` and the colour thresholds remain editable even in modes where this table shows a dash. Nothing is deleted either: a hidden option keeps its YAML value and reappears when you switch back.
 
-| Feature | Timeline | State Timeline | Scatter | Pie | Ranking | Radial Bar | Polar Area | Radar | Heatmap | Calendar | Gauge | Box Plot | Waterfall | Histogram |
-|---------|----------|----------------|---------|-----|---------|------------|------------|-------|---------|----------|-------|----------|-----------|-----------|
-| Y / X axes | ✅ | X only | ✅ | — | — | — | — | — | Own axes | Own axes | Dial | Own axes | Own axes | Own axes |
-| Grid | ✅ | — | ✅ | — | — | — | Grid circles | Polygon grid | — | — | — | Own grid | Own grid | Own grid |
-| Stacked | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Offset | ✅ | — | — | — | — | — | — | — | — | — | — | ✅ | ✅ | ✅ |
-| Period compare | ✅ | ✅ | — | — | — | — | — | — | — | — | — | — | — | — |
-| Annotations | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Zoom brush | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Drill down | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Scroll | ✅ | ✅ | — | — | — | — | — | — | — | — | — | — | — | — |
-| Sparkline | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Range Band | ✅ | — | — | — | — | — | — | — | — | — | Arc = range | Box = spread | — | — |
-| Entity limit | ∞ | ∞ | 2 | ∞ | ∞ | ∞ | ∞ | 3+ | 1 | 1 | ∞ | ∞ | ∞ | ∞ |
-| Entity graph_type | line/step/bar/candlestick | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| lower/upper_bound | Y axis range | — | — | — | — | 0–100% range | — | Normalization | Color scale | Color scale | Dial Min/Max | — | — | — |
+| Feature | Timeline | State Timeline | Scatter | Pie | Ranking | Radial Bar | Polar Area | Radar | Heatmap | Calendar | Gauge | Box Plot | Waterfall | Histogram | Controller *(v4.03)* |
+|---------|----------|----------------|---------|-----|---------|------------|------------|-------|---------|----------|-------|----------|-----------|-----------|------------|
+| Y / X axes | ✅ | X only | ✅ | — | — | — | — | — | Own axes | Own axes | Dial | Own axes | Own axes | Own axes | — |
+| Grid | ✅ | — | ✅ | — | — | — | Grid circles | Polygon grid | — | — | — | Own grid | Own grid | Own grid | — |
+| Stacked | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Offset | ✅ | — | — | — | — | — | — | — | — | — | — | ✅ | ✅ | ✅ | — |
+| Period compare | ✅ | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Annotations | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Zoom brush | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Drill down | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Scroll | ✅ | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Sparkline | ✅ | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Range Band | ✅ | — | — | — | — | — | — | — | — | — | Arc = range | Box = spread | — | — | — |
+| Entity limit | ∞ | ∞ | 2 | ∞ | ∞ | ∞ | ∞ | 3+ | 1 | 1 | ∞ | ∞ | ∞ | ∞ | None |
+| Entity graph_type | line/step/bar/candlestick/state_strip *(v4.03)* | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| lower/upper_bound | Y axis range | — | — | — | — | 0–100% range | — | Normalization | Color scale | Color scale | Dial Min/Max | — | — | — | — |
+
+*[Controller](#controller-new-in-v403) draws no chart at all — it is the date-picker bar on its own, so none of the drawing options above apply to it.*

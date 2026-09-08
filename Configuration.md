@@ -14,6 +14,8 @@ Chart Mode plus everything about the chart itself — data window, overlays, axe
 - [Y Axis](General-Settings#y-axis)
 - [Calendar](General-Settings#calendar)
 
+> **Controller mode** *(v4.03)*: Chart Mode → **Controller** (or `chart_mode: controller`, the same thing as the *Statistics Graph Chart Controller* card from the card picker) turns the card into a chart-less picker bar that drives every card sharing its [`sync_group`](General-Settings#option-sync_group). The editor then shows only the [Calendar](General-Settings#calendar) tab (Sync Group, Reset Button, Visible Modes, Default Mode, Window Step, alignment), the [Overlay](General-Settings#overlay) tab reduced to the Resolution / Group By pickers, and the Card Settings panel — the Entities panel is hidden. See [Date Picker → Controller card](Time-History-and-Comparison#-date-picker).
+
 ## Card Settings
 
 Everything about the card around the chart — all documented in the [Card](General-Settings#card) section:

@@ -5,13 +5,17 @@
 - [Basic: Single Sensor](#basic-single-sensor)
 - [🌡️ Multi-Entity with Dual Axes](#-multi-entity-with-dual-axes)
 - [⚡ Bar Chart with Legend](#-bar-chart-with-legend)
+- [➕ Two Inverters Summed per Month (v4.03)](#-two-inverters-summed-per-month-v403)
 - [🎯 Period Highlight](#-period-highlight)
+- [📍 Crosshair Pins on an Energy Meter (v4.03)](#-crosshair-pins-on-an-energy-meter-v403)
 - [🎨 Color Thresholds](#-color-thresholds)
 - [📈 Rise/Fall Colors](#-risefall-colors)
 - [🎨 Color Templates](#-color-templates)
 - [➖ Average Line](#-average-line)
 - [🔗 Attribute Reading](#-attribute-reading)
 - [🔀 State Map — Non-Numeric Entities](#-state-map--non-numeric-entities)
+- [📊 State Strip under a Temperature Curve (v4.03)](#-state-strip-under-a-temperature-curve-v403)
+- [📌 Span Annotation from a Fan Attribute (v4.03)](#-span-annotation-from-a-fan-attribute-v403)
 - [📏 Fixed Value Reference Line](#-fixed-value-reference-line)
 - [〰️ Soft Bounds](#-soft-bounds)
 - [📡 Dynamic Y Axis Bounds](#-dynamic-y-axis-bounds)
@@ -20,6 +24,7 @@
 - [⏩ Sparse Data with Points Per Hour](#-sparse-data-with-points-per-hour)
 - [🎚️ Interval Picker & Attribute Switcher](#-interval-picker--attribute-switcher)
 - [🔍 Scrollable Graph](#-scrollable-graph)
+- [🎛️ Controller Card with Followers (v4.03)](#-controller-card-with-followers-v403)
 - [↔️ Icon Position](#-icon-position)
 - [🏆 Full Example](#-full-example)
 
@@ -90,6 +95,35 @@ entities:
 
 ---
 
+### ➕ Two Inverters Summed per Month *(v4.03)*
+
+Add two production meters into one series without a template sensor. With `ref_op: add` and a delta aggregation (`sum`, `change`, `diff` or `delta`) both entities are aggregated the same way first and then combined bucket by bucket — so each month is the sum of both inverters' daily production.
+
+
+```yaml
+type: custom:statistics-graph-chart-card
+card_header: PV Production
+graph_start: year
+group_by: month
+entities:
+  - entity: sensor.goodwe_today_s_pv_generation
+    name: Total production
+    ref_entity: sensor.solaredge_production_today
+    ref_op: add
+    aggregate_func: sum
+    graph_type: bar
+    color: "#f1c40f"
+    show_in_legend: true
+```
+
+- A bucket in which one side has no data counts that side as 0, so a month with only one inverter reporting still shows the other's production.
+- `price_entity`, if set, is applied to both sides.
+- The bucket-wise path needs an `entity:` series in a bucketed chart — a `statistic_id`-only or attribute series still renders empty.
+- `subtract` and `reverse_subtract` work the same way (production minus consumption per day, for example); the result keeps the main entity's unit.
+- With level aggregations (`avg`, `min`, `max`, `last`, `first`, `median`) the reference is combined sample by sample instead — see [Two-Entity Math](Data-Sources-and-Math#-two-entity-math-ref_entity).
+
+---
+
 ### 🎯 Period Highlight
 
 On bar charts, hovering a bar shades the background of the entire period under the cursor — a soft band spanning the full bar slot — so it is immediately clear which period a tooltip or value belongs to. It is most useful with several entities drawn side by side, where the thin gaps between adjacent periods otherwise make the boundaries hard to read.
@@ -113,6 +147,35 @@ entities:
 - Works whether or not `show_tooltip` is enabled — turn the tooltip off and you still get the period band on hover.
 - In the visual editor it lives in the **Tooltip** section.
 - Available in Timeline mode (bar and line charts).
+
+---
+
+### 📍 Crosshair Pins on an Energy Meter *(v4.03)*
+
+On a phone the hover tooltip is gone the moment your finger lifts. With `crosshair: true` a tap **pins** the crosshair and the tooltip stays; with `crosshair_pins: 2` a second tap places pin **B** and the tooltip reads the change between the two points — for a cumulative meter that is the consumption between them, no mental arithmetic needed.
+
+
+```yaml
+type: custom:statistics-graph-chart-card
+card_header: Energy Meter
+hours_to_show: 24
+crosshair: true
+crosshair_pins: 2          # 1 (default) or 2
+crosshair_delta: true      # default: Δ rows when two pins are placed
+crosshair_legend: true     # optional: pinned values next to the legend entries
+entities:
+  - entity: sensor.energy_meter_total
+    name: Meter
+    color: "#2ecc71"
+    show_in_legend: true
+```
+
+- Tap (or click) once for pin **A**, again for pin **B**; drag a pin line to move it. Once all pins are placed, a tap on empty graph area clears them.
+- The tooltip header becomes *A → B* with the time span between the pins, every series shows *value A → value B*, and the **Δ** row gives the change as a value and a percentage (green up, red down). With more than one numeric series a *Total A → B* row is added.
+- `crosshair_legend: true` repeats the pinned values next to each legend entry.
+- While `crosshair` is on, a tap places a pin instead of drilling down — combine `drill_down` with `crosshair: false`.
+- Pins are session state: not saved, not part of PNG exports. The pinned time travels through [Tooltip Sync](Multi-Card-Sync#-tooltip-sync), so synced cards show their tooltip at that moment too.
+- Editor location, one-pin behavior and the touch gestures: [Crosshair Pins](Zoom-Export-and-Tools#-crosshair-pins).
 
 ---
 
@@ -382,6 +445,79 @@ Two honest limitations of the recipe:
 
 ---
 
+### 📊 State Strip under a Temperature Curve *(v4.03)*
+
+Set `graph_type: state_strip` on an entity to draw it as a band of colored states **under the X axis** instead of as a curve — on the same time scale as the lines above it. This is the way to see *why* a curve moved: when the air conditioner ran, when the window was open.
+
+
+```yaml
+type: custom:statistics-graph-chart-card
+card_header: Living Room
+hours_to_show: 24
+state_strip_height: 16      # default; 6–60 px per strip row
+state_strip_labels: true    # default; false = clean color bands, the tooltip still names the state
+entities:
+  - entity: sensor.room_temperature
+    name: Temperature
+    color: "#ff6b35"
+
+  # colored automatically, one color per state
+  - entity: binary_sensor.air_conditioner
+    name: AC
+    graph_type: state_strip
+
+  # your own colors and labels via state_map
+  - entity: binary_sensor.balcony_window
+    name: Window
+    graph_type: state_strip
+    state_map:
+      - value: "off"
+        label: Closed
+        color: grey
+      - value: "on"
+        label: Open
+        color: "#3498db"
+```
+
+- Any number of strips — each one gets its own row under the axis, in configuration order.
+- Binary and select-style entities are colored automatically. To choose your own, give the entity a `state_map` with a `color:` per state — the same option the [State Timeline](Chart-Modes#state-timeline) chart mode uses.
+- Hovering the chart adds the strip's state to the tooltip next to the numeric values (*AC on*), and the strip's current state also appears in the state row. Strips never take part in the Y axis, the totals, stacking or auto-scaling — they carry states, not numbers.
+- Strips are drawn inside the card's existing height, so the curve area shrinks a little for each row. Raise `height` (or lower `state_strip_height`) to taste.
+- A strip stops at *now*: the last known state is never drawn into the future, even with `show_full_period: true`.
+- Strips always read raw recorder history and are never bucketed; on `group_by: month` / `year` views they are not drawn. Timeline mode only. Full guide: [State Strips](Chart-Modes#state-strips-new-in-v403).
+
+---
+
+### 📌 Span Annotation from a Fan Attribute *(v4.03)*
+
+Entity-driven `span` and `event` annotations normally follow the entity's **state**. Add `attribute` to follow one of its attributes instead — `state` then holds the attribute value to match. A fan that is always `on` at a low speed can highlight only the periods it ran at full speed:
+
+
+```yaml
+type: custom:statistics-graph-chart-card
+card_header: Wet Room
+hours_to_show: 24
+entities:
+  - entity: sensor.wetroom_humidity
+    name: Humidity
+    color: "#00bcd4"
+annotations:
+  - type: span
+    entity: fan.wetroom_extractor_fan
+    attribute: percentage     # follow this attribute instead of the state
+    state: 100                # …and match this value
+    label: "Boost"
+    color: "#ff6a00"
+```
+
+- Numbers compare numerically (`100` also matches `100.0`), everything else compares as text. Nested attributes are reached with dots (`forecast.0.condition`).
+- The same works for an `event` marker — `attribute: hvac_action` with `state: heating` on a `climate.` entity puts a marker at every heating start.
+- The card asks Home Assistant for the full attribute history of that entity, including updates that changed only the attribute, so a speed change while the fan stays `on` is seen.
+- An entity-driven span ends at *now* — it is never drawn into the future, even with `show_full_period: true`.
+- In the editor, entity-driven annotation rows have **Entity**, **Attribute** and **State** fields. All annotation types and options: [Annotations](Zoom-Export-and-Tools#-annotations).
+
+---
+
 ### 📏 Fixed Value Reference Line
 
 Draw a flat horizontal line at the current value of an entity. Useful for showing targets or limits alongside historical data.
@@ -605,6 +741,46 @@ The graph starts scrolled to the right (most recent data). Y-axis labels stay fi
 On mobile/touch devices, swipe always works regardless of the scroll mode setting.
 
 > 💡 Combines well with the **Interval Picker** — select "7D" to get a wide range, then scroll through it with a 6-hour visible window.
+
+---
+
+### 🎛️ Controller Card with Followers *(v4.03)*
+
+One picker bar for a whole dashboard. A **Statistics Graph Chart Controller** is a one-row card that contains only the date-picker bar — no chart, no entities, no data of its own — and drives every chart card that shares its `sync_group`. The chart cards need nothing but the same group name.
+
+
+```yaml
+# Card 1 — the controller (card picker: "Statistics Graph Chart Controller")
+type: custom:statistics-graph-chart-controller
+sync_group: home
+card_header: Period
+date_picker_modes: [day, week, month, year, last_1h, last_6h, last_12h, last_24h, last_7d, last_30d]   # the default set
+date_picker_default_mode: last_24h    # optional: open here on every load
+
+# Card 2 — Temperature (follows the controller, no picker of its own)
+type: custom:statistics-graph-chart-card
+sync_group: home
+card_header: Temperature
+entities:
+  - entity: sensor.living_room_temperature
+    color: "#ff6b35"
+
+# Card 3 — Power (also follows)
+type: custom:statistics-graph-chart-card
+sync_group: home
+card_header: Power
+entities:
+  - entity: sensor.house_power
+    color: "#3498db"
+```
+
+- Calendar periods (D/W/M/Y with ◀ ▶, the calendar popup with presets and custom ranges) and rolling windows (`1H`, `6H`, `12H`, `24H`, `7D`, `30D` …) share one bar with one active state. Choose the buttons with `date_picker_modes`.
+- The ↺ **Reset** button returns to `date_picker_default_mode` (or the first visible mode) and clears a custom range. A controller shows it by default (`date_picker_reset: false` hides it); a normal chart card gets it with `date_picker_reset: true`.
+- `sync_group` fills the picker group keys that are left empty (`date_picker_group`, `pph_picker_group`, `group_by_picker_group`, and `interval_picker_group` on chart cards), so one name is enough on both sides. Follower cards should not show a date picker of their own — if one does, both are masters and the last click wins.
+- A chart card that loads after the controller asks for the current period when it connects, so it never starts out of step. The selection is remembered per group in the browser.
+- The controller can also host the **Resolution** and **Group By** pickers (`show_pph_picker: true` / `show_group_by_picker: true`); Reset clears those overrides too.
+- Any card becomes a controller with `chart_mode: controller`. The card reports one row (`rows: auto`, full width in Sections view by default); override with `grid_options`.
+- More on picker groups: [Date Picker](Time-History-and-Comparison#-date-picker) and [Multi-Card Sync](Multi-Card-Sync).
 
 ---
 

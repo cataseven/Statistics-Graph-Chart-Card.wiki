@@ -42,6 +42,7 @@ The date picker bar shows the current period label with arrow buttons to move fo
 - **D / W / M / Y** — switch between Day, Week, Month, and Year views
 - **◀ ▶** — navigate to the previous/next period
 - **📅** — open the calendar popup for direct date selection
+- **↺** — *(v4.03)* optional Reset button: `date_picker_reset: true` adds it to any date picker bar; it returns to `date_picker_default_mode` (or the first visible mode) and clears any custom range. A [Controller card](#controller-card--pickers-without-a-chart-v403) shows it by default (`date_picker_reset: false` hides it there)
 
 **Layout:** the ‹ period › navigator and the D/W/M/Y + 📅 shortcuts can each sit `left` / `center` / `right`:
 
@@ -81,6 +82,8 @@ This is ideal for dashboards where you want one date picker controlling multiple
 
 The same mechanism exists for the other on-card controls: `interval_picker_group` for the Interval Picker, and `pph_picker_group` / `group_by_picker_group` for the on-card Points/Hour and Group By pickers — each group is independent.
 
+*(v4.03)* One key covers all four: `sync_group: home` fills `date_picker_group`, `interval_picker_group`, `pph_picker_group` and `group_by_picker_group` that are left empty, so a set of cards needs nothing but the same `sync_group`. A picker group you set explicitly is left as it is. To drive a group without any chart at all, see [Controller card](#controller-card--pickers-without-a-chart-v403) below.
+
 ### Customizing Modes
 
 Control which period buttons appear with `date_picker_modes`:
@@ -112,9 +115,42 @@ The card renders N× the selected period but opens showing **exactly the period 
 
 **With forecast data** (`data_attribute` entities or `forecast_horizon` data whose points reach into the future — weather, prices): the chart opens with the **current** period in view (right edge at "now"), with the forecast reachable by scrolling **right** and history by scrolling left. This also works together with `graph_start`: normally `graph_start` cuts the window at the period's end, but with the multiplier active the forecast tail is rendered and scrollable, and the viewport spans the full selected period (so the scale doesn't creep as the day progresses). `show_full_period` is the exception — it keeps its "whole period, cut at its end" contract.
 
-### Rolling windows (Last 24H … Last 12M)
+### Controller card — pickers without a chart *(v4.03)*
 
-Alongside the calendar modes, the picker offers **rolling windows** that always end at *now*: `last_24h`, `last_3d`, `last_7d`, `last_15d`, `last_30d`, `last_90d`, `last_180d`, `last_12m`. Unlike Day / Week / Month / Year (which snap to calendar boundaries), these show the **last *N* up to the current moment**, and the ◀ ▶ arrows jump a full *N* back/forward (e.g. the previous 7 days).
+A **Statistics Graph Chart Controller** is a one-row card that contains only the date-picker bar and drives every chart card that shares its group. Add it from the card picker (*Statistics Graph Chart Controller*), or turn any card into one with `chart_mode: controller`. It fetches no data and needs no entities.
+
+```yaml
+# the controller
+type: custom:statistics-graph-chart-controller
+sync_group: home
+card_header: Period
+date_picker_modes: [day, week, month, year, last_1h, last_6h, last_12h, last_24h, last_7d, last_30d]   # the default set
+date_picker_default_mode: last_24h    # optional: open here on every load
+
+# a chart it drives — no picker of its own, just the same group
+type: custom:statistics-graph-chart-card
+sync_group: home
+entities:
+  - entity: sensor.living_room_temperature
+```
+
+- **One bar, one active state** — calendar periods (D/W/M/Y with ◀ ▶, the calendar popup with presets and custom ranges) and rolling windows (`1H`, `6H`, `12H`, `24H`, `7D`, `30D` …) share the bar. Choose the buttons with `date_picker_modes`; `date_picker_nav_position` / `date_picker_shortcuts_position` align them.
+- **Reset** — the ↺ button returns to `date_picker_default_mode` (or the first visible mode) and clears a custom range. A controller shows it by default (`date_picker_reset: false` hides it); a normal chart card gets it with `date_picker_reset: true`.
+- **Rolling hours are exact** — `1H`, `6H` and `12H` count elapsed hours, so a window that crosses a daylight-saving change is still 1, 6 or 12 hours long.
+- **Late joiners** — a chart card that loads after the controller asks for the current period when it connects, so it never starts out of step. The selection is remembered per group in the browser.
+- **`sync_group`** fills the picker group keys that are left empty (`date_picker_group`, `pph_picker_group`, `group_by_picker_group`, and `interval_picker_group` on chart cards), so one name is enough on both sides. Chart cards in a controlled group should not show a date picker of their own — if one does, both are masters and the last click wins.
+- The controller can also host the **Resolution** and **Group By** pickers (Overlay tab in the editor, or `show_pph_picker: true` / `show_group_by_picker: true`). Reset clears those overrides too.
+- A controller that has no remembered selection yet (first use in a browser, or the editor preview) asks its group for the current period before it broadcasts anything, so opening the card picker never resets a live dashboard.
+- Layout: the card reports one row (`rows: auto`, full width in Sections view by default); override with `grid_options`. Chart-only options are ignored.
+- Cards still running an older card version ignore the `1H`/`6H`/`12H` modes when a controller selects them (they keep their own mode and follow the offset only).
+
+**Editor** — the controller's editor shows the Calendar tab (Sync Group, Reset Button, Visible Modes, Default Mode, Window Step, alignment), the Overlay tab reduced to the Resolution / Group By pickers, and the Card Settings panel. On a regular card, Chart Mode → **Controller** does the same.
+
+`sync_group` covers the pickers only — Tooltip, Zoom and Scroll Sync keep their own group keys, see [Multi-Card Sync](Multi-Card-Sync).
+
+### Rolling windows (Last 1H … Last 12M)
+
+Alongside the calendar modes, the picker offers **rolling windows** that always end at *now*: `last_1h`, `last_6h`, `last_12h` *(v4.03)*, `last_24h`, `last_3d`, `last_7d`, `last_15d`, `last_30d`, `last_90d`, `last_180d`, `last_12m`. Unlike Day / Week / Month / Year (which snap to calendar boundaries), these show the **last *N* up to the current moment**, and the ◀ ▶ arrows jump a full *N* back/forward (e.g. the previous 7 days).
 
 Use them two ways:
 
@@ -134,8 +170,9 @@ date_picker_modes:
 ```
 
 - As **Default Mode** (`date_picker_default_mode`) a rolling window is forced as the starting view on every load.
-- As **Visible Modes** (`date_picker_modes`) the rolling options appear as extra buttons — `24H`, `3D`, `7D`, `15D`, `30D`, `90D`, `180D`, `12M` — next to D/W/M/Y. Calendar modes are on by default; rolling buttons are off until you add them. In the editor the two families are shown under separate **Calendar periods** / **Rolling windows** headings, and on the picker bar a thin divider separates the D/W/M/Y buttons from the rolling ones so the two aren't mistaken for each other. *(v3.30)*
+- As **Visible Modes** (`date_picker_modes`) the rolling options appear as extra buttons — `1H`, `6H`, `12H`, `24H`, `3D`, `7D`, `15D`, `30D`, `90D`, `180D`, `12M` — next to D/W/M/Y. Calendar modes are on by default; rolling buttons are off until you add them. In the editor the two families are shown under separate **Calendar periods** / **Rolling windows** headings, and on the picker bar a thin divider separates the D/W/M/Y buttons from the rolling ones so the two aren't mistaken for each other. *(v3.30)*
 - The label reads e.g. *Last 7 days* at the current window, switching to a date range (`May 16 – May 23`) once you navigate back.
+- *(v4.03)* The hour windows `1H`, `6H` and `12H` count exact elapsed hours — a window that crosses a daylight-saving change is still 1, 6 or 12 hours long — and once you step back through them the label shows the time of day. A [Controller card](#controller-card--pickers-without-a-chart-v403) offers them by default; cards still running an older card version ignore these three modes when a controller selects them (they keep their own mode and follow the offset only).
 
 ### Window Step
 
@@ -172,14 +209,14 @@ The label adapts automatically: `step > 1` shows the date range (`Mar 11 – Apr
 
 ### Editor
 
-General Settings → **Calendar** tab → *Date Navigation* → **Date Picker** toggle. Position and Group options appear on the same row. The **Group** field is always editable — even when the Date Picker toggle is off — so you can assign a group to cards that don't show their own picker. When enabled, a **Visible Modes** section appears below with D/W/M/Y checkboxes plus the rolling options (24H / 3D / 7D … 12M), and a **Default Mode** dropdown that also lists the rolling windows. The **Date Nav** and **Shortcuts** dropdowns control where the navigator and the mode buttons sit in the bar.
+General Settings → **Calendar** tab → *Date Navigation* → **Date Picker** toggle. Position and Group options appear on the same row. The **Group** field is always editable — even when the Date Picker toggle is off — so you can assign a group to cards that don't show their own picker. When enabled, a **Visible Modes** section appears below with D/W/M/Y checkboxes plus the rolling options (1H / 6H / 12H / 24H … 12M), and a **Default Mode** dropdown that also lists the rolling windows. The **Date Nav** and **Shortcuts** dropdowns control where the navigator and the mode buttons sit in the bar. *(v4.03)* The same tab also carries the **Sync Group** field (`sync_group`) and the **Reset Button** toggle (`date_picker_reset`).
 
 ### Notes
 
 - Cannot be used together with `energy_date_sync` — enabling one disables the other
 - Date picker state is persisted in `localStorage` and restored on page reload
 - When viewing the current period, the X-axis extends to the end of the period with empty space after the current time
-- Cards with only `date_picker_group` (no `show_date_picker`) use their normal `hours_to_show` until a sync event arrives from a card in the same group
+- Cards with only `date_picker_group` / `sync_group` (no `show_date_picker`) use their normal `hours_to_show` until a sync event arrives from a card in the same group — in a group driven by a [Controller card](#controller-card--pickers-without-a-chart-v403) a late-joining card asks for the current period as soon as it connects *(v4.03)*
 
 </details>
 
@@ -356,6 +393,11 @@ The end of the period is determined by `graph_start`:
 | `week` | End of week (next Monday 00:00) |
 | `month` | End of month (1st of next month) |
 | `year` | End of year (Jan 1st next year) |
+
+### What ends at *now* *(v4.03)*
+
+- **States stop at *now*.** [State Timeline](Chart-Modes#state-timeline) bands, state strips (`graph_type: state_strip`) and entity-driven `span` [annotations](Zoom-Export-and-Tools#-annotations) end at *now*, exactly like the graph lines — the last known state is never drawn into the future. Comparison rows and forecast series, whose periods really are complete, are unaffected.
+- **Complete buckets reach the right edge.** In calendar-bucketed views (day points in a week, month …) a line or area whose last bucket is complete — a previous-period comparison, or the main series of a finished period — is drawn flat to the end of that bucket so it reaches the right edge. The live series still stops at *now*, and the extension is drawing only: tooltips, statistics, markers and CSV export ignore it.
 
 ### With Energy Date Sync
 
@@ -728,6 +770,7 @@ entities:
 - The ghost is drawn faded and dashed **under** the main series and is named *"&lt;main name&gt; (previous period)"* — the suffix follows the dashboard language.
 - `previous_period` shifts by the current window length. In the date picker's **Month / Year** modes the shift is **calendar-aware**: July compares against June, wall-clock aligned, and month-end dates are clamped (Mar 31 → Feb 28/29).
 - A main entity with its own `offset` compares against the previous period of its **shifted** window.
+- *(v4.03)* In week and month views (one point per day or week) a ghost whose last bucket is complete is drawn flat to the end of that bucket, so the comparison reaches the right edge of the chart — see [Show Full Period](#-show-full-period). The extension is drawing only; tooltips, statistics and exports ignore it.
 - Clicking the entity in the legend or its state row toggles the main series and its ghosts **together**.
 - *(improved in v3.28)* Under `stacked: true`, ghosts stack **with each other** — the previous period appears as its own faded stacked column next to the current one (one ghost stack per comparison entry, honoring `stack_group`). Ghosts never stack onto the current period and stay excluded from the tooltip's grand Total.
 - *(new in v3.28)* With stacked comparisons the tooltip also shows the **previous period's stack total** — e.g. *"Aktuell Total (previous period)"*, fully translated — and the current stack's Total row carries a Δ% against it.

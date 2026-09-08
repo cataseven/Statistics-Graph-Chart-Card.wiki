@@ -36,6 +36,9 @@ entities:
 
 - A numeric `height` (e.g. `300`) still pins the graph to that many pixels, exactly as before.
 - With `height: auto` the chart grows and shrinks to match the grid cell — drag the card's resize handle (or set `grid_options` rows) in the Layout tab. Handy for lining a chart up with a neighbouring card's height.
+- In a **Panel** view *(v4.03)* a timeline chart (the default lines/bars/areas mode) with `height: auto` fills the whole view on its own — no `grid_options` needed — and follows the browser window in both directions, shrinking as well as growing. Other chart modes keep their natural size in a panel unless you give them `grid_options` rows.
+- In a **Masonry** view, or inside a stack card, nothing gives the card a height to fill, so `height: auto` falls back to a 200 px chart. Use a numeric `height` there.
+- State strips *(v4.03)* — entities with `graph_type: state_strip` — are drawn inside the card's existing height, so the curve area shrinks a little for each strip row. Raise `height` (or `state_strip_height`, default `16`) to taste; `state_strip_labels: false` hides the state names drawn inside the bands. See [`graph_type`](Entity-Settings#option-graph_type).
 
 ### Editor
 
@@ -147,6 +150,8 @@ entities:
   - entity: sensor.battery_discharge
     color: "#3498db"
 ```
+
+**Bar corners** *(v4.03)*: in a stacked chart only the outer end of each stack is rounded (its top, or its bottom for a negative stack) — the segments below stay square, so the stack reads as one bar; a stack with a single bar series keeps all four corners. Card-level `bar_corner_radius` (default `null` = automatic: up to 5 px, and never more than half the bar's width or height) sets the radius in pixels yourself; `0` gives square corners. Timeline mode only — in the editor it sits in the Chart tab, below Bar Spacing.
 
 <a id="-stacked-groups"></a>
 

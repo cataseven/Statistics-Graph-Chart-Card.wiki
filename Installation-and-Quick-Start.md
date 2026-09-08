@@ -33,6 +33,6 @@ entities:
     color: "#ff6b35"
 ```
 
-> **No YAML needed?** The card has a full visual editor built in. Click the pencil icon on any card in the Lovelace UI to configure everything — including rise/fall colors, trend settings, and number formats — without writing a single line of YAML. See [Visual Editor](Visual-Editor#️-visual-editor) for details.
+> **No YAML needed?** The card has a full visual editor built in. Click the pencil icon on any card in the Lovelace UI to configure everything — including rise/fall colors, trend settings, and number formats — without writing a single line of YAML. See [Visual Editor](Visual-Editor) for details.
 
 ---

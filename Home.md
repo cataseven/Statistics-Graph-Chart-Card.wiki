@@ -18,6 +18,17 @@ A feature-rich custom card for [Home Assistant](https://www.home-assistant.io/) 
 - [Visual Editor](Visual-Editor)
 - [Complete feature list](Features)
 
+## What's new in v4.03
+
+- **State strips** — `graph_type: state_strip` draws an entity's states as coloured bands under the X axis of a Timeline card: [Chart Modes](Chart-Modes#state-strips-new-in-v403)
+- **Controller card** — `custom:statistics-graph-chart-controller`, a chart-less date-picker bar (with 1H / 6H / 12H rolling windows and a Reset button) that drives every card sharing its `sync_group`: [Time, History and Comparison](Time-History-and-Comparison#controller-card--pickers-without-a-chart-v403)
+- **Crosshair pins** — `crosshair: true` pins the tooltip on tap; two pins show the change between two points in time: [Zoom, Export and Tools](Zoom-Export-and-Tools#-crosshair-pins)
+- **Annotations follow attributes** — entity-driven `span` / `event` annotations can match an attribute value: [Zoom, Export and Tools](Zoom-Export-and-Tools#-annotations)
+- **Bar corner radius** — `bar_corner_radius` sets the rounding yourself, and stacked bars round as one: [General Settings](General-Settings#chart)
+- **`sync_group`** — one key fills every picker group on a card: [Multi-Card Sync](Multi-Card-Sync)
+
+The [complete feature list](Features) covers everything else.
+
 ## Find answers quickly
 
 - [Choose a chart mode](Chart-Mode-Chooser)

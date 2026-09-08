@@ -276,7 +276,7 @@ Setting `color: threshold`, `state_color: threshold`, `icon_color: threshold`, o
 
 ### 🔣 State Map
 
-Maps non-numeric state strings to integer values for graphing. Order determines the number (0-based index). Each entry takes a `value` plus an optional `label` and an optional `color`. The Y-axis automatically shows the original state names (or the `label`) instead of the numeric index, and `color` sets the segment colour in `state_timeline` mode (it also drives the state row tint when `state_adaptive_color` is on).
+Maps non-numeric state strings to integer values for graphing. Order determines the number (0-based index). Each entry takes a `value` plus an optional `label` and an optional `color`. The Y-axis automatically shows the original state names (or the `label`) instead of the numeric index, and `color` sets the segment colour in `state_timeline` mode and the band colour of a `graph_type: state_strip` entity *(v4.03)* (it also drives the state row tint when `state_adaptive_color` is on).
 
 ```yaml
 state_map:
