@@ -19,6 +19,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`auto_hide_entities`](General-Settings#option-auto_hide_entities) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`auto_scale_points`](General-Settings#option-auto_scale_points) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`auto_scale_rules`](General-Settings#option-auto_scale_rules) | General Settings | [Chart](General-Settings#chart) | list | `null` |
+| [`axis_style`](General-Settings#option-axis_style) *(v4.03)* | General Settings | [X Axis](General-Settings#x-axis) | string | `"subtle"` |
 
 ## B
 

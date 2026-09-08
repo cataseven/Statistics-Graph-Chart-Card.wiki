@@ -54,7 +54,7 @@ The card around the chart is configured in its own top-level panel:
 | Tab | Contents |
 |-----|----------|
 | [**Header & Icon**](General-Settings#card) | Header (title, size, alignment, color) and icon (MDI or image, position, size) |
-| [**Card Styling**](General-Settings#card) | Height, background, border, radius, padding, shadow, background image + blur |
+| [**Card Styling**](General-Settings#card) | Axis Style preset (Subtle / Native, *v4.03*), height, background, border, radius, padding, shadow, background image + blur |
 | [**Localization**](General-Settings#card) | Card language and time zone |
 
 In YAML nothing moved — every option keeps its name; only the editor's layout changed in v3.34.

@@ -111,6 +111,10 @@ Known intentional interactions include:
 
 See [Option Interactions](Visual-Editor#option-interactions).
 
+## The axes and grid look fainter than Home Assistant's own charts
+
+That is the card's default look: axis labels use the theme's secondary text colour with some transparency, and the grid is a faint neutral grey, so the data stands out. To match the core `statistics-graph` card next to it, set [`axis_style: native`](General-Settings#option-axis_style) *(v4.03)*: labels and date markers then use `--primary-text-color` at 12 px and the grid uses `--divider-color`, the same theme variables Home Assistant's charts use, so the card switches with light and dark themes. Any axis or grid option you set explicitly still wins. In the visual editor: Card Settings → Card Styling → *Axis Style*.
+
 ## card-mod styles disappear after a reload
 
 Fixed in 3.32 ([#268](https://github.com/cataseven/Statistics-Graph-Chart-Card/issues/268)). The card used to rebuild its insides on the first history fetch and drop anything card-mod had already injected, so styling survived only until the next page refresh. It now carries elements injected by other tools across that first build, and it only writes the individual style properties its own `card_*` options set instead of rewriting the whole `style` attribute of `ha-card`.

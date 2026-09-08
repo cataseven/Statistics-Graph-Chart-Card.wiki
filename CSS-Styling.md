@@ -156,7 +156,7 @@ The card takes its colours from Home Assistant's theme, so a custom theme restyl
 | Trend arrows and the tooltip's Δ (delta) rows | `--success-color` / `--error-color` — Home Assistant's own green and red on the default theme (candlestick change rows keep the candle's own colours) |
 | Labels inside State Timeline bands and state strips | dark or light text, picked automatically from the band's own colour |
 
-Grid lines are the one exception: they keep a neutral grey that works on light and dark themes alike. To tie them to the theme, set the grid colour options in the card config — no card-mod needed:
+Grid lines are the one exception: they keep a neutral grey that works on light and dark themes alike. The quickest way to change that is [`axis_style: native`](General-Settings#option-axis_style) *(v4.03)*, which draws the labels in `--primary-text-color` and the grid in `--divider-color` exactly like Home Assistant's own charts. To tie only the grid to the theme, set the grid colour options in the card config — no card-mod needed:
 
 ```yaml
 x_grid_color: var(--divider-color)
