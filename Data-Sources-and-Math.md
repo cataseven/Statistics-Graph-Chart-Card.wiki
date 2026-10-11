@@ -36,8 +36,12 @@ An entity-level `data_source` overrides the card-level one; entities without the
 | Value | What you get | When to use it |
 |---|---|---|
 | `auto` *(default)* | The card decides per entity and window — including the high-frequency detection below. | Almost always. Leave it alone unless a specific series needs forcing. |
-| `statistics` | 5-minute long-term statistics — roughly **50× less data** for chatty sensors, so fetches are far cheaper and faster. Values track raw history closely but are not tick-identical. | Power meters, CPU load, network counters — anything that updates every few seconds, especially over long windows. |
+| `statistics` | 5-minute long-term statistics — roughly **50× less data** for chatty sensors, so fetches are far cheaper and faster. Values track raw history closely but are not tick-identical, and averages are weighted by time (see below). | Power meters, CPU load, network counters — anything that updates every few seconds, especially over long windows. |
 | `history` | Raw recorder history — every individual sample, exactly as recorded. | You need exact raw values or detail finer than 5 minutes. |
+
+### How `avg` differs between the two sources
+
+On raw history — cards of 24 hours or less, `data_source: history`, and date-picker day views — a bucket's `avg`, `mean` and `median` are computed over the readings recorded inside that bucket, each reading counting once. Home Assistant records a sensor only when its value changes, so a value held for 59 minutes and then changed once has no reading inside that hour's bucket: the hour shows the new reading only. Long-term statistics are summarised by Home Assistant with every value weighted by how long it was valid, so the same hour on a statistics-fed card — a window over 24 hours, a calendar grouping, `data_source: statistics`, or a sensor that fell back to statistics for a refresh — shows the time-weighted value, close to the held one. Sensors that report at a steady pace give the same number either way; sensors that change rarely can show a different average when a card crosses the 24-hour switch, and the legend's Avg follows the plotted buckets. This is the convention most history-based cards share. Set `data_source: statistics` on the card or entity if you want Home Assistant's time-weighted means on every window.
 
 Raw history is requested over the WebSocket connection, the same way Home Assistant's own history cards fetch it; only a Home Assistant build too old to know that command falls back to the REST history API. *(v4.03)*
 
@@ -196,6 +200,26 @@ entities:
 | `return x - 273.15` | Convert Kelvin to Celsius |
 | `return (x * 9/5) + 32` | Convert Celsius to Fahrenheit |
 | `return Math.round(x / 100) * 100` | Round to nearest hundred |
+| `return x > 8 ? x : null` | Show the series only while it is above 8 |
+| `return t <= now ? null : x` | Hide a forecast's past, keep only what is still ahead |
+| `return t > now ? null : x` | The other half: actual data up to now, nothing after |
+| `return (hour >= 17 && hour < 21) ? 8 : 12` | A cap line that steps with the time of day |
+| `return weekday <= 5 ? x : null` | Weekdays only |
+
+### Time variables *(new in v4.04)*
+
+Besides the value variables, the expression also receives four read-only time variables:
+
+| Variable | Meaning |
+|----------|---------|
+| `t` | This point's timestamp, in milliseconds |
+| `now` | The current time, in milliseconds |
+| `hour` | Hour of this point as a decimal, `0`–`23.99` (so 17:30 is `17.5`), in the card's display timezone |
+| `weekday` | ISO weekday of this point: `1` = Monday … `7` = Sunday |
+
+They make a per-entity time filter possible without a template entity — pair them with `return … : null` to draw a series only over the part of the X axis you want. An expression that uses `now` is re-evaluated about once a minute, so a `t <= now` cut-off keeps up with the clock on its own.
+
+> If your expression declares its own `t`, `now`, `hour` or `weekday` — with `var`, `let`, `const`, or as a function parameter — the card compiles it without the time variables so your own names keep working exactly as before.
 
 ### Editor
 
@@ -204,7 +228,7 @@ Entity → **Advanced** tab → *Advanced Calculations* → **Value Transform** 
 ### Notes
 
 - The expression must be valid JavaScript and include a `return` statement
-- If the expression throws or returns a non-number (or `null`), that data point is dropped from the series — it is not silently replaced by the original value
+- Returning `null` leaves a **visible gap** at that point: the line breaks there rather than joining across the hole, and the tooltip, moving averages and range band all respect it. An expression that throws or returns a non-number does the same — it is never silently replaced by the original value *(changed in v4.04 — these points used to be removed, which let the line connect straight over them)*
 - Applied to every data point individually — both historical and live values
 - Works with all chart modes, aggregation functions, and other entity options
 - Context variables (`first`, `min`, etc.) are only available when processing a full data series — in the state row live value display, all context variables equal `x`
@@ -458,7 +482,7 @@ Since v3.32 the editor hides options that do nothing for the selected chart mode
 ### Notes
 
 - **Changed in v3.25** — an empty bucket now carries the previous bucket's **last recorded sample** (its exit state) forward, not the previous bucket's aggregated value. With `aggregate_func: first` or `max`, a momentary spike no longer smears across the quiet buckets that follow it; with `avg`, the carried value is the last actual reading instead of the previous bucket's average.
-- Does **not** affect `value_transform` scripts that return `null` to drop a bucket — those nulls are removed from the series before carry-forward logic runs.
+- Does **not** affect `value_transform` scripts that return `null` — those buckets are already null before carry-forward logic runs, so they stay a visible gap either way.
 - Works independently per entity, so you can mix well-behaved sensors (continuous line) with flakey ones (visible gaps) on the same card.
 
 </details>

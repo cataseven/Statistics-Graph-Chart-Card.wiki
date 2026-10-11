@@ -34,6 +34,28 @@ Click and drag on any Timeline mode graph to zoom into a specific time range. No
 - **Interval picker aware** — changing the time range via the interval picker resets any active zoom and fetches fresh data
 
 
+### Zoom Buttons *(new in v4.04)*
+
+`show_zoom_buttons: true` puts three small buttons in the top-right corner of the plot — **reset**, **zoom out**, **zoom in**, in that order — shifted left to sit beside the download icon when `show_export` is on.
+
+```yaml
+type: custom:statistics-graph-chart-card
+show_zoom_buttons: true
+hours_to_show: 168
+entities:
+  - entity: sensor.power
+```
+
+- **One press = 2×** — zoom in halves the visible range around its centre, zoom out doubles it. Zoom in greys out at a one-minute window; zoom out greys out at the card's full window and never goes past it
+- **Reset appears only when there is something to reset** — once you have zoomed or drilled in. One press returns the chart to its full window, clearing the zoom **and** every [Drill Down](#-drill-down) level at once
+- **No long press needed** — the buttons work with `brush_zoom: false`, which is the whole point on touch screens where the brush waits for a 600 ms hold. A press on the bar never starts a brush or a drill
+- **Zoom in adds a history step** — double-click or double-tap steps back out of it like any other zoom level
+- **Grouped cards follow** through [Zoom Sync](Multi-Card-Sync#-zoom-sync), exactly as a brush zoom does — including the reset
+- **Timeline mode only**, off by default. Hidden in sparkline mode, on controller cards, and on cards narrower than about 200 px where there is no room for them
+- Editor: Overlay tab → **Zoom Buttons**, directly under **Drill Down**
+
+> **Zooming is a view transform.** The buttons spread the points the card already fetched and never ask Home Assistant for finer data. Use [Drill Down](#-drill-down) when you want the card to re-read history at a finer resolution.
+
 ### Pinch Zoom (touch) *(new in v3.25)*
 
 On touch devices, a **two-finger pinch** zooms the timeline directly — no long press needed:

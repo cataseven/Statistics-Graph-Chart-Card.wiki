@@ -2,7 +2,7 @@
 
 Find any YAML option alphabetically. Each option links directly to its row in the matching configuration reference.
 
-[A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z) · [New in v4.03](#new-in-v403)
+[A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z) · [New in v4.05](#new-in-v405) · [New in v4.04](#new-in-v404) · [New in v4.03](#new-in-v403)
 
 ## A
 
@@ -19,7 +19,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`auto_hide_entities`](General-Settings#option-auto_hide_entities) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`auto_scale_points`](General-Settings#option-auto_scale_points) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`auto_scale_rules`](General-Settings#option-auto_scale_rules) | General Settings | [Chart](General-Settings#chart) | list | `null` |
-| [`axis_style`](General-Settings#option-axis_style) *(v4.03)* | General Settings | [X Axis](General-Settings#x-axis) | string | `"subtle"` |
+| [`axis_style`](General-Settings#option-axis_style) *(v4.03, widened in v4.04)* | General Settings | [X Axis](General-Settings#x-axis) | string | `"subtle"` |
 
 ## B
 
@@ -94,13 +94,14 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`datetime_format`](General-Settings#option-datetime_format) | General Settings | [X Axis](General-Settings#x-axis) | string | `"system"` |
 | [`debug_fetch`](General-Settings#option-debug_fetch) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`decimals`](Entity-Settings#option-decimals) | Entity | [Basic](Entity-Settings#basic) | number | `1` |
+| [`default_interval`](General-Settings#option-default_interval) *(v4.04)* | General Settings | [Overlay](General-Settings#overlay) | string | `null` |
 | [`duration_unit`](General-Settings#option-duration_unit) | General Settings | [Y Axis](General-Settings#y-axis) | string | `"s"` |
 
 ## E
 
 | Option | Scope | Section | Type | Default |
 |---|---|---|---|---|
-| [`enabled`](Entity-Settings#option-enabled) | Entity | [General](Entity-Settings#general) | boolean | `true` |
+| [`enabled`](Entity-Settings#option-enabled) | Entity | [General](Entity-Settings#general) | boolean / string *(v4.05)* | `true` |
 | [`energy_collection_key`](General-Settings#option-energy_collection_key) | General Settings | [Calendar](General-Settings#calendar) | string | `null` |
 | [`energy_date_sync`](General-Settings#option-energy_date_sync) | General Settings | [Calendar](General-Settings#calendar) | boolean | `false` |
 | [`entity`](Entity-Settings#option-entity) | Entity | [General](Entity-Settings#general) | string | **required** |
@@ -134,6 +135,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`graph_start_hour`](General-Settings#option-graph_start_hour) | General Settings | [Calendar](General-Settings#calendar) | number / entity | `null` |
 | [`graph_type`](Entity-Settings#option-graph_type) | Entity | [Graph](Entity-Settings#graph) | string | `"line"` |
 | [`group_by`](General-Settings#option-group_by) | General Settings | [Chart](General-Settings#chart) | string | `"interval"` |
+| [`group_by`](Entity-Settings#option-group_by) *(v4.05)* | Entity | [Basic](Entity-Settings#basic) | string | `null` |
 | [`group_by_picker_group`](General-Settings#option-group_by_picker_group) | General Settings | [Overlay](General-Settings#overlay) | string | `null` |
 | [`group_by_picker_position`](General-Settings#option-group_by_picker_position) | General Settings | [Overlay](General-Settings#overlay) | string | `"left"` |
 
@@ -178,8 +180,8 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | Option | Scope | Section | Type | Default |
 |---|---|---|---|---|
 | [`max_visible_interval`](General-Settings#option-max_visible_interval) | General Settings | [Chart](General-Settings#chart) | number | `null` |
-| [`min_bound_range`](General-Settings#option-min_bound_range) | General Settings | [Y Axis](General-Settings#y-axis) | number | `null` |
-| [`min_bound_range_secondary`](General-Settings#option-min_bound_range_secondary) | General Settings | [Y Axis](General-Settings#y-axis) | number | `null` |
+| [`min_bound_range`](General-Settings#option-min_bound_range) | General Settings | [Y Axis](General-Settings#y-axis) | string/number | `null` |
+| [`min_bound_range_secondary`](General-Settings#option-min_bound_range_secondary) | General Settings | [Y Axis](General-Settings#y-axis) | string/number | `null` |
 | [`moving_averages`](Entity-Settings#option-moving_averages) | Entity | [Graph](Entity-Settings#graph) | list | `null` |
 
 ## N
@@ -231,6 +233,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | Option | Scope | Section | Type | Default |
 |---|---|---|---|---|
 | [`ranking_min_value`](General-Settings#option-ranking_min_value) | General Settings | [Chart](General-Settings#chart) | number | `null` |
+| [`ranking_max_value`](General-Settings#option-ranking_max_value) *(v4.05)* | General Settings | [Chart](General-Settings#chart) | number | `null` |
 | [`ref_attribute`](Entity-Settings#option-ref_attribute) | Entity | [Advanced](Entity-Settings#advanced) | string | `null` |
 | [`ref_entity`](Entity-Settings#option-ref_entity) | Entity | [Advanced](Entity-Settings#advanced) | string | `null` |
 | [`ref_op`](Entity-Settings#option-ref_op) | Entity | [Advanced](Entity-Settings#advanced) | string | `"subtract"` |
@@ -280,6 +283,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`show_y_axis_label`](General-Settings#option-show_y_axis_label) | General Settings | [Y Axis](General-Settings#y-axis) | boolean | `false` |
 | [`show_y_ticks`](General-Settings#option-show_y_ticks) | General Settings | [Y Axis](General-Settings#y-axis) | boolean | `false` |
 | [`show_y2_axis`](General-Settings#option-show_y2_axis) | General Settings | [Y Axis](General-Settings#y-axis) | boolean | `false` |
+| [`show_zoom_buttons`](General-Settings#option-show_zoom_buttons) *(v4.04)* | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
 | [`smooth`](Entity-Settings#option-smooth) | Entity | [Graph](Entity-Settings#graph) | boolean | `true` |
 | [`sparkline`](General-Settings#option-sparkline) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`stack_group`](Entity-Settings#option-stack_group) | Entity | [Graph](Entity-Settings#graph) | string | `null` |
@@ -291,10 +295,15 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`state_size`](Entity-Settings#option-state_size) | Entity | [State Row](Entity-Settings#state-row) | string | `null` |
 | [`state_strip_height`](General-Settings#option-state_strip_height) *(v4.03)* | General Settings | [Chart](General-Settings#chart) | number | `16` |
 | [`state_strip_labels`](General-Settings#option-state_strip_labels) *(v4.03)* | General Settings | [Chart](General-Settings#chart) | boolean | `true` |
+| [`state_strip_title_font_size`](General-Settings#option-state_strip_title_font_size) *(v4.05)* | General Settings | [Chart](General-Settings#chart) | number | `null` |
+| [`state_strip_title_position`](General-Settings#option-state_strip_title_position) *(v4.05)* | General Settings | [Chart](General-Settings#chart) | string | `"above"` |
+| [`state_strip_titles`](General-Settings#option-state_strip_titles) *(v4.05)* | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`state_timeline_corner_radius`](General-Settings#option-state_timeline_corner_radius) | General Settings | [Chart](General-Settings#chart) | number | `3` |
 | [`state_timeline_label_font_size`](General-Settings#option-state_timeline_label_font_size) | General Settings | [Chart](General-Settings#chart) | number | `10` / `11` |
+| [`state_timeline_row_height`](General-Settings#option-state_timeline_row_height) *(v4.05)* | General Settings | [Chart](General-Settings#chart) | number | `null` |
 | [`state_timeline_show_labels`](General-Settings#option-state_timeline_show_labels) | General Settings | [Chart](General-Settings#chart) | boolean | `true` |
 | [`statistic_id`](Entity-Settings#option-statistic_id) | Entity | [General](Entity-Settings#general) | string | `null` |
+| [`styles`](General-Settings#option-styles) *(v4.05)* | General Settings | [Card](General-Settings#card) | string | `null` |
 | [`sync_group`](General-Settings#option-sync_group) *(v4.03)* | General Settings | [Calendar](General-Settings#calendar) | string | `null` |
 
 ## T
@@ -370,6 +379,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`y_grid_width`](General-Settings#option-y_grid_width) | General Settings | [Y Axis](General-Settings#y-axis) | number | `1` |
 | [`y2_axis_format`](General-Settings#option-y2_axis_format) | General Settings | [Y Axis](General-Settings#y-axis) | string | `null` |
 | [`y2_axis_label`](General-Settings#option-y2_axis_label) | General Settings | [Y Axis](General-Settings#y-axis) | string | `null` |
+| [`year_start_month`](General-Settings#option-year_start_month) *(v4.05)* | General Settings | [Calendar](General-Settings#calendar) | number | `null` |
 
 ## Z
 
@@ -378,6 +388,33 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`z_index`](Entity-Settings#option-z_index) | Entity | [Graph](Entity-Settings#graph) | number | `0` |
 | [`zoom_sync`](General-Settings#option-zoom_sync) | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
 | [`zoom_sync_group`](General-Settings#option-zoom_sync_group) | General Settings | [Overlay](General-Settings#overlay) | string | `null` |
+
+## New in v4.05
+
+New options (each also sits in its alphabetical table above): [`state_timeline_row_height`](General-Settings#option-state_timeline_row_height) (see [State Timeline](Chart-Modes#state-timeline)), [`ranking_max_value`](General-Settings#option-ranking_max_value) (see [Ranking](Chart-Modes#ranking)), [`year_start_month`](General-Settings#option-year_start_month) (see [Year starting in another month](Time-History-and-Comparison#year-starting-in-another-month-v405)), [`styles`](General-Settings#option-styles) (see [CSS Styling](CSS-Styling#without-card-mod-the-styles-option-v405)), [`state_strip_titles`](General-Settings#option-state_strip_titles), [`state_strip_title_font_size`](General-Settings#option-state_strip_title_font_size) and [`state_strip_title_position`](General-Settings#option-state_strip_title_position) (see [State Strips](Chart-Modes#state-strips-new-in-v403)), the per-entity [`group_by`](Entity-Settings#option-group_by) (see [Mixing groupings in one chart](Time-History-and-Comparison#mixing-groupings-in-one-chart-v405)).
+
+New values on existing options:
+
+| Option | New value | What it does |
+|---|---|---|
+| [`enabled`](Entity-Settings#option-enabled) | an entity ID — `input_boolean.x` or `"!input_boolean.x"` | The entity follows the helper live: shown while it is on (or, with `!`, hidden while it is on). Fetched as usual, only shown or hidden, so the flip is instant on every card pointing at the helper; `false` still skips the fetch. See [Hide strips from one helper](Chart-Modes#hide-strips-from-one-helper-v405). |
+
+---
+
+## New in v4.04
+
+New options (each also sits in its alphabetical table above): [`show_zoom_buttons`](General-Settings#option-show_zoom_buttons) (see [Zoom Buttons](Zoom-Export-and-Tools#-brush-zoom)), [`default_interval`](General-Settings#option-default_interval) (see [Interval Picker](Examples#-interval-picker--attribute-switcher)).
+
+New values on existing options:
+
+| Option | New value | What it does |
+|---|---|---|
+| [`lower_bound`](General-Settings#option-lower_bound) / [`upper_bound`](General-Settings#option-upper_bound) / [`lower_bound_secondary`](General-Settings#option-lower_bound_secondary) / [`upper_bound_secondary`](General-Settings#option-upper_bound_secondary) / [`min_bound_range`](General-Settings#option-min_bound_range) / [`min_bound_range_secondary`](General-Settings#option-min_bound_range_secondary) / per-entity [`lower_bound`](Entity-Settings#option-lower_bound) / [`upper_bound`](Entity-Settings#option-upper_bound) | an entity ID, with or without the soft `~` prefix | The axis edge follows that helper's state live — move an `input_number` or pick an `input_select` preset and every card pointing at it rescales at once, with no refetch. A state that isn't a number hands that edge back to auto-scale. See [Bounds](Reference#-bounds). |
+| [`date_picker_modes`](General-Settings#option-date_picker_modes) / [`date_picker_default_mode`](General-Settings#option-date_picker_default_mode) | `last_2y`, `last_3y`, `last_5y` | Rolling windows of 24, 36 and 60 months ending at *now*, shown as the `2Y` / `3Y` / `5Y` buttons after `12M`. The arrows step a whole period at a time. See [Rolling windows](Time-History-and-Comparison#rolling-windows-last-1h--last-5y). |
+| [`value_transform`](Entity-Settings#option-value_transform) | the time variables `t`, `now`, `hour`, `weekday` | The expression also receives this point's timestamp, the current time, the hour of day as a decimal and the ISO weekday — enough for a per-entity time filter without a template entity. See [Time variables](Data-Sources-and-Math#time-variables-new-in-v404). |
+| [`axis_style`](General-Settings#option-axis_style) | `native` (widened) | `native` now restyles the per-entity legend as well as the axes and grid: names and values take `--primary-text-color` at full strength and the values grow to 12 px. See [`axis_style`](General-Settings#option-axis_style). |
+
+---
 
 ## New in v4.03
 

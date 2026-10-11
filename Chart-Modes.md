@@ -89,13 +89,36 @@ entities:
 ```
 
 - **Any number of strips.** Each one gets its own row under the axis, in configuration order.
-- **Colors.** Binary and select-style entities are colored automatically, one color per state. To choose your own, give the entity a [`state_map`](Entity-Settings#option-state_map) with a `color:` per state — the same option [State Timeline](#state-timeline) mode uses.
+- **Colors.** Binary and select-style entities are colored automatically, one color per state. To choose your own, give the entity a [`state_map`](Entity-Settings#option-state_map) with a `color:` per state — the same option [State Timeline](#state-timeline) mode uses. A strip may also read an attribute (`attribute: connected_to` on a device tracker, a Wi-Fi band, an HVAC action): its values are discovered from history and colored automatically, and a `state_map` fixes their colors and labels. A strip may also read an attribute (`attribute: connected_to` on a device tracker, a Wi-Fi band, an HVAC action): its values are discovered from history and coloured automatically, and a `state_map` fixes their colours and labels.
 - **Reading values.** Hovering the chart adds the strip's state to the tooltip next to the numeric values (*AC on*), and the strip's current state also appears in the state row. Strips never take part in the Y axis, the totals, stacking or auto-scaling — they carry states, not numbers.
 - **Space.** Strips are drawn inside the card's existing height, so the curve area shrinks a little for each row. Raise `height` (or `state_strip_height`, default `16` px, range 6–60) to taste.
 - **Labels.** `state_strip_labels` (default `true`) draws the state name inside each band where it is wide enough; set it to `false` for clean color bands — the tooltip still names the state.
+- **Titles** *(v4.05)*. [`state_strip_titles: true`](General-Settings#option-state_strip_titles) writes each strip's name on its own line above the band — the same name the legend and tooltip use — so several stacked strips read without the legend. `state_strip_title_font_size` (default 10) sets the size, long names get an ellipsis, and titles are dropped before the rows are when the card is too short. `name: ""` leaves a single strip untitled. [`state_strip_title_position: left`](General-Settings#option-state_strip_title_position) moves the name into the Y-axis column beside the band instead — the layout does not change at all, but the name is cut to the column width (keep it short; needs the Y axis).
 - **Live edge.** A strip stops at *now*: the last known state is never drawn into the future, even with `show_full_period: true`.
 
 Strips need per-state history, so they always read raw recorder history and are never bucketed or downsampled; on `group_by: month` / `year` views (where the X axis is slotted rather than linear) they are not drawn. Want a whole card of state rows instead? Use [State Timeline](#state-timeline) mode.
+
+### Hide strips from one helper *(v4.05)*
+
+Several cards, one global switch: give the strip entities a live `enabled` that follows an `input_boolean`, and every card hides them in the same moment.
+
+```yaml
+type: custom:statistics-graph-chart-card
+hours_to_show: 24
+entities:
+  - entity: sensor.bathroom_air_temperature
+  - entity: sensor.bathroom_floor_probe
+  - entity: binary_sensor.bathroom_pwm
+    name: PWM
+    graph_type: state_strip
+    enabled: "!input_boolean.dashboard_hide_valves"
+  - entity: binary_sensor.bathroom_valve
+    name: Valve
+    graph_type: state_strip
+    enabled: "!input_boolean.dashboard_hide_valves"
+```
+
+While the helper is on the strips, their legend entries, state-row items and tooltip rows disappear and the plot takes the strip height back; switch it off and they return — no reload, no new database query, and the other entities keep their colours. `enabled: input_boolean.x` (without `!`) is the positive form. Editor: [Entities → entity → **General**](Entity-Settings#general) → *Enabled Follows*. Option reference: [`enabled`](Entity-Settings#option-enabled).
 
 ### Scatter
 
@@ -124,12 +147,13 @@ Centered chart showing proportional shares. Slice labels show the actual value w
 - **Thick** — wide donut ring, plenty of fill
 - **Donut** *(default)* — standard donut with a center hole
 - **Thin** — narrow ring, modern minimal look
+- **Bar** — not a ring at all: one full-width horizontal bar, one rounded-corner segment per entity in configured order, each as wide as its share of the total. A compact composition strip to put above a timeline of the same period — see the second example below
 
-**3D effect** — set `pie_3d: true` to add depth, perspective and a subtle highlight on top. Works with any preset.
+**3D effect** — set `pie_3d: true` to add depth, perspective and a subtle highlight on top. Works with any preset except Bar.
 
-**Slice spacing** — set `pie_spacing` (in degrees, 0–15) for visible gaps between slices. Spaced slices automatically get rounded corners. Only applies to donut styles, not Classic.
+**Slice spacing** — set `pie_spacing` (in degrees, 0–15) for visible gaps between slices. Spaced slices automatically get rounded corners. Only applies to donut styles, not Classic. In the Bar style the same number is a gap in pixels between the segments.
 
-**Center total** — when `show_tooltip_total: true`, the total value appears in the donut hole. Disable to make Classic a true full pie.
+**Center total** — when `show_tooltip_total: true`, the total value appears in the donut hole. Disable to make Classic a true full pie. Not shown in the Bar style.
 
 **Label and color customization** — fine-tune the look of slice labels and the center total to match your theme:
 
@@ -147,7 +171,7 @@ All four accept theme variables, so `pie_label_color: var(--accent-color)` updat
 ```yaml
 chart_mode: pie
 height: 200
-pie_style: donut       # classic | thick | donut | thin
+pie_style: donut       # classic | thick | donut | thin | bar
 pie_spacing: 4         # 0-15 degrees, gap between slices
 pie_3d: true           # depth/perspective effect
 pie_label_font_size: 14
@@ -164,6 +188,28 @@ entities:
     color: "#EF9F27"
   - entity: sensor.kitchen_energy
     aggregate_func: sum
+    color: "#1D9E75"
+```
+
+**100 % bar** — `pie_style: bar` draws the same shares as one slim horizontal bar instead of a ring: segments in your entity order, each as wide as its share, rounded outer corners, `pie_spacing` as a pixel gap, labels per `pie_label_format` (left out of segments too narrow for them), and the pie's tooltip (name, value, unit, share) and tap action on every segment. Leave `height` unset for the compact 28 px strip, or set it to centre the strip in a taller area. Cumulative energy counters contribute their consumption over the visible period with `aggregate_func: change`; the center total and `pie_3d` do not apply. 10.8 kWh from the grid, 9.6 kWh from solar and 3.6 kWh from the battery give segments of 45 %, 40 % and 15 %:
+
+```yaml
+chart_mode: pie
+pie_style: bar               # one full-width horizontal bar, 28 px tall
+pie_label_format: percentage # value (default) | percentage | both
+show_legend: true
+entities:
+  - entity: sensor.grid_import_energy     # 10.8 kWh -> 45%
+    name: Grid
+    aggregate_func: change
+    color: "#E24B4A"
+  - entity: sensor.solar_self_consumed    # 9.6 kWh -> 40%
+    name: Solar
+    aggregate_func: change
+    color: "#EF9F27"
+  - entity: sensor.battery_discharged     # 3.6 kWh -> 15%
+    name: Battery
+    aggregate_func: change
     color: "#1D9E75"
 ```
 
@@ -184,6 +230,8 @@ entities:
   - entity: sensor.kitchen_temp
     color: "#EF9F27"
 ```
+
+**v4.05** — [`ranking_min_value`](General-Settings#option-ranking_min_value) and [`ranking_max_value`](General-Settings#option-ranking_max_value) trim the list. `ranking_min_value: 5` drops idle appliances reading under 5 W from a power ranking; `ranking_max_value: 20` on battery sensors lists only the ones at 20 % or lower; set both to keep a band. Both compare against the absolute value, and the card says so when every entity falls outside the range. Editor: Chart Settings → **Chart** → *Ranking* → *Min Value* / *Max Value*.
 
 ### Heatmap
 
@@ -362,6 +410,8 @@ entities:
         label: "Open"
         color: "#5dade2"
 ```
+
+**v4.05** — the rows are 32 px tall by default and the colour band inside them never exceeds 24 px, whatever `height` says (it does not apply in this mode). [`state_timeline_row_height: 60`](General-Settings#option-state_timeline_row_height) makes every row 60 px with the band filling it; range 24–160.
 
 **v2.28 additions:**
 - **Corner radius** is configurable via `state_timeline_corner_radius` (0–20 px, default 3). Set to `0` for sharp edges or use higher values for pill-shaped segments.

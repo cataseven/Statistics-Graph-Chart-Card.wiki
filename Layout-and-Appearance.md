@@ -424,6 +424,8 @@ Otherwise the Live value refreshes as soon as the entity changes, without waitin
 
 The editor shows six checkboxes (Min, Avg, Max, Last, Sum, Live) inside the Legend section. Default is `[min, avg, max]` for backward compatibility.
 
+**Styling** — this legend follows [`axis_style`](General-Settings#option-axis_style). The default `subtle` keeps the entity names and stat values dimmer and smaller than the rest of the card; `axis_style: native` *(v4.04)* puts both on the theme's main text colour at full strength and grows the values to 12 px, matching the axis labels. The `MIN` / `AVG` / `MAX` captions stay small and dim either way. There is no legend-only switch — `axis_style: subtle` is the way back.
+
 </details>
 
 <details>

@@ -20,22 +20,22 @@ Controls how raw data points within each time bucket (interval / hour / date / w
 
 | Value | Formula | Best for |
 |-------|---------|----------|
-| `avg` *(default)* | Σ(values) ÷ count — the mean | Smooth lines for measurement sensors (temperature, power, humidity) |
+| `avg` *(default)* | Σ(values) ÷ count — the mean of the readings recorded inside the bucket, each reading counting once however long it stayed valid. Buckets built from long-term statistics (windows over 24 hours, calendar groupings, `data_source: statistics`, a sensor that fell back to statistics) average Home Assistant's period means, which are weighted by time — see [Data Sources and Math](Data-Sources-and-Math#how-avg-differs-between-the-two-sources) | Smooth lines for measurement sensors (temperature, power, humidity) |
 | `min` | Lowest value in the bucket | Coldest temperature, minimum pressure, etc. |
 | `max` | Highest value in the bucket | Peak temperature, max demand |
 | `first` | Value at the start of the bucket (earliest) | Opening price, state at midnight |
 | `last` | Value at the end of the bucket (latest) | Closing price, current state of a slowly-changing sensor |
 | `median` | Middle value when sorted | Noise-resistant center (better than avg for data with outliers) |
-| `sum` | Σ(values) | Totals over already-rate quantities (e.g. €/hour pricing × hours) |
+| `sum` | Σ(values) | Totals over already-rate quantities (e.g. €/hour pricing × hours). On long-term statistics (a calendar `group_by`, or a window beyond the recorder's retention) `sum` reads Home Assistant's sum/change columns, so it needs a counter (`state_class` total / total_increasing) — a measurement sensor (W, °C, %) has none, draws nothing, and the legend says so *(v4.05)*; use `avg` or `max`, or `change` on its energy counter |
 | `delta` | **max − min** | Spread / range — how much the value **fluctuated** inside the bucket |
-| `change` | **Σ of positive step differences** | Total **accumulated increase** over the bucket — ideal for monotonic counters (energy meters, water meters) because counter resets (jumps to zero) are ignored |
-| `diff` | **last − first** — signed net change across the bucket | Values where a decrease is real movement rather than a counter reset: ratios, prices, temperatures, `input_number`s. Offered in the editor's Aggregation dropdown as *Diff*. Returns nothing for a bucket with fewer than 2 samples |
+| `change` | **Σ of positive step differences** | Total **accumulated increase** over the bucket — ideal for monotonic counters (energy meters, water meters) because counter resets (jumps to zero) are ignored. On long-term statistics a counter is read from Home Assistant's own `change` column; a sensor without one (`state_class: measurement` — a `history_stats` hours counter, an uptime sensor) is read from hourly rows (windows up to a year) and the positive steps between its hourly means are summed, so a daily or weekly reset is ignored *(v4.06)* |
+| `diff` | **last − first** — signed net change across the bucket | Values where a decrease is real movement rather than a counter reset: ratios, prices, temperatures, `input_number`s. Offered in the editor's Aggregation dropdown as *Diff*. Returns nothing for a bucket with fewer than 2 samples Not for counters that reset (daily energy totals, utility meters): the bucket's first value is the reading carried in from before the reset, so the day after a reset comes out as −(yesterday's closing value) and a pie draws that magnitude — use `change` there. |
 
 #### Worked example — 1-hour bucket with values `[10, 25, 5, 30, 28]` recorded in this order
 
 | Function | Result | How |
 |---|---|---|
-| `avg` | 19.6 | (10 + 25 + 5 + 30 + 28) / 5 |
+| `avg` | 19.6 | (10 + 25 + 5 + 30 + 28) / 5 — each reading once, however long it stayed valid |
 | `min` | 5 | Smallest |
 | `max` | 30 | Largest |
 | `first` | 10 | First in time |
@@ -60,6 +60,21 @@ entities:
 group_by: date
 hours_to_show: 720    # 30 days of daily consumption bars
 ```
+
+#### When your sensor is not a counter (`state_class: measurement`)
+
+A measurement sensor that climbs and then resets — a `history_stats` "hours this week" sensor, an uptime counter, a daily runtime helper — has no `sum` / `change` columns in long-term statistics, only hourly averages. *(v4.06)* `aggregate_func: change` reads the **hourly** statistics rows for it under a daily, weekly or monthly grouping and adds up only the rises, so the reset is skipped and each bar shows what was added that day:
+
+```yaml
+entities:
+  - entity: sensor.uptime_week_tv   # history_stats, resets Monday 00:00
+    aggregate_func: change
+    graph_type: bar
+group_by: date
+hours_to_show: 168
+```
+
+Values can differ from a raw-history chart by a few tenths, because statistics rows hold hourly averages rather than the exact midnight reading; add `data_source: history` to the entity for exact readings within the recorder's retention.
 
 ---
 
@@ -110,15 +125,18 @@ The number of ticks on the X-axis is calculated dynamically based on the label w
 
 ### 〰️ Bounds
 
-Both entity-level (`lower_bound`, `upper_bound`) and card-level axis options (`lower_bound`, `upper_bound` for primary; `lower_bound_secondary`, `upper_bound_secondary` for secondary) support three value types:
+Both entity-level (`lower_bound`, `upper_bound`) and card-level axis options (`lower_bound`, `upper_bound` for primary; `lower_bound_secondary`, `upper_bound_secondary` for secondary) support four value types:
 
 | Format | Behavior |
 |--------|----------|
 | `0` | **Hard bound** — axis edge is fixed at this value regardless of data |
 | `"~0"` | **Soft bound** — axis prefers this value but expands if data exceeds it |
-| `"sensor.entity_id"` | **Dynamic bound** — tracks the live state of another entity |
+| `"input_number.x"` | **Dynamic bound** — follows the live state of another entity or helper; the chart rescales the moment that helper changes |
+| `"~input_number.x"` | **Soft dynamic bound** — the helper's value is a preference, not a lock: data beyond it still expands the axis |
 
 Card-level bounds set the baseline for the axis; entity-level bounds can further tighten or extend the range. When both are present, the most restrictive hard bound or the widest soft bound wins.
+
+> **Bounds from a helper *(new in v4.04)*:** every bound key — [`lower_bound`](General-Settings#option-lower_bound), [`upper_bound`](General-Settings#option-upper_bound), [`lower_bound_secondary`](General-Settings#option-lower_bound_secondary), [`upper_bound_secondary`](General-Settings#option-upper_bound_secondary), [`min_bound_range`](General-Settings#option-min_bound_range), [`min_bound_range_secondary`](General-Settings#option-min_bound_range_secondary) and the per-entity [`lower_bound`](Entity-Settings#option-lower_bound) / [`upper_bound`](Entity-Settings#option-upper_bound) — takes an entity ID wherever it takes a number. Point them at an `input_number` for a slider that stretches the axis from the dashboard, or at an `input_select` for named preset ranges. The rescale is instant and local: every card pointing at that helper redraws together, with no trip back to the database. A state that isn't a number gives the edge back to the card — an `Auto` option in an `input_select`, or a helper that goes `unavailable`, returns that edge to auto-scale, so one preset can mean *"let the card decide"*. See [Dynamic Y Axis Bounds](Examples#-dynamic-y-axis-bounds).
 
 #### Y Axis Tick Control
 

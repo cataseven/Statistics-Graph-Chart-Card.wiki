@@ -558,7 +558,7 @@ entities:
 
 ### 📡 Dynamic Y Axis Bounds
 
-Bind the Y axis min/max to another sensor for a fully dynamic range.
+Bind the Y axis min/max to another entity for a fully dynamic range — a sensor, or a helper you can turn from the dashboard.
 
 ```yaml
 type: custom:statistics-graph-chart-card
@@ -568,6 +568,19 @@ entities:
     lower_bound: 0
     upper_bound: sensor.max_capacity
 ```
+
+Since **v4.04** the same works card-level, with the soft `~` prefix, and on `min_bound_range`. Use an `input_number` for a slider that stretches the axis, an `input_select` for named presets:
+
+```yaml
+type: custom:statistics-graph-chart-card
+lower_bound: "~input_number.chart_floor"   # soft: data below still expands the axis
+upper_bound: input_select.chart_ceiling    # Auto / 50 / 100 / 200
+min_bound_range: input_number.chart_min_span
+entities:
+  - entity: sensor.power_output
+```
+
+Move the slider or pick a preset and the chart rescales at once — on this card and on every other card pointing at the same helper, with no trip back to the database. Pick the `input_select`'s `Auto` option (any value that isn't a number) and that edge goes back to auto-scale. All six bound fields in the editor are free text, so entity IDs can be typed straight in — a plain number is still saved as a number. See [Bounds](Reference#-bounds).
 
 
 ---
@@ -708,6 +721,18 @@ interval_options:
 ```
 
 Available labels: `1H`, `2H`, `4H`, `8H`, `12H`, `24H`, `3D`, `7D`, `14D`, `30D`, `90D`, `6M`, `1Y`. The editor also provides a **Visible Intervals** checkbox grid under the Interval Picker toggle (General Settings → Overlays).
+
+To always open on one of those buttons, set [`default_interval`](General-Settings#option-default_interval) *(new in v4.04)*:
+
+```yaml
+show_interval_picker: true
+hours_to_show: 24
+default_interval: "12H"
+```
+
+Without it the card remembers the last button you pressed on that card and restores it after a reload. With it, that button is selected on every load — you can still click your way to another range, and the next reload returns to `default_interval`. The editor has the same list as **Default Interval**, directly under the Visible Intervals grid, with *Auto* for the remembered behaviour.
+
+If the range on screen is not one of the visible buttons — `hours_to_show: 36`, or a `default_interval` you left out of `interval_options` — the picker adds a button for it (`36H`), sorted into place, and shows it as the selected one, so the bar never opens with nothing highlighted *(v4.04)*.
 
 The attribute list shows a dropdown per entity with a color-coded dot. Select any numeric attribute to instantly re-graph with that data — the graph, state row, and tooltip all update live. The dropdown uses Home Assistant's own translated attribute names, the same wording `include_attribute_name` / `use_only_attribute_name` put in the series label, so the picker and the label can't disagree — and if you switch those options on, the label follows whatever attribute you pick here.
 

@@ -36,7 +36,7 @@ Entity settings are included: entity cards with a match open up showing just the
 | [**Chart**](General-Settings#chart) | Graph data (hours to show, points/hour, group by, update interval, visible window, scroll mode) and the visual options (grid, animate, stacked, sparkline, auto scale + custom scale rules, compact legend, auto hide, export button, bar spacing with **Corner Radius** *(v4.03)* below it…) |
 | [**X Axis**](General-Settings#x-axis) | Labels (date format, font size, opacity, X axis interval), visibility and grid style |
 | [**Y Axis**](General-Settings#y-axis) | Labels (custom axis text, ticks, decimals, font), visibility (Y and Y2, logarithmic), grid style and bounds (min range, lower/upper bounds) |
-| [**Overlay**](General-Settings#overlay) | On-card overlays: interval picker, attribute list, tooltip / zoom / scroll sync, battery icon, tooltip settings (including **Crosshair Pins** *(v4.03)*) and annotations |
+| [**Overlay**](General-Settings#overlay) | On-card overlays: interval picker, attribute list, tooltip / zoom / scroll sync, **Zoom Buttons** *(v4.04)*, battery icon, tooltip settings (including **Crosshair Pins** *(v4.03)*) and annotations |
 | [**Calendar**](General-Settings#calendar) | Date navigation (the built-in date picker: modes, position, group, presets), a **Picker Sync** section *(v4.03)* with Sync Group and Reset Button, the time window (graph start, show full period) and Energy Date Picker Sync with its Key input (`energy_collection_key`, v4.02) |
 
 Where the fields added in v4.03 sit:
@@ -45,7 +45,7 @@ Where the fields added in v4.03 sit:
 - **Overlay → Tooltip → Crosshair Pins** — the `crosshair` toggle, followed by **Pins** (`crosshair_pins`: `1` or `2`), **Pin Delta** (`crosshair_delta`) and **Pins in Legend** (`crosshair_legend`). What the pins do is described in [Crosshair Pins](Zoom-Export-and-Tools#-crosshair-pins).
 - **Overlay → Annotations** — an entity-driven `event` or `span` row shows **Entity**, **Attribute** and **State** side by side. Leave Attribute empty to match the entity's state; fill it (e.g. `percentage`, dots reach nested attributes) and State holds the attribute value to match. See [Annotations](Zoom-Export-and-Tools#-annotations).
 - **Calendar → Picker Sync** — **Sync Group** (`sync_group`, one name that fills every picker group key left empty: `date_picker_group`, `interval_picker_group`, `pph_picker_group`, `group_by_picker_group`) and **Reset Button** (`date_picker_reset`, the ↺ button that returns to the Default Mode or the first visible mode and clears any custom range). See [Picker Group Sync](Multi-Card-Sync#-picker-group-sync) and the [Date Picker](Time-History-and-Comparison#-date-picker).
-- **Calendar → Visible Modes / Default Mode** — the rolling-window chips under *Rolling windows* start at **1H**, **6H** and **12H** (`last_1h`, `last_6h`, `last_12h`) ahead of 24H … 12M, and the Default Mode dropdown lists the same rolling windows next to Day / Week / Month / Year.
+- **Calendar → Visible Modes / Default Mode** — the rolling-window chips under *Rolling windows* start at **1H**, **6H** and **12H** (`last_1h`, `last_6h`, `last_12h`) ahead of 24H … 12M and end with **2Y**, **3Y** and **5Y** (`last_2y`, `last_3y`, `last_5y`) *(new in v4.04)*, and the Default Mode dropdown lists the same rolling windows next to Day / Week / Month / Year.
 
 ### Card Settings — Three Tabs
 
@@ -54,7 +54,7 @@ The card around the chart is configured in its own top-level panel:
 | Tab | Contents |
 |-----|----------|
 | [**Header & Icon**](General-Settings#card) | Header (title, size, alignment, color) and icon (MDI or image, position, size) |
-| [**Card Styling**](General-Settings#card) | Axis Style preset (Subtle / Native, *v4.03*), height, background, border, radius, padding, shadow, background image + blur |
+| [**Card Styling**](General-Settings#card) | Axis Style preset (Subtle / Native, *v4.03*), height, background, border, radius, padding, shadow, background image + blur, Custom CSS *(v4.05)* |
 | [**Localization**](General-Settings#card) | Card language and time zone |
 
 In YAML nothing moved — every option keeps its name; only the editor's layout changed in v3.34.
@@ -69,7 +69,7 @@ Each entity panel has six tabs in a 3×2 grid:
 
 | Tab | Contents |
 |-----|----------|
-| [**General**](Entity-Settings#general) | Enabled toggle, entity picker, statistic ID, custom name, custom unit, tooltip name and tap action |
+| [**General**](Entity-Settings#general) | Enabled toggle and Enabled Follows field *(v4.05)*, entity picker, statistic ID, custom name, custom unit, tooltip name and tap action |
 | [**Basic**](Entity-Settings#basic) | Data settings: Y axis, aggregation (plus Damp midnight reset artifacts / Ignore transient zeros), attribute, decimals, points/hour, number format — and the Legend block: Show in Legend with Min / Avg / Max / Last / Sum / Live |
 | [**Graph**](Entity-Settings#graph) | Graph type (line / step / bar / candlestick / state strip *(v4.03)*), extrema, average line, moving averages, range band, period comparison, break on gaps, line / fill / data points, Y axis range |
 | [**State Row**](Entity-Settings#state-row) | State visibility and layout, primary state, trend icon, timestamp and name/state positioning |
@@ -105,7 +105,7 @@ Changing the Chart Mode dropdown instantly reconfigures the entire editor. Chart
 |---|---|---|
 | **Timeline** | All five tabs | Nothing — full editor |
 | **Scatter** | Chart, X Axis, Y Axis, Overlay, Calendar | Stacked / Sparkline / Animate / Auto Scale (+ Custom Scale Rules) / Visible Window + Scroll Mode / Extended Window hidden in Chart. In X Axis the label options stay (X Label Size / Opacity / Color) — what goes is X Ticks, Date Label Color, X Axis Interval, Bar Spacing and the whole Grid block; in Y Axis the bounds, the Y2-Axis and Y Ticks toggles, Round Ticks, the grid block, Y Axis Format (number format) and Logarithmic go — the label, tick-count, decimals and tick-format options stay. |
-| **Pie / Ranking / Polar Area / Radial Bar / Radar** | Chart, Overlay, Calendar | X Axis and Y Axis tabs gone. Chart keeps only the mode-relevant blocks (Pie block for pie, Ranking's Min Value, …). Overlay keeps the interval picker, attribute list, points/hour picker, group-by picker, tooltip and battery blocks. |
+| **Pie / Ranking / Polar Area / Radial Bar / Radar** | Chart, Overlay, Calendar | X Axis and Y Axis tabs gone. Chart keeps only the mode-relevant blocks (Pie block for pie, Ranking's Min / Max Value, …). Overlay keeps the interval picker, attribute list, points/hour picker, group-by picker, tooltip and battery blocks. |
 | **Gauge / Box Plot / Waterfall / Histogram** | Chart, Overlay, Calendar | X Axis and Y Axis tabs gone — these modes read no axis settings at all. Gauge adds its own block in Chart; Histogram its Bins; Waterfall its Total. |
 | **Heatmap / Calendar** | All five tabs | The Y Axis tab keeps only the label and format options — bounds, ticks, grid, number format and Logarithmic go. |
 | **State Timeline** | Chart, X Axis, Overlay, Calendar | Y Axis tab gone (no Y values). The X Axis tab shows label options only — size, opacity, color, and date color. |
@@ -178,7 +178,7 @@ Some options depend on or conflict with each other:
 
 | If you set… | Then… |
 |---|---|
-| `value_transform` set | Runs after `value_factor`. Available variables: `x`, `first`, `last`, `min`, `max`, `avg`, `index`. State row shows the transformed value |
+| `value_transform` set | Runs after `value_factor`. Available variables: `x`, `first`, `last`, `min`, `max`, `avg`, `index`, plus `t`, `now`, `hour`, `weekday` *(v4.04)*. Returning `null` leaves a visible gap. State row shows the transformed value |
 | `offset` set (per entity) | Data is fetched from a shifted time window but displayed aligned with the current window. Same entity with different offsets = period comparison at full graph quality |
 | `stacked: true` | Only affects entities with the same `y_axis` and `graph_type` |
 | `auto_scale_points: true` | Only scales entities that inherit the card-level `points_per_hour` — entity-level overrides are not affected |
@@ -207,7 +207,7 @@ Some options depend on or conflict with each other:
 | `aggregate_func: max` (per entity) | A **Damp midnight reset artifacts** checkbox appears under the Aggregation dropdown in the editor — the UI switch for `damp_reset_boundary`, shown only while the aggregate is `max` |
 | `aggregate_func: change` (per entity) | An **Ignore transient zeros** checkbox appears under the Aggregation dropdown — the UI switch for `change_ignore_zero`, shown only while the aggregate is `change` |
 | `chart_mode: controller` *(v4.03)* | The card becomes a chart-less picker bar that drives every card sharing its `sync_group` — the same thing as the *Statistics Graph Chart Controller* card from the card picker. The editor shows the Calendar tab, the Overlay tab reduced to the Resolution / Group By pickers and Card Settings; chart-only options are ignored. See [Controller card](Time-History-and-Comparison#controller-card--pickers-without-a-chart-v403) |
-| `graph_type: state_strip` (per entity) *(v4.03)* | The entity is drawn as a band of coloured states under the X axis instead of a curve — Timeline mode only, where the Graph Type dropdown offers **State Strip**. Strips take no part in the Y axis, totals, stacking or auto-scaling; a `state_map` with `color:` entries picks the band colours, and the card-level `state_strip_height` / `state_strip_labels` tune the rows. See [Entity Settings](Entity-Settings#graph) |
+| `graph_type: state_strip` (per entity) *(v4.03)* | The entity is drawn as a band of coloured states under the X axis instead of a curve — Timeline mode only, where the Graph Type dropdown offers **State Strip**. Strips take no part in the Y axis, totals, stacking or auto-scaling; a `state_map` with `color:` entries picks the band colours, and the card-level `state_strip_height` / `state_strip_labels` tune the rows. See [Entity Settings](Entity-Settings#graph) Since v4.05 the Chart tab's Visual Options group shows *Strip Height*, *Strip Titles*, *Title Size* and *Show State Labels* for strips whenever such an entity exists. |
 | `crosshair: true` *(v4.03)* | A tap or click pins the crosshair and the tooltip stays on screen; `crosshair_pins`, `crosshair_delta` and `crosshair_legend` build on it (Overlay tab → Tooltip: **Pins**, **Pin Delta**, **Pins in Legend**). While it is on, a tap places a pin, so `drill_down` does not fire on a single tap. See [Crosshair Pins](Zoom-Export-and-Tools#-crosshair-pins) |
 | `sync_group` set *(v4.03)* | Fills `date_picker_group`, `interval_picker_group`, `pph_picker_group` and `group_by_picker_group` wherever they are left empty — a group key you set explicitly keeps its own value. Calendar tab → Picker Sync → **Sync Group** |
 | `date_picker_reset: true` *(v4.03)* | Adds a ↺ button to the date picker bar that returns to `date_picker_default_mode` (or the first visible mode) and clears any custom range. A controller shows the button by default and `false` hides it there. Calendar tab → Picker Sync → **Reset Button** |

@@ -7,6 +7,27 @@ For users who want to go beyond the built-in styling options, the card exposes a
 > **Reliability note** *(v3.32)*: card-mod styles used to disappear on a page reload (F5) or app restart and only come back after re-saving the card — a race between card-mod's style injection and the card's first build ([#268](https://github.com/cataseven/Statistics-Graph-Chart-Card/issues/268)). Fixed: injected styles now survive the card's initial build and every later re-render. If you style the same property both ways — e.g. `card_background_color:` in the config **and** an `ha-card { background: ... }` in card-mod — the built-in option wins, because it is applied as an inline style; pick one, or add `!important` to the card-mod rule.
 
 
+### Without card-mod: the `styles` option *(v4.05)*
+
+[`styles`](General-Settings#option-styles) takes plain CSS and applies it inside the card — same class names, no card-mod install, no shadow-root juggling:
+
+```yaml
+type: custom:statistics-graph-chart-card
+entities:
+  - entity: sensor.power
+styles: |
+  .sgc-state-name { font-weight: 400; }
+  .sgc-state-value,
+  .sgc-state-unit,
+  .sgc-state-second { font-weight: 500; }
+  ha-card { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); }
+```
+
+The sheet survives re-renders and visual-editor saves, and the editor has a *Custom CSS* field under Card Settings → **Card Styling**. Two things to know:
+
+- **Card options win.** Anything you set as a card option (`card_background_color`, `card_border_*`, `card_padding`, `card_shadow`, `card_header_color` …) is applied inline, so a `styles` rule for the same property needs `!important` — exactly as with card-mod.
+- **card-mod still works** next to it and wins ties, so existing `card_mod:` blocks keep behaving; `styles` is for the rules you no longer want to depend on card-mod for. The CSS is static (no `{{ }}` templates) and cannot reach outside the card.
+
 ### Setup
 
 Install **card-mod** from HACS first. Then add a `card_mod:` block to any card config:
@@ -64,6 +85,7 @@ card_mod:
 | `.sgc-legend-stats` | Per entry | The stats text next to a legend name — the `legend_stats` values, including the new **`live`** chip. |
 | `.sgc-detail-legend` | Detail legend | Grid container for the per-entity stats legend (inside `.sgc-detail-legend-wrap`). |
 | `.sgc-detail-legend-entity` | Detail legend | One entity block in the per-entity stats legend; gets `.legend-hidden` when the series is toggled off. Its parts are `.sgc-detail-legend-name`, `.sgc-detail-legend-stats` and `.sgc-detail-stat-label`. |
+| `ha-card.sgc-native-style` | Whole card | Present while [`axis_style: native`](General-Settings#option-axis_style) is set *(v4.04)*. Under it the card colours `.sgc-detail-legend-name` and the direct spans of `.sgc-detail-legend-stats` with `--primary-text-color` — add `!important` if your own rule for those needs to win. |
 | **Mode-specific** | | |
 | `.sgc-stl-cell` | State Timeline | One state segment in the timeline. Round corners, color, or per-state styling go here. |
 | `.sgc-ann-label` | Annotations | Every annotation caption, further qualified by `.sgc-ann-threshold-label`, `.sgc-ann-band-label`, `.sgc-ann-span-label`, `.sgc-ann-event-label`. Useful because in v3.32 label opacity is derived proportionally from the annotation's `opacity` — target these classes (or use `label_opacity`) to override it. |
@@ -156,7 +178,7 @@ The card takes its colours from Home Assistant's theme, so a custom theme restyl
 | Trend arrows and the tooltip's Δ (delta) rows | `--success-color` / `--error-color` — Home Assistant's own green and red on the default theme (candlestick change rows keep the candle's own colours) |
 | Labels inside State Timeline bands and state strips | dark or light text, picked automatically from the band's own colour |
 
-Grid lines are the one exception: they keep a neutral grey that works on light and dark themes alike. The quickest way to change that is [`axis_style: native`](General-Settings#option-axis_style) *(v4.03)*, which draws the labels in `--primary-text-color` and the grid in `--divider-color` exactly like Home Assistant's own charts. To tie only the grid to the theme, set the grid colour options in the card config — no card-mod needed:
+Grid lines are the one exception: they keep a neutral grey that works on light and dark themes alike. The quickest way to change that is [`axis_style: native`](General-Settings#option-axis_style) *(v4.03)*, which draws the labels in `--primary-text-color` and the grid in `--divider-color` exactly like Home Assistant's own charts — and *(v4.04)* puts the per-entity legend's names and values on `--primary-text-color` as well, so that part needs no card-mod either. To tie only the grid to the theme, set the grid colour options in the card config — no card-mod needed:
 
 ```yaml
 x_grid_color: var(--divider-color)
@@ -178,5 +200,5 @@ Style, width and opacity of the grid are options too — see [`x_grid_color`](Ge
 ### Notes
 
 - All classes are stable across releases, but new ones may be added — existing ones won't be renamed without a version bump in the release notes.
-- Shadow DOM: card-mod handles it transparently, but if you're using raw CSS without card-mod, you'll need to inject into the right shadow root.
+- Shadow DOM: card-mod handles it transparently; without card-mod, use the [`styles`](General-Settings#option-styles) option *(v4.05)* — it puts your CSS inside the right shadow root for you.
 - The `!important` flag is often needed when overriding tooltip / popup styles since the card sets them inline.

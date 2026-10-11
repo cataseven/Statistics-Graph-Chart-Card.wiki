@@ -82,7 +82,7 @@ See [Multi-Card Sync](Multi-Card-Sync) and [Date Picker Group Sync](Time-History
 
 ## Cards on an older version ignore 1H/6H/12H from a controller
 
-The `last_1h`, `last_6h` and `last_12h` rolling modes (buttons `1H`, `6H`, `12H`) exist since v4.03. A chart card still running an older card version does not know them: when a controller selects one of them, that card keeps its own mode and follows only the offset. Update the card and hard-refresh every browser (and the companion app) so all cards in the group run the same version — the calendar modes and the other rolling modes sync as before in the meantime.
+The `last_1h`, `last_6h` and `last_12h` rolling modes (buttons `1H`, `6H`, `12H`) exist since v4.03. A chart card still running an older card version does not know them: when a controller selects one of them, that card keeps its own mode and follows only the offset. Update the card and hard-refresh every browser (and the companion app) so all cards in the group run the same version — the calendar modes and the other rolling modes sync as before in the meantime. The same goes for `last_2y`, `last_3y` and `last_5y` (buttons `2Y`, `3Y`, `5Y`), which arrived in v4.04.
 
 See [Date Picker Group Sync](Time-History-and-Comparison#-date-picker).
 
@@ -113,7 +113,11 @@ See [Option Interactions](Visual-Editor#option-interactions).
 
 ## The axes and grid look fainter than Home Assistant's own charts
 
-That is the card's default look: axis labels use the theme's secondary text colour with some transparency, and the grid is a faint neutral grey, so the data stands out. To match the core `statistics-graph` card next to it, set [`axis_style: native`](General-Settings#option-axis_style) *(v4.03)*: labels and date markers then use `--primary-text-color` at 12 px and the grid uses `--divider-color`, the same theme variables Home Assistant's charts use, so the card switches with light and dark themes. Any axis or grid option you set explicitly still wins. In the visual editor: Card Settings → Card Styling → *Axis Style*.
+That is the card's default look: axis labels use the theme's secondary text colour with some transparency, and the grid is a faint neutral grey, so the data stands out. To match the core `statistics-graph` card next to it, set [`axis_style: native`](General-Settings#option-axis_style) *(v4.03, widened in v4.04)*: labels and date markers then use `--primary-text-color` at 12 px and the grid uses `--divider-color`, the same theme variables Home Assistant's charts use, so the card switches with light and dark themes. Any axis or grid option you set explicitly still wins. *(v4.04)* `native` brings the [per-entity legend](Layout-and-Appearance#-per-entity-legend-stats) into line too — its entity names and stat values move to `--primary-text-color` at full strength and the values grow to 12 px — so a card already on `native` will look a little bolder below the graph than it did in v4.03. There is no legend-only switch, so `axis_style: subtle` is the only way back to the dimmer legend; the compact legend was already themed and does not change. In the visual editor: Card Settings → Card Styling → *Axis Style*.
+
+## Short spikes look lower on long date-picker views
+
+Week, Month and other views longer than a day, and days older than about 10 days, are drawn from Home Assistant's long-term statistics. Those store 5-minute averages, so a burst of a few seconds (a boiler firing, a pump starting) shows as a much lower bump. Day views of the last 10 days read raw recorder history and keep the real height *(v4.04)*. To see the peak on long views, set `aggregate_func: max` on the entity; to force raw history while the recorder still has the data, set `data_source: history`. See [Auto-Routing to Long-Term Statistics](Time-History-and-Comparison#auto-routing-to-long-term-statistics).
 
 ## card-mod styles disappear after a reload
 
