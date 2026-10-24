@@ -514,7 +514,9 @@ Common configurations:
 | EPEX Spot | `data` | `start_time` | `price_per_kwh` |
 | Nordpool | `raw_today` | `start` | `value` |
 | Tibber | `price_info` | `startsAt` | `total` |
-| Forecast.Solar | `detailedForecasts` | `period_start` | `pv_estimate` |
+| Solcast PV Solar (HACS) | `detailedForecast` (on the per-day `forecast_today` / `forecast_tomorrow` … sensors) | `period_start` | `pv_estimate` |
+
+> **Not every forecast integration exposes an array.** Core *Forecast.Solar* has no attributes at all — its forecast reaches only the Energy dashboard (`energy/solar_forecast`). *Open-Meteo Solar Forecast* (HACS) exposes per-day `wh_period` **dictionaries** (`energy_production_today`, `_tomorrow`, `_d2` … `_d7`), which are not arrays; merge them into one list with a template sensor (`[{ start, wh }, …]`) and point `data_attribute` at that.
 
 Compatible with existing `value_factor`, `value_transform`, `aggregate_func`, and `group_by`. The calendar `group_by` modes (`hour`, `date`, `week`, `month`, `year`) regroup the array when the requested cell is coarser than its native spacing — 96 quarter-hourly prices under `group_by: hour` become 24 hourly values combined with `aggregate_func` — and pass it through untouched otherwise, so an already-hourly array stays as published. `interval` (the default) and `raw` never regroup; the fixed `2h`–`12h` modes are not supported for attribute arrays. `points_per_hour` does not apply — it controls fetching, and an attribute source fetches nothing. The time and value field names support nested paths via dot notation (e.g. `forecast.0.temperature` or `integrated.0.value`).
 
