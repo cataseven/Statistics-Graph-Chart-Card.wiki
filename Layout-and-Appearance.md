@@ -241,7 +241,7 @@ entities:
 
 ### How it works
 
-- Labels render above each point, in the entity's color, with a card-background halo so they stay readable over crowded areas.
+- Labels render above each point, in the entity's color, with a card-background halo so they stay readable over crowded areas. On a `stacked: true` bar chart each label is centered inside its own segment instead, in white or dark text — whichever stands out against that segment's color — and a segment too short to hold the number shows no label.
 - Number formatting follows the entity's own `decimals` and `number_format` settings — no separate config.
 - For **bars**, the font size adapts to the available bar width and shrinks down to a minimum of 7 px — it stops shrinking there and the label is still drawn, so on very narrow bars labels can overlap. Use `data_labels_font_size` to pin a specific size if you'd rather control it yourself.
 - For **lines / steps**, labels anchor to the X position of each data point at a default 10 px.
