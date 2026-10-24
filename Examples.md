@@ -6,6 +6,7 @@
 - [🌡️ Multi-Entity with Dual Axes](#-multi-entity-with-dual-axes)
 - [⚡ Bar Chart with Legend](#-bar-chart-with-legend)
 - [➕ Two Inverters Summed per Month (v4.03)](#-two-inverters-summed-per-month-v403)
+- [➗ Heat Pump COP per Day (v4.07)](#-heat-pump-cop-per-day-v407)
 - [🎯 Period Highlight](#-period-highlight)
 - [📍 Crosshair Pins on an Energy Meter (v4.03)](#-crosshair-pins-on-an-energy-meter-v403)
 - [🎨 Color Thresholds](#-color-thresholds)
@@ -121,6 +122,33 @@ entities:
 - The bucket-wise path needs an `entity:` series in a bucketed chart — a `statistic_id`-only or attribute series still renders empty.
 - `subtract` and `reverse_subtract` work the same way (production minus consumption per day, for example); the result keeps the main entity's unit.
 - With level aggregations (`avg`, `min`, `max`, `last`, `first`, `median`) the reference is combined sample by sample instead — see [Two-Entity Math](Data-Sources-and-Math#-two-entity-math-ref_entity).
+
+---
+
+### ➗ Heat Pump COP per Day *(v4.07)*
+
+Divide two energy meters per day — heat delivered ÷ electricity used — for a daily coefficient of performance. When the reference is a meter (`state_class: total` or `total_increasing`) and the aggregation is `change`, `diff`, `sum` or `delta`, both meters are totalled per bucket first and then the totals are divided.
+
+```yaml
+type: custom:statistics-graph-chart-card
+card_header: Heat pump
+show_date_picker: true
+date_picker_modes: [week, month]
+group_by: date
+entities:
+  - entity: sensor.heat_pump_energy_output_heating
+    name: COP
+    ref_entity: sensor.heat_pump_electricity_used_heating
+    ref_op: divide
+    aggregate_func: change
+    graph_type: bar
+    unit: COP
+```
+
+- Each bar is that day's heat ÷ that day's electricity; the state row shows the newest bar — today's COP so far.
+- A day whose electricity is 0 or missing stays empty instead of showing an infinite ratio; a day with electricity but no heat shows 0.
+- `reverse_divide` gives electricity ÷ heat with the same rule. `price_entity` multiplies the main entity only, so for the cost of one kWh of heat make the electricity meter the `entity:`, add the tariff as `price_entity` and keep `ref_op: divide` with the heat meter as `ref_entity`.
+- Dividing by a level instead (an `input_number`, a floor area, a `measurement` sensor) keeps the sample-by-sample rule.
 
 ---
 

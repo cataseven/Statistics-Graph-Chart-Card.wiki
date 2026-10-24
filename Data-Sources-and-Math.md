@@ -308,7 +308,7 @@ entities:
 
 ### How it works
 
-The reference entity's own history is fetched alongside your data and read as a **step function**: every sample of the main entity is combined with the reference value that was valid at that moment. The math runs **before bucketing**, so `avg` over a bucket is the average *of the difference*, and `min`/`max` are the smallest/largest *instantaneous* gap — not `min(A) − min(B)`. With a delta aggregation (`change`, `diff`, `sum`, `delta`) the two entities are combined **per bucket** instead — see the next section. *(v4.03)*
+The reference entity's own history is fetched alongside your data and read as a **step function**: every sample of the main entity is combined with the reference value that was valid at that moment. The math runs **before bucketing**, so `avg` over a bucket is the average *of the difference*, and `min`/`max` are the smallest/largest *instantaneous* gap — not `min(A) − min(B)`. With a delta aggregation (`change`, `diff`, `sum`, `delta`), `subtract` / `add` / `reverse_subtract` *(v4.03)* and `divide` / `reverse_divide` by a meter *(v4.07)* combine the two entities **per bucket** instead — see the next section.
 
 ### Rules worth knowing
 
@@ -326,7 +326,21 @@ The reference entity's own history is fetched alongside your data and read as a 
   group_by: month
   ```
 
-  A bucket in which one side has no data counts that side as 0, so a month with only one inverter reporting still shows the other's production; `price_entity` is applied to both sides. The bucket-wise path needs an `entity:` series in a bucketed chart — a `statistic_id`-only or attribute series still renders empty with a console warning. `multiply` / `divide` are allowed with every aggregation — that is exactly what `price_entity` does.
+  A bucket in which one side has no data counts that side as 0, so a month with only one inverter reporting still shows the other's production; `price_entity` is applied to both sides. The bucket-wise path needs an `entity:` series in a bucketed chart — a `statistic_id`-only or attribute series still renders empty with a console warning. `multiply`, and `divide` by a level (a constant, an `input_number`, a price, a `measurement` sensor), are allowed with every aggregation — that is exactly what `price_entity` does.
+- **`divide` / `reverse_divide` by a meter — total ÷ total per bucket.** *(v4.07)* When the reference is a meter — its `state_class` is `total` or `total_increasing` (energy, gas, water) — and the aggregation is `change`, `diff`, `sum` or `delta`, both entities are first aggregated the same way and then divided per bucket. A heat pump's daily COP is the day's heat output ÷ the day's electricity:
+
+  ```yaml
+  entities:
+    - entity: sensor.heat_pump_energy_output_heating
+      name: COP
+      ref_entity: sensor.heat_pump_electricity_used_heating
+      ref_op: divide
+      aggregate_func: change
+      group_by: date
+      unit: COP
+  ```
+
+  A bucket where the divisor is 0 or has no data stays empty instead of showing an infinite ratio, a bucket where only the divisor has data shows 0, and a reference with no data at all leaves the series empty. By default the state row shows the newest bucket, so with `group_by: date` it reads today's ratio so far. `price_entity` multiplies the main entity only (pricing both sides would cancel it out) — put the priced meter as `entity:` and use `divide`: electricity with a tariff ÷ heat is the cost of one kWh of heat. The bucket-wise limits above apply here too. A reference that is a **level** — a constant, an `input_number`, a `measurement` sensor or any `ref_attribute` — keeps the sample-by-sample rule (energy ÷ floor area), and `multiply` always combines sample by sample.
 - **Carry-forward, but nothing invented.** The reference is held until it next changes — the same rule Home Assistant itself uses for a state, and the same one `price_entity` follows. That is what makes a step-shaped reference (a setpoint, an `input_number`, a mode) work. What the card will *not* do is invent a value **before** the reference's first sample: that stretch is a gap. Since the card carries values across gaps by default, a reference that dies mid-window shows as a flat line — add `break_on_null: true` if you would rather the line break there.
 - **Both operands should share a unit** for `subtract`/`add`; the result keeps the main entity's unit. For `multiply`/`divide` set `unit` yourself.
 - `value_factor` and `invert` apply to the **main entity only**, before the combination.
