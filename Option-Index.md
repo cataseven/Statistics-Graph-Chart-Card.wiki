@@ -261,6 +261,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`show_cell_values`](General-Settings#option-show_cell_values) | General Settings | [Chart](General-Settings#chart) | boolean | `true` |
 | [`show_grid`](General-Settings#option-show_grid) | General Settings | [Chart](General-Settings#chart) | boolean | `true` |
 | [`show_group_by_picker`](General-Settings#option-show_group_by_picker) | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
+| [`show_in_compact_legend`](Entity-Settings#option-show_in_compact_legend) *(v4.07)* | Entity | [Graph](Entity-Settings#graph) | boolean | `true` |
 | [`show_in_legend`](Entity-Settings#option-show_in_legend) | Entity | [State Row](Entity-Settings#state-row) | boolean | `false` |
 | [`show_interval_picker`](General-Settings#option-show_interval_picker) | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
 | [`show_legend`](General-Settings#option-show_legend) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |

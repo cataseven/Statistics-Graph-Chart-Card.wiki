@@ -346,7 +346,7 @@ The icon and percentage text scale proportionally with the **Header & Battery Si
 <summary><strong>🏷️ Compact Legend</strong></summary>
 <a id="-compact-legend"></a>
 
-Card-level `show_legend: true` adds a compact color-coded entity name key below the graph. Just colored dots and names — no values, no stats. Wraps to multiple lines on narrow cards.
+Card-level `show_legend: true` adds a compact color-coded entity name key below the graph. Just colored dots and names — no values, no stats. Wraps to multiple lines on narrow cards. Every enabled entity is listed, including `show_graph: false` rows — set [`show_in_compact_legend: false`](Entity-Settings#option-show_in_compact_legend) on an entity to leave it out *(v4.07)*.
 
 ```yaml
 show_legend: true
