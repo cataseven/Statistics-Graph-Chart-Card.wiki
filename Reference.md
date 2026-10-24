@@ -186,7 +186,7 @@ The day bands compare on *rounded* days, so a DST-shortened 167-hour "7 day" win
 
 > **Note:** Entity-level `points_per_hour` overrides are not affected — only entities inheriting the card-level value are scaled.
 
-**Safe fallback for advanced setups.** When any entity uses `offset`, `forecast_horizon`, or `data_attribute` (attribute-based forecast data), Auto-Scale steps aside and keeps your configured `points_per_hour` and `group_by` exactly as-is. These features create their own time windows that don't align with automatic re-bucketing, so the card stays out of the way to avoid breaking them.
+**Safe fallback for advanced setups.** When any entity uses `offset`, `forecast_horizon`, `data_attribute` (attribute-based forecast data) or `solar_forecast`, Auto-Scale steps aside and keeps your configured `points_per_hour` and `group_by` exactly as-is. These features create their own time windows that don't align with automatic re-bucketing, so the card stays out of the way to avoid breaking them.
 
 #### Custom Scale Rules (`auto_scale_rules`) *(new in v3.26)*
 
@@ -224,7 +224,7 @@ entities:
 - A period **beyond every threshold** falls back to the built-in auto-scale table above.
 - An **empty or absent** list means pure built-in behavior — exactly as before.
 - **Date-picker aware.** A full month or year selection matches by its **nominal** length even while the period is still running — pick a year in July and the `8784` rule still applies, exactly like the built-in auto scale.
-- The **same safety guard** applies: when any entity uses `offset`, `forecast_horizon`, or `data_attribute`, the configured `group_by` is kept untouched.
+- The **same safety guard** applies: when any entity uses `offset`, `forecast_horizon`, `data_attribute` or `solar_forecast`, the configured `group_by` is kept untouched.
 
 **Editor:** with Auto Scale on, a **Custom Scale Rules** list appears — an **Add Rule** button adds rows with *Up to (hours)*, *Group By* (the same options as the main Group By select), and a *Points/Hour* dropdown that is enabled only for Interval rules.
 

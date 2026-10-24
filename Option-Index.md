@@ -285,6 +285,8 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`show_y2_axis`](General-Settings#option-show_y2_axis) | General Settings | [Y Axis](General-Settings#y-axis) | boolean | `false` |
 | [`show_zoom_buttons`](General-Settings#option-show_zoom_buttons) *(v4.04)* | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
 | [`smooth`](Entity-Settings#option-smooth) | Entity | [Graph](Entity-Settings#graph) | boolean | `true` |
+| [`solar_forecast`](Entity-Settings#option-solar_forecast) *(v4.07)* | Entity | [Advanced](Entity-Settings#advanced) | boolean | `false` |
+| [`solar_forecast_source`](Entity-Settings#option-solar_forecast_source) *(v4.07)* | Entity | [Advanced](Entity-Settings#advanced) | string | `null` |
 | [`sparkline`](General-Settings#option-sparkline) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`stack_group`](Entity-Settings#option-stack_group) | Entity | [Graph](Entity-Settings#graph) | string | `null` |
 | [`stacked`](General-Settings#option-stacked) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |

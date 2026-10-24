@@ -12,6 +12,7 @@
 - [〽️ Moving Averages](#-moving-averages)
 - [🕳️ Break on Gaps](#-break-on-gaps)
 - [📡 Attribute Data Source](#-attribute-data-source)
+- [☀️ Energy Dashboard Solar Forecast](#-energy-dashboard-solar-forecast)
 - [🔌 External Statistics](#-external-statistics)
 
 <details>
@@ -516,7 +517,7 @@ Common configurations:
 | Tibber | `price_info` | `startsAt` | `total` |
 | Solcast PV Solar (HACS) | `detailedForecast` (on the per-day `forecast_today` / `forecast_tomorrow` … sensors) | `period_start` | `pv_estimate` |
 
-> **Not every forecast integration exposes an array.** Core *Forecast.Solar* has no attributes at all — its forecast reaches only the Energy dashboard (`energy/solar_forecast`). *Open-Meteo Solar Forecast* (HACS) exposes per-day `wh_period` **dictionaries** (`energy_production_today`, `_tomorrow`, `_d2` … `_d7`), which are not arrays; merge them into one list with a template sensor (`[{ start, wh }, …]`) and point `data_attribute` at that.
+> **Not every forecast integration exposes an array.** Core *Forecast.Solar* has no attributes at all — its forecast reaches only the Energy dashboard (`energy/solar_forecast`). *Open-Meteo Solar Forecast* (HACS) exposes per-day `wh_period` **dictionaries** (`energy_production_today`, `_tomorrow`, `_d2` … `_d7`), which are not arrays; merge them into one list with a template sensor (`[{ start, wh }, …]`) and point `data_attribute` at that. Or skip all of that: [`solar_forecast: true`](Entity-Settings#option-solar_forecast) on a row draws the Energy dashboard's solar forecast directly — see [Energy Dashboard Solar Forecast](#-energy-dashboard-solar-forecast) below.
 
 Compatible with existing `value_factor`, `value_transform`, `aggregate_func`, and `group_by`. The calendar `group_by` modes (`hour`, `date`, `week`, `month`, `year`) regroup the array when the requested cell is coarser than its native spacing — 96 quarter-hourly prices under `group_by: hour` become 24 hourly values combined with `aggregate_func` — and pass it through untouched otherwise, so an already-hourly array stays as published. `interval` (the default) and `raw` never regroup; the fixed `2h`–`12h` modes are not supported for attribute arrays. `points_per_hour` does not apply — it controls fetching, and an attribute source fetches nothing. The time and value field names support nested paths via dot notation (e.g. `forecast.0.temperature` or `integrated.0.value`).
 
@@ -615,6 +616,75 @@ Renders 12 bars labelled Jan–Dec on the X-axis. Tooltip shows the actual month
 
 > **Editor:** Per-entity → **Advanced** tab → *Attribute Data Source* → *Time Unit* dropdown and *Reference Year* input
 
+
+</details>
+
+<details>
+<summary><strong>☀️ Energy Dashboard Solar Forecast</strong></summary>
+<a id="-energy-dashboard-solar-forecast"></a>
+
+Draw the solar forecast your Energy dashboard already shows — Forecast.Solar, Solcast, Open-Meteo Solar Forecast or any other integration that feeds the dashboard — as a row of this card. No entity, template sensor or attribute array is needed: the card reads the same forecast the Energy dashboard reads (`energy/solar_forecast`).
+
+```yaml
+entities:
+  - solar_forecast: true          # no entity / statistic_id needed
+    name: "PV forecast"
+    graph_type: line
+    line_style: dashed
+```
+
+- **What you get:** hourly points in **kWh** (the forecast is energy per hour), as far back as the integration returns them (Open-Meteo keeps about three months of past hours, Forecast.Solar starts today) and as far ahead as it forecasts. `aggregate_func` defaults to `sum` and `unit` to `kWh`; override either like on any row (`unit: W` + `value_factor: 3` plots the hourly mean power — an hourly Wh value is numerically the mean W of that hour).
+- **Sources:** by default every solar source of the Energy dashboard that has a forecast configured is summed per hour, the way the dashboard draws it. [`solar_forecast_source`](Entity-Settings#option-solar_forecast_source)`: sensor.pv_a_energy` (the source's energy-production statistic) draws one source only. The row is named after the source (Energy dashboard name or friendly name + " forecast"), or *Solar forecast*; `name:` overrides as usual.
+- **Daily totals:** `group_by: date` (or `week` / `month`) sums the hours into calendar cells — the right view for a week or month card.
+- **Window:** the row follows the card window like an attribute source. A rolling window (`hours_to_show`) is stretched to the last forecast hour — about 16 days ahead with Open-Meteo. `graph_start: day|week|month` ends at *now* unless you add [`show_full_period: true`](General-Settings#option-show_full_period), which shows the whole period including the hours ahead. With [`energy_date_sync`](General-Settings#option-energy_date_sync) or the built-in date picker the current period also ends at *now* and is then stretched to the last forecast hour; add `show_full_period: true` to stay on the selected period (today, this week, this month) with the forecast clipped to it. Past periods show the past hours the integration returns. `auto_scale_points` steps aside for a solar forecast row, exactly as it does for `data_attribute`.
+- **State row:** shows the forecast of the current hour (today's total under `group_by: date`); `primary_state_as: sum` shows the total of the window, `last` the last forecast hour.
+- **Nothing to draw?** If the Energy dashboard is not configured, no solar source has a forecast, or the forecast integration is not loaded, the row stays empty, one warning is written to the browser console and the detail legend notes it. The forecast refreshes with the card's periodic poll (every 5 minutes, 15 with a calendar `group_by`) or with `update_interval`.
+
+Day view — hourly forecast next to the real production:
+
+```yaml
+type: custom:statistics-graph-chart-card
+graph_start: day
+show_full_period: true
+show_legend: true
+entities:
+  - entity: sensor.pv_energy_today
+    aggregate_func: change
+    graph_type: bar
+    unit: kWh
+  - solar_forecast: true
+    name: Forecast
+    graph_type: line
+    line_style: dashed
+```
+
+Week view — one bar per day, one source only:
+
+```yaml
+type: custom:statistics-graph-chart-card
+graph_start: week
+show_full_period: true
+group_by: date
+entities:
+  - solar_forecast: true
+    solar_forecast_source: sensor.pv_a_energy
+    graph_type: bar
+```
+
+Following the Energy dashboard's own date picker:
+
+```yaml
+type: custom:statistics-graph-chart-card
+energy_date_sync: true
+show_full_period: true     # stay on the selected period; without it the window ends at now and is stretched to the last forecast hour
+group_by: date
+entities:
+  - solar_forecast: true
+```
+
+> **Past days:** the hours before now are whatever the forecast integration returns today for those hours — not a copy of the forecast that was shown on that day. Use them for context, not for accuracy tracking.
+
+> **Editor:** Per-entity → **Advanced** tab → *Solar Forecast (Energy Dashboard)* → **Solar Forecast** toggle and the *Forecast Source* dropdown (the dashboard's solar sources that have a forecast, by name; *All solar sources* is the default). The Entity picker on the General tab is marked optional while the toggle is on; Aggregation shows Sum and the Unit field hints kWh.
 
 </details>
 

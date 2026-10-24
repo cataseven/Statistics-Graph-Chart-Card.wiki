@@ -414,6 +414,7 @@ This is especially useful for:
 - **Day comparison** with offset — today's card shows a partial day with empty space; yesterday's card (offset: 24) shows a complete day
 - **Weekly/monthly dashboards** — see the full period at a glance with the "now" marker
 - **Energy dashboard** — combine with `energy_date_sync` to see the full billing period
+- **Solar forecast rows** ([`solar_forecast: true`](Entity-Settings#option-solar_forecast)) — a synced or date-picker window without it ends at *now* and is then stretched to the last forecast hour; with it the card stays on the selected period and the forecast is clipped to it
 
 > **Editor:** General Settings → **Calendar** tab → *Time Window* → *Show Full Period* checkbox
 
