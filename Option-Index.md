@@ -216,6 +216,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`pie_label_color`](General-Settings#option-pie_label_color) | General Settings | [Chart](General-Settings#chart) | string | `null` |
 | [`pie_label_font_size`](General-Settings#option-pie_label_font_size) | General Settings | [Chart](General-Settings#chart) | number | `null` |
 | [`pie_label_format`](General-Settings#option-pie_label_format) | General Settings | [Chart](General-Settings#chart) | string | `"value"` |
+| [`pie_label_outside_color`](General-Settings#option-pie_label_outside_color) *(v4.07)* | General Settings | [Chart](General-Settings#chart) | string | `null` |
 | [`pie_spacing`](General-Settings#option-pie_spacing) | General Settings | [Chart](General-Settings#chart) | number | `0` |
 | [`pie_style`](General-Settings#option-pie_style) | General Settings | [Chart](General-Settings#chart) | string | `"donut"` |
 | [`point_colors`](Entity-Settings#option-point_colors) | Entity | [Colors](Entity-Settings#colors) | string | `null` |

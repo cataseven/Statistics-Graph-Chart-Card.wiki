@@ -159,10 +159,11 @@ Centered chart showing proportional shares. Slice labels show the actual value w
 
 - `pie_label_font_size` — slice value label size in pixels (leave empty for auto)
 - `pie_label_color` — slice value label color (CSS color or `var(--…)`; auto = white)
+- `pie_label_outside_color` — color of the labels drawn outside the ring with a leader line, for slices under 5 % of the total (auto = theme text color)
 - `pie_center_font_size` — center total size in pixels (leave empty for auto)
 - `pie_center_color` — center total color; the small "Total" sub-label inherits this with reduced opacity
 
-All four accept theme variables, so `pie_label_color: var(--accent-color)` updates with your active theme.
+All five accept theme variables, so `pie_label_color: var(--accent-color)` updates with your active theme.
 
 **Past dates** — using a date picker to scroll back to a period with no data shows an empty ring with a friendly "No data" message instead of returning today's value.
 
