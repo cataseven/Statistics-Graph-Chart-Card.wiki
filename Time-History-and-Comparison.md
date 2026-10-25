@@ -246,6 +246,28 @@ Fridge Temp · Kitchen
 Lounge Lamp Power              ← already says "Lounge", not doubled up
 ```
 
+### Only the area name *(v4.07)*
+
+When every sensor on the card stands for one room, the entity name is noise: what you want to read under each value is just the room. `use_only_area_name: true` replaces the label with the area alone — the value on top, *Master Bedroom* below it — in the state row, legend, tooltip, stats, exports and the pie, ranking and other summary charts:
+
+```yaml
+type: custom:statistics-graph-chart-card
+use_only_area_name: true   # default false
+entities:
+  - entity: sensor.bedroom_multisensor_temperature   # friendly_name: "Monitorbug-Morty Multisensor Temperature"  (area: Master Bedroom)
+  - entity: sensor.theatre_rack_temperature          # no area of its own — its device is in Theatre Room
+  - entity: sensor.garage_temperature                # no area
+```
+
+State row result:
+
+```
+21.4 °C            24.1 °C         14.2 °C
+Master Bedroom     Theatre Room    Garage Temperature   ← no area, keeps its own name
+```
+
+The rules below apply unchanged: the area comes from the entity or, failing that, its device; an explicit `name:` is never touched; a comparison ghost reads *Master Bedroom (previous period)*. The "name already contains its area" rule has nothing to do here — *Master Bedroom Humidity* simply becomes *Master Bedroom*, so two entities in the same room get the same label; give one of them a `name:` if you need to tell them apart. The area is the whole label, so the **Attribute names** options do not touch it (an entity without an area still follows them); for *Current temperature · Lounge* use `use_only_attribute_name` together with `include_area_names`. `use_only_area_name` and `include_area_names` are **alternatives**: the visual editor turns one off when you switch the other on, and in YAML `use_only_area_name` wins if you set both.
+
 ### Rules
 
 - Every entity that has an area gets it — there is **no** duplicate detection. A rule that only fired on collisions would make your legend change shape whenever an unrelated entity was added or removed; if you switch this on, you want the areas.
@@ -253,12 +275,12 @@ Lounge Lamp Power              ← already says "Lounge", not doubled up
 - A friendly name that **already contains** its area (e.g. *Lounge Heating Temperature* in the Lounge) isn't doubled up.
 - An explicit `name:` (including template names) is your own label and is never modified.
 - Applies to the state row, legend, tooltip, stats, exports and the editor's entity list, so every surface agrees.
-- Comparison ghosts inherit the parent's suffix — *Heating Temperature · Lounge (previous period)*.
+- Comparison ghosts inherit the parent's label — *Heating Temperature · Lounge (previous period)*, or *Lounge (previous period)* with `use_only_area_name`.
 - Off by default. Resolution is a couple of registry key-lookups per configured entity, so the cost is negligible.
 
 ### Editor
 
-General Settings → **Chart** tab → *Visual Options* → the **Area names** toggle (next to the legend options).
+General Settings → **Chart** tab → *Visual Options* → the **Area names** and **Area names only** *(v4.07)* toggles (next to the legend options). Switching one on turns the other off.
 
 </details>
 
@@ -289,6 +311,8 @@ use_only_attribute_name: true     # "Current temperature"
 | `include_attribute_name` | `Lounge Heating · Current temperature` |
 | `use_only_attribute_name` | `Current temperature` |
 | `use_only_attribute_name` + `include_area_names` | `Current temperature · Lounge` |
+| `use_only_area_name` *(v4.07)* | `Lounge` |
+| `use_only_area_name` + either attribute option | `Lounge` — the area is the whole label |
 
 Details:
 
@@ -300,10 +324,11 @@ Details:
 - If you switch attributes with the runtime **attribute picker**, the label follows.
 - The two options are **alternatives**, not a stack. In the visual editor, switching one on turns the other off; in YAML, `use_only_attribute_name` wins if you set both.
 - It cooperates with `include_area_names`: the "name already contains its area" rule is evaluated against the label you will actually see, so `Lounge Heating` keeps its area suppressed while `Current temperature` correctly gains `· Lounge`.
+- With `use_only_area_name` the area **is** the label: an entity whose area resolves reads `Lounge` whatever the attribute options say, while entities without an area still follow them. For the attribute *and* the room, combine `use_only_attribute_name` with `include_area_names` — `Current temperature · Lounge` *(v4.07)*.
 
 ### Editor
 
-General Settings → **Chart** tab → *Visual Options* → the **Attribute names** and **Attribute names only** toggles, next to *Area names*.
+General Settings → **Chart** tab → *Visual Options* → the **Attribute names** and **Attribute names only** toggles, next to *Area names* and *Area names only*.
 
 </details>
 

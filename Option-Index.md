@@ -334,6 +334,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`upper_bound`](Entity-Settings#option-upper_bound) | Entity | [Graph](Entity-Settings#graph) | string/number | `null` |
 | [`upper_bound`](General-Settings#option-upper_bound) | General Settings | [Y Axis](General-Settings#y-axis) | string/number | `null` |
 | [`upper_bound_secondary`](General-Settings#option-upper_bound_secondary) | General Settings | [Y Axis](General-Settings#y-axis) | string/number | `null` |
+| [`use_only_area_name`](General-Settings#option-use_only_area_name) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`use_only_attribute_name`](General-Settings#option-use_only_attribute_name) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 
 ## V
