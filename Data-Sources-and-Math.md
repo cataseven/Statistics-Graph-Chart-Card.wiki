@@ -441,7 +441,16 @@ Turn on **`show_label`** for any line to draw a small **`MA7`**, **`MA26`** … 
         show_label: true
 ```
 
-The label text is the period prefixed with **MA** (`MA7`, `MA26`, …). It's drawn at the end of the line and **clamped inside the chart**, so it never spills outside the plot, with a subtle background halo so it stays readable over the line and the data. It's **off by default** — flip the **Label** switch next to the color picker, or set `show_label: true` in YAML.
+By default the label text is the period prefixed with **MA** (`MA7`, `MA26`, …). *(v4.07)* Give the item a **`name`** to print your own text instead — so a weekly average on hourly buckets reads `Weekly trend` rather than `MA168`:
+
+```yaml
+    moving_averages:
+      - period: 168
+        show_label: true
+        name: "Weekly trend"
+```
+
+`name` only changes the wording: **`show_label` still decides whether a label is drawn**, so a `name` without `show_label: true` draws nothing, a blank `name` falls back to `MA<period>`, and a short name reads best. Whatever the text, the label is drawn at the end of the line and **clamped inside the chart**, so it never spills outside the plot, with a subtle background halo so it stays readable over the line and the data. It's **off by default** — flip the **Label** switch next to the color picker, or set `show_label: true` in YAML.
 
 ### Notes
 
@@ -451,7 +460,7 @@ The label text is the period prefixed with **MA** (`MA7`, `MA26`, …). It's dra
 
 ### Editor
 
-Per-entity → **Graph** tab → **Moving Averages** (just below the Graph card). Click **Add Moving Average** to add a line, set its **Period** and **Color**, flip **Label** to print an `MA7`-style tag on the line, and use the **✕** button to remove one.
+Per-entity → **Graph** tab → **Moving Averages** (just below the Graph card). Click **Add Moving Average** to add a line, set its **Period** and **Color**, flip **Label** to print an `MA7`-style tag on the line, type a **Name** *(v4.07)* to replace that tag with your own text (the field's placeholder shows the automatic `MA<period>` text; leave it empty to keep it), and use the **✕** button to remove one.
 
 </details>
 
