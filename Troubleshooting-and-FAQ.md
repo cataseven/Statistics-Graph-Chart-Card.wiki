@@ -16,6 +16,10 @@
 
 See [Installation and Quick Start](Installation-and-Quick-Start).
 
+## The card's labels stay in English
+
+The editor, tooltip labels and messages follow your Home Assistant language (16 languages) when `translations.js` sits in the same folder as the card file. HACS installs both files together; after a manual installation copy `translations.js` from the same release next to the card file — it needs no resource entry — and hard-refresh the browser. Keep both files on the same version: the card prints a console warning when they differ. Without `translations.js` the card works in English only and says so once in the browser console. To pin a language other than the dashboard's, use [Card Settings → Localization](General-Settings#card) (`language:`).
+
 ## The chart appears but contains no data
 
 - Confirm the entity has recorded history in Home Assistant.
