@@ -292,6 +292,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`sparkline`](General-Settings#option-sparkline) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`stack_group`](Entity-Settings#option-stack_group) | Entity | [Graph](Entity-Settings#graph) | string | `null` |
 | [`stacked`](General-Settings#option-stacked) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
+| [`stacked`](Entity-Settings#option-stacked) *(v4.07)* | Entity | [Graph](Entity-Settings#graph) | boolean | `null` (inherit) |
 | [`state_adaptive_color`](Entity-Settings#option-state_adaptive_color) | Entity | [Colors](Entity-Settings#colors) | boolean | `false` |
 | [`state_color`](Entity-Settings#option-state_color) | Entity | [Colors](Entity-Settings#colors) | string | `null` |
 | [`state_layout`](General-Settings#option-state_layout) | General Settings | [Card](General-Settings#card) | string | `"default"` |

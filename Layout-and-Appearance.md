@@ -153,6 +153,52 @@ entities:
 
 **Bar corners** *(v4.03)*: in a stacked chart only the outer end of each stack is rounded (its top, or its bottom for a negative stack) — the segments below stay square, so the stack reads as one bar; a stack with a single bar series keeps all four corners. Card-level `bar_corner_radius` (default `null` = automatic: up to 5 px, and never more than half the bar's width or height) sets the radius in pixels yourself; `0` gives square corners. Timeline mode only — in the editor it sits in the Chart tab, below Bar Spacing.
 
+<a id="mixing-stacked-and-unstacked-entities-v407"></a>
+
+### Mixing stacked and unstacked entities *(v4.07)*
+
+The card-level toggle is only the default — each entity can override it with its own [`stacked`](Entity-Settings#option-stacked). `stacked: false` on a stacked card takes that entity out of every stack: it is drawn exactly as on a card that is not stacked (a plain line or area, or a bar from the zero line in a slot of its own beside the stacked columns), it keeps its own Y range instead of the stack total, and its data labels sit above the bar again. The classic case is room temperatures as plain lines on the primary axis next to valve positions stacked as bars on the secondary axis:
+
+```yaml
+stacked: true
+show_y2_axis: true
+entities:
+  - entity: sensor.living_room_temperature
+    stacked: false                 # plain line on Y1
+  - entity: sensor.bedroom_temperature
+    stacked: false
+  - entity: sensor.living_room_valve
+    graph_type: bar
+    y_axis: secondary              # the valves stack on Y2
+  - entity: sensor.bedroom_valve
+    graph_type: bar
+    y_axis: secondary
+  - entity: sensor.bathroom_valve
+    graph_type: bar
+    y_axis: secondary
+```
+
+The inverse works too: on a card without `stacked: true`, the entities that set `stacked: true` stack with each other (grouped by `stack_group`, `y_axis`, `graph_type`, `group_by` and `invert` as always) while everything else stays as it is:
+
+```yaml
+entities:
+  - entity: sensor.living_room_temperature   # plain line
+  - entity: sensor.living_room_valve
+    graph_type: bar
+    y_axis: secondary
+    stacked: true                             # these three stack
+  - entity: sensor.bedroom_valve
+    graph_type: bar
+    y_axis: secondary
+    stacked: true
+  - entity: sensor.bathroom_valve
+    graph_type: bar
+    y_axis: secondary
+    stacked: true
+```
+
+An unset entity `stacked` follows the card, so existing cards look exactly as before. [`stack_group`](Entity-Settings#option-stack_group) still only names the group — on its own, without the card's or the entity's `stacked: true`, it does nothing. [Comparison ghosts](Time-History-and-Comparison#period-comparison) inherit their main entity's setting, the tooltip's per-group totals only add up the entities that are actually stacked, and the grand *Total* keeps adding up every visible entity. The key accepts a `{{ }}` [template](Templates) like the card-level switch.
+
 <a id="-stacked-groups"></a>
 
 ### Stacked Groups
@@ -185,7 +231,7 @@ This renders two side-by-side bar groups per time slot: an "energy" stack (solar
 
 **Per-group tooltip totals.** With `tooltip_stacked_total: true` (the default), the tooltip shows a separate total for each named group — labelled with the group name (e.g. *"energy Total"*, *"cost Total"*) — so you can read each stack's sum at a glance. It is independent of `show_tooltip_total`: leave both on to show the per-group totals **together with** the grand Total of all entities, or turn either one off to show only the other. The per-group rows appear only when there are two or more stack groups; ungrouped entities roll into the grand Total.
 
-> **Editor:** Per-entity → Graph tab → *Stack Group* text field (visible when Stacked is enabled)
+> **Editor:** Per-entity → Graph tab → *Stacked* dropdown (Inherit / On / Off) *(v4.07)*, with the *Stack Group* text field next to it (shown while the entity is stacked: the card's Stacked toggle on and Inherit, or the dropdown set to On)
 
 </details>
 

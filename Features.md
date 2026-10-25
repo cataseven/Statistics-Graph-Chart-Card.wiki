@@ -76,6 +76,7 @@
 | 📅 | **Long-range views** — `group_by: week` and `month` with native HA statistics periods, `graph_start` anchoring to calendar boundaries, and smart X-axis labels that adapt to the grouping mode |
 | ⚡ | **Change aggregation** — `aggregate_func: change` uses HA's native `change` field for energy, gas, and water meters. Combine with `group_by: date/week/month` for accurate consumption charts |
 | 🔀 | **Stacked Groups** — per-entity `stack_group` names let you create multiple side-by-side stacked bar groups on a single chart |
+| 🎚️ | **Per-entity stacking** *(v4.07)* — `stacked: false` on an entity keeps it out of a stacked card's stacks (plain temperature lines on Y1 next to valve positions stacked as bars on Y2), `stacked: true` stacks chosen entities on a card that is not stacked. Unset = follow the card. See [Layout & Appearance](Layout-and-Appearance#mixing-stacked-and-unstacked-entities-v407) |
 | 🏷️ | **Template names** — use `{{ state_attr('sensor.x', 'attr') }}` with Jinja2 filters (`capitalize`, `upper`, `replace()`, `round()`, etc.) for dynamic entity names |
 | ↔️ | **Horizontal state layout** — `state_layout: horizontal` flows entity values side by side instead of stacking vertically |
 | 🔢 | **Y-axis decimals** — card-level `y_axis_decimals` overrides per-entity decimals for axis labels only, keeping state row precision separate |

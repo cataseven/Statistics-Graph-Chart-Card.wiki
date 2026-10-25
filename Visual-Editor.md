@@ -71,7 +71,7 @@ Each entity panel has six tabs in a 3×2 grid:
 |-----|----------|
 | [**General**](Entity-Settings#general) | Enabled toggle and Enabled Follows field *(v4.05)*, entity picker, statistic ID, custom name, custom unit, tooltip name and tap action |
 | [**Basic**](Entity-Settings#basic) | Data settings: Y axis, aggregation (plus Damp midnight reset artifacts / Ignore transient zeros), attribute, decimals, points/hour, number format — and the Legend block: Show in Legend with Min / Avg / Max / Last / Sum / Live |
-| [**Graph**](Entity-Settings#graph) | Graph type (line / step / bar / candlestick / state strip *(v4.03)*), hide on load, show in compact legend *(v4.07)*, extrema, average line, moving averages, range band, period comparison, break on gaps, line / fill / data points, Y axis range |
+| [**Graph**](Entity-Settings#graph) | Graph type (line / step / bar / candlestick / state strip *(v4.03)*), hide on load, show in compact legend *(v4.07)*, stacked override (Inherit / On / Off) *(v4.07)*, extrema, average line, moving averages, range band, period comparison, break on gaps, line / fill / data points, Y axis range |
 | [**State Row**](Entity-Settings#state-row) | State visibility and layout, primary state, trend icon, timestamp and name/state positioning |
 | [**Colors**](Entity-Settings#colors) | Base colors (line/fill, point, icon, state), rise/fall colors and color thresholds with transition mode |
 | [**Advanced**](Entity-Settings#advanced) | Advanced calculations (time offset, value transform, value factor, cost view, forecast horizon), state map, solar forecast (Energy dashboard) and attribute data source |
@@ -122,7 +122,8 @@ Below is the complete list of entity options that are mode-restricted. **Anythin
 |---|---|---|
 | Graph Type, Line Width, Show Line, Line Style, Bezier (Smooth), Data Points, Point Size, Show Extrema (+ min/max, timestamp, colour, font size, background), Range Band, Show Average, Moving Averages, Data Labels, Z-Index, Rise/Fall Colors | Graph / Colors | Timeline |
 | Period Comparison | Graph | Timeline, State Timeline |
-| Stack Group | Graph | Timeline, and only while the card's **Stacked** toggle is on |
+| Stacked (Inherit / On / Off) *(v4.07)* | Graph | Timeline |
+| Stack Group | Graph | Timeline, and only while the entity is stacked — the card's **Stacked** toggle on, or the entity's **Stacked** dropdown set to *On* |
 | Show Fill | Colors | Timeline, Radar |
 | Point Color | Colors | Timeline, Scatter, Radar |
 | Gradient | Colors | Timeline, Ranking, Radar, Gauge |
@@ -180,7 +181,7 @@ Some options depend on or conflict with each other:
 |---|---|
 | `value_transform` set | Runs after `value_factor`. Available variables: `x`, `first`, `last`, `min`, `max`, `avg`, `index`, plus `t`, `now`, `hour`, `weekday` *(v4.04)*. Returning `null` leaves a visible gap. State row shows the transformed value |
 | `offset` set (per entity) | Data is fetched from a shifted time window but displayed aligned with the current window. Same entity with different offsets = period comparison at full graph quality |
-| `stacked: true` | Only affects entities with the same `y_axis` and `graph_type` |
+| `stacked: true` | Only affects entities with the same `y_axis` and `graph_type`. An entity with its own [`stacked: false`](Entity-Settings#option-stacked) stays out of every stack, and `stacked: true` on an entity stacks it even while the card toggle is off *(v4.07)* |
 | `auto_scale_points: true` | Only scales entities that inherit the card-level `points_per_hour` — entity-level overrides are not affected |
 | `auto_scale_rules` set | Only consulted when `auto_scale_points: true`. The smallest matching `up_to_hours` threshold wins; periods beyond every threshold use the built-in auto-scale table |
 | `color_thresholds` enabled | Cannot combine with `rise_fall_colors` on the same entity |
