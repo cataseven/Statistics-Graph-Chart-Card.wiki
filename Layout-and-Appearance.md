@@ -418,7 +418,7 @@ It goes through the same value pipeline as the state row, so the two agree on wh
 Two deliberate differences from the state row:
 
 - `primary_state_as` (and the legacy `show_state_last`) are **ignored** here. Those pick what the state row displays; the Live chip is always the live reading, so a card with `primary_state_as: max` shows the max in the header and the current value in the legend.
-- Three configurations have no live state to show and fall back to the last value in the fetched window instead: `ref_entity` (the last point of the combined series), a non-zero `offset`, and long-term-statistics rows. For those the value follows the displayed range like the other stats do.
+- Three configurations have no live state to show and fall back to the last value in the fetched window instead: `ref_entity` (the last point of the combined series), a non-zero `offset`, and long-term-statistics rows. For those the value is the last value of the loaded period — it changes with the period, not with a zoom.
 
 Otherwise the Live value refreshes as soon as the entity changes, without waiting for the next data refresh.
 

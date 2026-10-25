@@ -20,7 +20,7 @@ Click and drag on any Timeline mode graph to zoom into a specific time range. No
 ### How it works
 
 1. **Click and drag** horizontally — a blue selection overlay appears with formatted timestamps at both edges
-2. **Release** — the graph zooms into the selected range, recalculating Y axis, grid, statistics (Min/Avg/Max), extrema labels, and legend values
+2. **Release** — the graph zooms into the selected range: the Y axis and grid rescale to the data in view, the legend statistics (`show_in_legend` — Min, Avg, Max, Sum, Last) are recalculated from the points inside that range, and `show_extrema` labels move to the lowest and highest point in view. The state row and the legend's `live` value are not range statistics: they keep showing the whole-period figure and the current state
 3. **Step back** — double-click the graph (double-tap on mobile) to step back one zoom level (see [Zoom History](#zoom-history-new-in-v325)). Keep double-clicking to unwind every level and return to the full window
 
 **Key details:**
