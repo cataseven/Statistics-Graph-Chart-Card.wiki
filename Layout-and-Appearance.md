@@ -7,6 +7,7 @@
 - [👁️ Y2 Axis Visibility](#-y2-axis-visibility)
 - [↕️ Independent Y-Axis](#-independent-y-axis)
 - [📊 Stacked Mode](#-stacked-mode)
+- [📑 Chart Pages](#-chart-pages)
 - [🔄 Invert Bars (Butterfly Charts)](#-invert-bars-butterfly-charts)
 - [🏷️ Data Labels](#-data-labels)
 - [🎛️ Gauge Display](#-gauge-display)
@@ -232,6 +233,50 @@ This renders two side-by-side bar groups per time slot: an "energy" stack (solar
 **Per-group tooltip totals.** With `tooltip_stacked_total: true` (the default), the tooltip shows a separate total for each named group — labelled with the group name (e.g. *"energy Total"*, *"cost Total"*) — so you can read each stack's sum at a glance. It is independent of `show_tooltip_total`: leave both on to show the per-group totals **together with** the grand Total of all entities, or turn either one off to show only the other. The per-group rows appear only when there are two or more stack groups; ungrouped entities roll into the grand Total.
 
 > **Editor:** Per-entity → Graph tab → *Stacked* dropdown (Inherit / On / Off) *(v4.07)*, with the *Stack Group* text field next to it (shown while the entity is stacked: the card's Stacked toggle on and Inherit, or the dropdown set to On)
+
+</details>
+
+<details>
+<summary><strong>📑 Chart Pages</strong> <em>(v4.08)</em></summary>
+<a id="-chart-pages"></a>
+
+### Chart pages — several charts in one card *(v4.08)*
+
+One card, several charts. Give entities a [`graph_group`](Entity-Settings#option-graph_group) and the card draws every group on a **page** of its own — entities that share a name are drawn together, entities without one stay on the main page — with a small row of dots and ‹ › arrows at the bottom of the graph to switch between them. Three temperature sensors in a *Climate* group next to an ungrouped power sensor make two pages: the power bars on the main page, the three temperatures on the *Climate* page.
+
+```yaml
+type: custom:statistics-graph-chart-card
+card_header: Living Room
+hours_to_show: 24
+entities:
+  - entity: sensor.house_power              # no graph_group → the main page
+    graph_type: bar
+  - entity: sensor.living_room_temperature
+    graph_group: Climate                    # these three share the "Climate" page
+  - entity: sensor.bedroom_temperature
+    graph_group: Climate
+  - entity: sensor.kitchen_temperature
+    graph_group: Climate
+```
+
+How the pages come together:
+
+- **The main page** holds every entity without a `graph_group` (or with an empty one). It has no caption; every other page is captioned with its group name.
+- **Order** follows the first appearance in `entities` — the dots run in that order. The card opens on the first page — the page of the first entity in the list, so put an ungrouped entity first to open on the main page. Spelling counts: `Climate` and `climate` are two pages; spaces around the name are ignored.
+- **Switching** is done with the dots and arrows: click or tap a dot, use ‹ › (they stop at the first and last page), or focus a dot and press Enter or Space. Dragging inside the plot zooms, as on every other card — it does not turn pages. The card remembers the page you picked until the dashboard is reloaded.
+- **Legend and state row.** The [compact legend](#-compact-legend) and the [per-entity statistics legend](#-per-entity-legend-stats) list the entities of the page on screen; the state row keeps showing every entity of the card, so all live values stay in view whichever page is open.
+- **Shared by every page:** the date, interval and resolution pickers, zoom and pan, crosshair pins, the scroll position, card-level bounds and annotations, [tooltip / zoom / scroll sync](Multi-Card-Sync). Switching pages only changes what is drawn — nothing is fetched again.
+- **Export.** CSV writes every entity of every page; the chart PNG is the page on screen; the card PNG leaves the page indicator out.
+- **Every chart mode.** Pages work on a Timeline card as on a pie, ranking, gauge, heatmap or state timeline — each page draws the chart of its own entities (heatmap and calendar draw their first entity, so a page per entity gives one heatmap per page) — and on a [sparkline](#-sparkline-mode) card, where the dots sit under the rows.
+- A card where no entity sets `graph_group` is exactly as before: no indicator, nothing else changes.
+
+Good to know:
+
+- All pages share one `chart_mode`, one `height` and the card-level Y bounds — a page cannot have a chart type or size of its own.
+- Entities on different pages are never drawn together, so they cannot stack: [`stack_group`](Entity-Settings#option-stack_group) only arranges the stacks *within* a page. [Comparison ghosts](Time-History-and-Comparison#-period-comparison), moving averages, `ref_entity` results and other series derived from an entity stay on that entity's page.
+- Not [templatable](Templates) — `{{ }}` is not evaluated in a group name.
+
+> **Editor:** Per-entity → Graph tab → *Graph Group* text field, right under *Stacked* / *Stack Group*, in every chart mode. Leave it empty to keep the entity on the main page — an empty field writes no YAML.
 
 </details>
 

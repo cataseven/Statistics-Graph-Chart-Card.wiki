@@ -1,5 +1,7 @@
 # Multi-Card Sync
 
+> **Several charts in one card instead?** Per-entity [`graph_group`](Entity-Settings#option-graph_group) *(v4.08)* draws groups of entities on pages of a single card, switched with the dots at the bottom of the graph. The pages share the card's pickers, zoom and sync settings, so a paged card takes part in a sync group like any other. See [Chart pages](Layout-and-Appearance#-chart-pages).
+
 <details>
 <summary><strong>🔗 Tooltip Sync</strong></summary>
 <a id="-tooltip-sync"></a>

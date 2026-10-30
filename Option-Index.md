@@ -131,6 +131,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`gauge_value_size`](General-Settings#option-gauge_value_size) | General Settings | [Chart](General-Settings#chart) | number | `null` |
 | [`gradient`](Entity-Settings#option-gradient) | Entity | [Colors](Entity-Settings#colors) | boolean | `true` |
 | [`graph_end_hour`](General-Settings#option-graph_end_hour) | General Settings | [Calendar](General-Settings#calendar) | number / entity | `null` |
+| [`graph_group`](Entity-Settings#option-graph_group) *(v4.08)* | Entity | [Graph](Entity-Settings#graph) | string | `null` |
 | [`graph_start`](General-Settings#option-graph_start) | General Settings | [Calendar](General-Settings#calendar) | string | `null` |
 | [`graph_start_hour`](General-Settings#option-graph_start_hour) | General Settings | [Calendar](General-Settings#calendar) | number / entity | `null` |
 | [`graph_type`](Entity-Settings#option-graph_type) | Entity | [Graph](Entity-Settings#graph) | string | `"line"` |
