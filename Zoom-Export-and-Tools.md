@@ -92,7 +92,7 @@ No new YAML options — pinch zoom and zoom history are part of the standard bru
 - **Double-click** — steps back one zoom level, or drills up when not zoomed. It also undoes whatever its first click did to the pins.
 - **Right and middle click** — ignored.
 - `drill_down: true` — a single click drills down. With `crosshair` on, the click places a pin instead, so combine drill-down with `crosshair: false`.
-- A zoomed window is **not** panned with the mouse — a mouse drag is always a brush and never turns a chart page. Wheel and scroll mode are unchanged.
+- A zoomed window is **not** panned with the mouse — a mouse drag is always a brush. Wheel and scroll mode are unchanged.
 - Touch-screen Windows devices follow the touch rules below.
 
 **Touch (phones, tablets)**
@@ -102,17 +102,16 @@ Touch gestures separate tooltip exploration from brush zoom:
 | Gesture | Action |
 |---|---|
 | **Tap** | Tooltip appears instantly with crosshair and values. With `crosshair: true` it pins the crosshair instead and the tooltip stays after the finger lifts |
-| **Quick slide** | Tooltip follows the finger across the graph; while a pin is in view the finger no longer moves it. On a card with chart pages a sideways slide turns the page instead — tap or hold to read values |
+| **Quick slide** | Tooltip follows the finger across the graph; while a pin is in view the finger no longer moves it |
 | **Touch a pin line and drag** | Moves the pin; the page does not scroll meanwhile |
 | **Hold on bar** | Tooltip + bar highlight stay visible as long as the finger is held |
 | **Long press (600ms) + drag** | Brush zoom selection starts (on a pin line it drags the pin instead) |
 | **Two-finger pinch** | Zooms the timeline live around the gesture midpoint — any finger angle, amplified response curve |
 | **Double-tap** | Steps back one zoom level; full window once the history is empty. Undoes whatever its first tap did to the pins |
 | **One-finger drag while zoomed** | Pans the zoomed window left or right, keeping its length and stopping at the loaded data; the released position is broadcast to Zoom Sync cards once at the end. A mostly vertical drag scrolls the page |
-| **Quick swipe left / right** | On a card with [chart pages](Layout-and-Appearance#-chart-pages) turns the page — left for the next, right for the previous, stopping at the ends. Only while the chart is neither zoomed nor horizontally scrolling (`max_visible_interval`); a long press or a second finger cancels it, and a mostly vertical move scrolls the page as usual. Replaces the quick-slide tooltip on paged cards — tap or hold a point to read its values |
 | **Lift finger** | Tooltip and highlights clear — unless a pin holds them |
 
-Holding still for 600ms prepares zoom but does not activate it — zoom only starts when the finger moves. This prevents the tooltip from disappearing while exploring a single data point. In scroll mode (`max_visible_interval`) a horizontal drag scrolls the chart natively; the pan gesture only applies to a brush or pinch zoom, and the page swipe is not armed there either.
+Holding still for 600ms prepares zoom but does not activate it — zoom only starts when the finger moves. This prevents the tooltip from disappearing while exploring a single data point. In scroll mode (`max_visible_interval`) a horizontal drag scrolls the chart natively; the pan gesture only applies to a brush or pinch zoom.
 
 </details>
 
