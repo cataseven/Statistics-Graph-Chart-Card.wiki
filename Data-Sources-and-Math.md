@@ -568,9 +568,19 @@ entities:
 | Element fields | `unitPrice`, `consumption`, … (any field of the array item) |
 | `data_vars` names | `mwst`, `base`, … |
 | Operators | `+` `-` `*` `/` `%` and parentheses `( )` |
-| Functions | `min`, `max`, `abs`, `round`, `floor`, `ceil`, `sqrt`, `pow` |
+| Functions | `min`, `max`, `abs`, `round`, `floor`, `ceil`, `sqrt`, `pow`, `coalesce` *(v4.08)* |
 
 This is **not JavaScript** — there are no other variables, no property access, and no calls beyond those functions, so it can't run arbitrary code. If the expression is empty or fails to parse, the entity falls back to `data_value_field`.
+
+**Elements without a value** *(v4.08)* — an array element that lacks the value field (or holds text that isn't a number) has no reading, so it draws no point: a bar is simply missing, and a line, area or step joins its neighbours — with `line_shape: hv` the last value is held until the next element. When a missing field means zero — a solar or charging plan that only lists the quarters with energy, for example — wrap the field in `coalesce`, which returns its first argument that is a number:
+
+```yaml
+    data_attribute: plan
+    data_time_field: tijd
+    data_value_expression: "coalesce(zon_laden_kwh, 0)"
+```
+
+`coalesce` takes any number of arguments, so `coalesce(override, price, 0)` falls through a chain of fields, and it treats a division by zero or a `data_vars` entity that is unavailable as empty too. When every argument is empty the element is skipped, as before.
 
 Because each element is evaluated independently, two entities reading the same array with different expressions stack cleanly — e.g. splitting an hourly energy cost into a consumption layer and a fixed-fee layer:
 
