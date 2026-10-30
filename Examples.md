@@ -840,7 +840,7 @@ entities:
 
 ### 📑 Several Charts in One Card *(v4.08)*
 
-One card, two charts. Per-entity `graph_group` draws every group of entities on a **page** of its own — here the power bars on the main page and the three temperatures on a *Climate* page — and a row of dots with ‹ › arrows at the bottom of the graph switches between them. The pages share the card's data, height, pickers, zoom and state row; only the drawing changes.
+One card, two charts. Per-entity `graph_group` draws every group of entities on a **page** of its own — here the power bars on the main page and the three temperatures on a *Climate* page — and a row of dots with ‹ › arrows under the graph — or, on a phone, a swipe across the graph — switches between them. The pages share the card's data, height, pickers and zoom; the chart, the legend and the state rows change with the page.
 
 
 ```yaml
@@ -864,7 +864,7 @@ entities:
 ```
 
 - Entities without a `graph_group` form the main page; every distinct name makes another page, in the order the names first appear. The card opens on the first page — here the main page, because the power sensor comes first.
-- Click or tap a dot or an arrow to turn the page — dragging inside the plot zooms, as always. The compact legend lists the page on screen; the state row keeps all four values in view.
+- Click or tap a dot or an arrow to turn the page, or swipe left or right across the graph on a phone or tablet — a mouse drag inside the plot zooms, as always. The compact legend and the state rows follow the page on screen: the power value on the main page, the three temperatures on the *Climate* page.
 - Works in every chart mode and needs no second card or sync group. Option reference: [`graph_group`](Entity-Settings#option-graph_group); guide: [Chart pages](Layout-and-Appearance#-chart-pages).
 
 ---
