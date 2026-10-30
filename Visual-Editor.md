@@ -74,7 +74,7 @@ Each entity panel has six tabs in a 3×2 grid:
 | [**Graph**](Entity-Settings#graph) | Graph type (line / step / bar / candlestick / state strip *(v4.03)*), hide on load, show in compact legend *(v4.07)*, stacked override (Inherit / On / Off) *(v4.07)*, graph group — chart pages *(v4.08)*, extrema, average line, moving averages, range band, period comparison, break on gaps, line / fill / data points, Y axis range |
 | [**State Row**](Entity-Settings#state-row) | State visibility and layout, primary state, trend icon, timestamp and name/state positioning |
 | [**Colors**](Entity-Settings#colors) | Base colors (line/fill, point, icon, state), rise/fall colors and color thresholds with transition mode |
-| [**Advanced**](Entity-Settings#advanced) | Advanced calculations (time offset, value transform, value factor, cost view, forecast horizon), state map, solar forecast (Energy dashboard) and attribute data source |
+| [**Advanced**](Entity-Settings#advanced) | Advanced calculations (time offset, value transform, value factor, cost view, forecast horizon), state map (+ *Share State* in State Timeline mode *(v4.08)*), solar forecast (Energy dashboard) and attribute data source |
 
 Entity options also adapt dynamically based on Chart Mode — see [Dynamic Editor Behavior](#-dynamic-editor-behavior).
 
@@ -130,6 +130,7 @@ Below is the complete list of entity options that are mode-restricted. **Anythin
 | Y Axis Range (Lower / Upper Bound) | Graph | Timeline, Scatter, Radial Bar, Radar, Heatmap, Calendar, Gauge |
 | Tooltip Name | General | Timeline, Pie, Ranking, Radial Bar, Polar Area, Radar, Gauge |
 | Needle Color | Colors | Gauge |
+| Share State *(v4.08)* | Advanced | State Timeline |
 | Trend Icon (+ period, size, up/down/stable colours) | State Row | All modes **except** State Timeline |
 
 > Three corrections landed here in 3.32. **Invert (Mirror)** was documented as Timeline-only; it has always worked in every mode and is now shown in every mode. **Colour Thresholds** used to be hidden in Pie, Box Plot, Waterfall, Histogram and State Timeline even though they colour the legend, the state row and the tooltip there — they are now shown everywhere. **Y Axis** (Primary/Secondary) also stays visible everywhere: besides choosing an axis it selects which of `y_axis_format` / `y2_axis_format` formats that entity's numbers, and that applies in every chart mode.

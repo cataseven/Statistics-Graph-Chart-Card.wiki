@@ -248,6 +248,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`scroll_mode`](General-Settings#option-scroll_mode) | General Settings | [Chart](General-Settings#chart) | string | `"scrollbar"` |
 | [`scroll_sync`](General-Settings#option-scroll_sync) | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
 | [`scroll_sync_group`](General-Settings#option-scroll_sync_group) | General Settings | [Overlay](General-Settings#overlay) | string | `null` |
+| [`share_state`](Entity-Settings#option-share_state) *(v4.08)* | Entity | [Advanced](Entity-Settings#advanced) | string | `null` |
 | [`show_attribute_list`](General-Settings#option-show_attribute_list) | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
 | [`show_average`](Entity-Settings#option-show_average) | Entity | [Graph](Entity-Settings#graph) | boolean | `false` |
 | [`show_color_dot`](Entity-Settings#option-show_color_dot) | Entity | [State Row](Entity-Settings#state-row) | boolean | `true` |
@@ -304,10 +305,12 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`state_strip_title_font_size`](General-Settings#option-state_strip_title_font_size) *(v4.05)* | General Settings | [Chart](General-Settings#chart) | number | `null` |
 | [`state_strip_title_position`](General-Settings#option-state_strip_title_position) *(v4.05)* | General Settings | [Chart](General-Settings#chart) | string | `"above"` |
 | [`state_strip_titles`](General-Settings#option-state_strip_titles) *(v4.05)* | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
+| [`state_timeline_bucket`](General-Settings#option-state_timeline_bucket) *(v4.08)* | General Settings | [Chart](General-Settings#chart) | string | `null` |
 | [`state_timeline_corner_radius`](General-Settings#option-state_timeline_corner_radius) | General Settings | [Chart](General-Settings#chart) | number | `3` |
 | [`state_timeline_label_font_size`](General-Settings#option-state_timeline_label_font_size) | General Settings | [Chart](General-Settings#chart) | number | `10` / `11` |
 | [`state_timeline_row_height`](General-Settings#option-state_timeline_row_height) *(v4.05)* | General Settings | [Chart](General-Settings#chart) | number | `null` |
 | [`state_timeline_show_labels`](General-Settings#option-state_timeline_show_labels) | General Settings | [Chart](General-Settings#chart) | boolean | `true` |
+| [`state_timeline_show_share`](General-Settings#option-state_timeline_show_share) *(v4.08)* | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`statistic_id`](Entity-Settings#option-statistic_id) | Entity | [General](Entity-Settings#general) | string | `null` |
 | [`styles`](General-Settings#option-styles) *(v4.05)* | General Settings | [Card](General-Settings#card) | string | `null` |
 | [`sync_group`](General-Settings#option-sync_group) *(v4.03)* | General Settings | [Calendar](General-Settings#calendar) | string | `null` |

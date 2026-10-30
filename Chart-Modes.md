@@ -15,6 +15,7 @@
 - [Polar Area](#polar-area)
 - [Radar](#radar)
 - [State Timeline](#state-timeline)
+- [Slices — an uptime view per hour or day *(v4.08)*](#slices--an-uptime-view-per-hour-or-day-v408)
 - [Box Plot *(new in v3.21)*](#box-plot-new-in-v321)
 - [Waterfall *(new in v3.21)*](#waterfall-new-in-v321)
 - [Histogram *(new in v3.21)*](#histogram-new-in-v321)
@@ -412,7 +413,7 @@ entities:
         color: "#5dade2"
 ```
 
-**v4.05** — the rows are 32 px tall by default and the colour band inside them never exceeds 24 px, whatever `height` says (it does not apply in this mode). [`state_timeline_row_height: 60`](General-Settings#option-state_timeline_row_height) makes every row 60 px with the band filling it; range 24–160.
+**v4.05** — the rows are 32 px tall by default and the colour band inside them never exceeds 24 px, whatever `height` says (it does not apply in this mode). [`state_timeline_row_height: 60`](General-Settings#option-state_timeline_row_height) makes every row 60 px with the band filling it; range 24–160. **v4.08** — the card is exactly as tall as its rows: `height` (the default 150 px, or `height: auto`) no longer leaves empty space under the last row. In a Sections grid with a fixed number of `grid_options.rows` the card still fills its cell.
 
 **v2.28 additions:**
 - **Corner radius** is configurable via `state_timeline_corner_radius` (0–20 px, default 3). Set to `0` for sharp edges or use higher values for pill-shaped segments.
@@ -450,6 +451,92 @@ entities:
     name: Landing Motion
     compare: yesterday
 ```
+
+### Slices — an uptime view per hour or day *(v4.08)*
+
+A State Timeline row draws every state change where it happened. Over a day or a week that turns a busy sensor into a crowd of thin stripes. [`state_timeline_bucket`](General-Settings#option-state_timeline_bucket) cuts every row into equal **time slices** instead — one rounded block per hour, day, week… — each in the colour of the state that lasted longest in it. It answers the questions an uptime card answers: did the washing machine run in that hour, was the NAS online all day, which room was busiest each day?
+
+```yaml
+type: custom:statistics-graph-chart-card
+chart_mode: state_timeline
+hours_to_show: 24
+state_timeline_bucket: 1h            # one slice per hour; unset = the continuous bars
+entities:
+  - entity: binary_sensor.washing_machine_running
+    name: Washing machine
+    state_map:
+      - value: "off"
+        label: Idle
+        color: "#757575"             # grey
+      - value: "on"
+        label: Running
+        color: "#43a047"             # green
+```
+
+An hour turns green when the machine was *Running* longer than *Idle* in it — more than half of the hour when the sensor reported all along — and grey otherwise. Hover a slice to see the share of each state, e.g. *Running 73%* and *Idle 27%*.
+
+Sensors with more states work the same way: each slice takes the colour of the state that lasted longest in it. A presence sensor that reports the room you are in shows, day by day, the room you spent the most time in:
+
+```yaml
+type: custom:statistics-graph-chart-card
+chart_mode: state_timeline
+hours_to_show: 168                   # the last 7 days
+state_timeline_bucket: 1d            # one slice per day
+state_timeline_show_share: true      # e.g. "Living room 41%" at the end of the row
+entities:
+  - entity: sensor.presence_room
+    name: Where was I?
+    state_map:                       # value as Home Assistant reports it, then label and colour
+      - value: kitchen
+        label: Kitchen
+        color: "#e53935"
+      - value: living_room
+        label: Living room
+        color: "#1e88e5"
+      - value: bedroom
+        label: Bedroom
+        color: "#8e24aa"
+      - value: office
+        label: Office
+        color: "#fdd835"
+```
+
+For an **uptime gradient**, give the entity [`color_thresholds`](Entity-Settings#option-color_thresholds): each slice is then coloured by the share (0–100 %) of one state — the entity's [`share_state`](Entity-Settings#option-share_state) — and takes the colour of the highest threshold that share is above.
+
+```yaml
+type: custom:statistics-graph-chart-card
+chart_mode: state_timeline
+hours_to_show: 168                   # the last 7 days
+state_timeline_bucket: 6h            # four slices a day
+state_timeline_show_share: true      # e.g. "Connected 99.6%" at the end of the row
+state_timeline_corner_radius: 6      # rounder slices
+entities:
+  - entity: binary_sensor.nas_online
+    name: NAS
+    share_state: "on"                # the state whose share is measured (default: on)
+    color_thresholds:
+      enabled: true
+      values:
+        - value: 0                   # 95 % or less → red
+          color: "#e53935"
+        - value: 95                  # above 95 % → amber
+          color: "#fb8c00"
+        - value: 99                  # above 99 % → green
+          color: "#43a047"
+```
+
+- **Slice sizes** — a whole number followed by `m` or `min` (minutes), `h` (hours), `d` (days), `w` (weeks) or `mo` (months): `15m`, `30m`, `1h`, `2h`, `6h`, `12h`, `1d`, `2d`, `1w`, `1mo`, `3mo` … `hour`, `day` (or `date`), `week` and `month` work too, and case and spaces don't matter. Mind that `m` is minutes — months are `mo`. Unset, empty or any other value keeps the continuous bars exactly as before.
+- **Aligned to the clock and the calendar** in the card's time zone — minute and hour slices are counted from midnight (`6h` → 00:00, 06:00, 12:00, 18:00), day slices start at midnight, week slices on Home Assistant's *First day of the week*, month slices on the 1st. The first and last slices are cut at the edges of the chart's time window, so with a rolling `hours_to_show` the first one is usually partial. With the [date picker](Time-History-and-Comparison#-date-picker) the slices fill the period on screen — the Day view with `1h` gives one slice per hour of that day.
+- **Colour** — the state that lasted longest in the slice, in its [`state_map`](Entity-Settings#option-state_map) colour; on a tie, the state listed first. A state without a `color:` there — and every state of an entity without a `state_map`, such as a plain binary sensor — gets a colour of its own from the card's state palette (the one state strips use), because slices carry no labels; give a state a `color:` to choose it. With `color_thresholds` enabled on the entity, the slice takes the colour of the highest threshold its `share_state` share is above — `transition` and `direction` don't apply to slices.
+- **`share_state`** (per entity) — the state whose share is measured, written as Home Assistant reports it (`on`, `home`, `kitchen`), not as its label; case matters. Unset = `on` when the entity has an `on` state, as every binary sensor and input boolean does; for other entities the end-of-row share uses the state seen most and the threshold colours use the last entry of the `state_map`. A value that is not one of the entity's states shows 0 % — an easy way to spot a typo.
+- **No data** — time without a recorded state does not count towards the colour or the end-of-row share: before the sensor's history starts (Home Assistant's recorder keeps 10 days of state history unless `purge_keep_days` says otherwise), or the part of the window still in the future, such as the rest of today in the Day view. A slice with no data at all is drawn **muted grey**. `unavailable` and `unknown` are not gaps: the state before them carries on. Add `- value: unavailable` to the `state_map` to count them as a state of their own, with a colour of its own.
+- **Tooltip** — hovering a slice lists every state in it with its share of the slice, largest first, then *No data* for any part without data, and the slice's time range (dates only for day, week and month slices). These shares are of the whole slice and add up to 100 %; the colour and the end-of-row share count only the time with data.
+- **Too many slices** — when the slices would be narrower than 2 px (`15m` over a month, say), the rows stay continuous and the browser console says so; pick a larger slice or a shorter window.
+- **Row share** — [`state_timeline_show_share: true`](General-Settings#option-state_timeline_show_share) writes the share of each row's main state over the chart's time window at the right end of the row: `On 73%`, `Living room 41%`. The main state is the `share_state` when set, `on` for on/off entities, otherwise the state seen most. One decimal below 1 % and above 99 % (`99.6%`), whole numbers in between. It works with and without slices, and is left out on a card too narrow for it (the text may take at most half of the timeline's width).
+- **Everything else keeps working** — a zoom followed through [`zoom_sync`](General-Settings#option-zoom_sync), horizontal scrolling with [`max_visible_interval`](General-Settings#option-max_visible_interval), [`compare`](Entity-Settings#option-compare) rows (sliced too, with their own row share), `tap_action` and live updates. [`state_timeline_corner_radius`](General-Settings#option-state_timeline_corner_radius) rounds the slices as well — a large value gives the pill look of an uptime card. Slices carry no text, so `state_timeline_show_labels` only affects the continuous bars.
+- **Not `group_by`** — the slice size comes from `state_timeline_bucket` alone; [`group_by`](General-Settings#option-group_by) does not slice a State Timeline.
+- **Editor** — *Slices* and *Show Share* are in Chart → Visual Options (State Timeline mode), right below *Corner Radius* and *Row Height*; *Share State* is on the entity's **Advanced** tab, under the State Map box. A slice size set in YAML that is not in the list (e.g. `4h`) is listed as written.
+- **`card_mod`** — a slice is `.sgc-stl-cell.sgc-stl-slice` (plus `.sgc-stl-nodata` when it has no data); the end-of-row share is `.sgc-stl-share`. See [CSS Styling](CSS-Styling).
 
 ### Box Plot *(new in v3.21)*
 

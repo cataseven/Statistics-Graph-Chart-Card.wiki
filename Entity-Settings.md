@@ -129,7 +129,7 @@ Series, points, state, icon, fill and gradients, directional colors, thresholds,
 
 ## Advanced
 
-Transforms, comparisons, cost and reference calculations, external data, offsets, state mapping, and compatibility controls.
+Transforms, comparisons, cost and reference calculations, external data, offsets, state mapping (with the State Timeline share state *(v4.08)*), and compatibility controls.
 
 | Option | Type | Default | Description |
 |---|---|---|---|
@@ -155,6 +155,7 @@ Transforms, comparisons, cost and reference calculations, external data, offsets
 | <a id="option-solar_forecast_source"></a>`solar_forecast_source` | string | `null` | With `solar_forecast: true`: the energy-production statistic (`stat_energy_from`, e.g. `sensor.pv_a_energy`) of **one** solar source of the Energy dashboard to draw only its forecast. Unset = every solar source that has a forecast, summed per hour. The row is named after the source (its Energy dashboard name or the friendly name of that statistic + " forecast"), or *Solar forecast*. |
 | <a id="option-invert"></a>`invert` | boolean | `false` | Flips the sign of the value (×−1). On Timeline it draws bars downward from the zero line — tooltip, state row and extrema labels still show positive values; use with `stacked: true` for butterfly charts. Because the flip happens in the shared data pipeline it works in **every chart mode** — in Waterfall it makes the entity a subtraction step. Editor: per-entity → **Advanced** tab. See [Invert Bars](Layout-and-Appearance#-invert-bars-butterfly-charts). |
 | <a id="option-state_map"></a>`state_map` | list | `null` | Map non-numeric states to numbers for graphing. Each entry takes a `value` plus optional `label` and `color`. With [`graph_type: state_strip`](#option-graph_type) the same `color` entries colour the strip's bands *(v4.03)*. See [State Map](Reference#-state-map). |
+| <a id="option-share_state"></a>`share_state` *(v4.08)* | string | `null` | State Timeline mode only. The state whose share is measured for this entity: the share written by [`state_timeline_show_share`](General-Settings#option-state_timeline_show_share), and with [`color_thresholds`](#option-color_thresholds) the share that colours each [`state_timeline_bucket`](General-Settings#option-state_timeline_bucket) slice. Use the state's value as Home Assistant reports it — `on`, `home`, `kitchen` — not its label (case matters). Unset = `on` when the entity has an `on` state; otherwise the end-of-row share uses the state seen most and the slices use the last entry of the `state_map`. A value that is not one of the entity's states shows 0 %. Editor: **Advanced** tab → *State Map* → *Share State*. See [Slices](Chart-Modes#slices--an-uptime-view-per-hour-or-day-v408). |
 
 ---
 
