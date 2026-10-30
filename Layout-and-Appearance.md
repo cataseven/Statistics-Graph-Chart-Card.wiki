@@ -242,7 +242,7 @@ This renders two side-by-side bar groups per time slot: an "energy" stack (solar
 
 ### Chart pages — several charts in one card *(v4.08)*
 
-One card, several charts. Give entities a [`graph_group`](Entity-Settings#option-graph_group) and the card draws every group on a **page** of its own — entities that share a name are drawn together, entities without one stay on the main page — with a small strip directly under the graph to switch between them: ‹ at its left edge, › at its right edge, and the dots with the page's name in the middle. Three temperature sensors in a *Climate* group next to an ungrouped power sensor make two pages: the power bars on the main page, the three temperatures on the *Climate* page.
+One card, several charts. Give entities a [`graph_group`](Entity-Settings#option-graph_group) and the card draws every group on a **page** of its own — entities that share a name are drawn together, entities without one stay on the main page — with a small strip directly under the graph to switch between them: a dot per page, with ‹ and › right beside the dots. Three temperature sensors in a *Climate* group next to an ungrouped power sensor make two pages: the power bars on the main page, the three temperatures on the *Climate* page.
 
 ```yaml
 type: custom:statistics-graph-chart-card
@@ -261,9 +261,9 @@ entities:
 
 How the pages come together:
 
-- **The main page** holds every entity without a `graph_group` (or with an empty one). It has no caption; every other page is captioned with its group name.
+- **The main page** holds every entity without a `graph_group` (or with an empty one). The strip shows no names — only a dot per page; hover a dot (or let a screen reader read it) for the group name, `Page N` for the main page.
 - **Order** follows the first appearance in `entities` — the dots run in that order. The card opens on the first page — the page of the first entity in the list, so put an ungrouped entity first to open on the main page. Spelling counts: `Climate` and `climate` are two pages; spaces around the name are ignored.
-- **Switching** is done with the strip: click or tap ‹ or › (they stop at the first and last page), click or tap a dot, or focus a dot and press Enter or Space. The arrows keep their place at the two edges whatever the length of the page name, so they never move as you page through; the dots and the name share the middle, and only a very long name is shortened with an ellipsis. Pages turn only from the strip — dragging inside the plot zooms, as on every other card, and the touch gestures (tooltip, long-press zoom, pinch, pan of a zoomed chart) work as usual. The card remembers the page you picked until the dashboard is reloaded.
+- **Switching** is done with the strip: click or tap ‹ or › (they stop at the first and last page), click or tap a dot, or focus a dot and press Enter or Space. The dots and the two arrows form one compact group in the middle of the strip, so nothing moves as you page through, whatever the group names. Pages turn only from the strip — dragging inside the plot zooms, as on every other card, and the touch gestures (tooltip, long-press zoom, pinch, pan of a zoomed chart) work as usual. The card remembers the page you picked until the dashboard is reloaded.
 - **Legend and state row.** The [compact legend](#-compact-legend), the [per-entity statistics legend](#-per-entity-legend-stats) and the state rows list the entities of the page on screen — turning the page swaps the live values along with the chart. When the pages hold different numbers of entities, the number of state rows, and with it the height of the card, changes from page to page.
 - **Shared by every page:** the date, interval and resolution pickers, zoom and pan, crosshair pins, the scroll position, card-level bounds and annotations, [tooltip / zoom / scroll sync](Multi-Card-Sync). Switching pages only changes what is drawn — nothing is fetched again.
 - **Export.** CSV writes every entity of every page; the chart PNG is the page on screen; the card PNG leaves the page indicator out.
@@ -273,7 +273,7 @@ How the pages come together:
 Good to know:
 
 - All pages share one `chart_mode`, one `height` and the card-level Y bounds — a page cannot have a chart type or size of its own.
-- The page strip is about 20 px tall and runs across the full width directly under the plot, never over the x-axis dates: ‹ at the left edge, › at the right edge, the dots and the page name centred between them. With a numeric `height` a paged card is therefore about 22 px taller than the same card without pages; with `height: auto` in a Sections grid or a Panel view the card keeps the size of its cell and the plot gives up that strip instead.
+- The page strip is about 20 px tall and sits directly under the plot, never over the x-axis dates: ‹, a dot per page and › as one group in the middle. With a numeric `height` a paged card is therefore about 22 px taller than the same card without pages; with `height: auto` in a Sections grid or a Panel view the card keeps the size of its cell and the plot gives up that strip instead.
 - Entities on different pages are never drawn together, so they cannot stack: [`stack_group`](Entity-Settings#option-stack_group) only arranges the stacks *within* a page. [Comparison ghosts](Time-History-and-Comparison#-period-comparison), moving averages, `ref_entity` results and other series derived from an entity stay on that entity's page.
 - Not [templatable](Templates) — `{{ }}` is not evaluated in a group name.
 
