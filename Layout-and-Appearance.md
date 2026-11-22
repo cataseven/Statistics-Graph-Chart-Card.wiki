@@ -39,6 +39,7 @@ entities:
 - With `height: auto` the chart grows and shrinks to match the grid cell — drag the card's resize handle (or set `grid_options` rows) in the Layout tab. Handy for lining a chart up with a neighbouring card's height.
 - In a **Panel** view *(v4.03)* a timeline chart (the default lines/bars/areas mode) with `height: auto` fills the whole view on its own — no `grid_options` needed — and follows the browser window in both directions, shrinking as well as growing. Other chart modes keep their natural size in a panel unless you give them `grid_options` rows.
 - In a **Masonry** view, or inside a stack card, nothing gives the card a height to fill, so `height: auto` falls back to a 200 px chart. Use a numeric `height` there.
+- A **sparkline** card with `height: auto` is as tall as its rows *(v4.09)* — it no longer reserves that 200 px chart area under them, so a two-row sparkline card fits a two-row cell.
 - State strips *(v4.03)* — entities with `graph_type: state_strip` — are drawn inside the card's existing height, so the curve area shrinks a little for each strip row. Raise `height` (or `state_strip_height`, default `16`) to taste; `state_strip_labels: false` hides the state names drawn inside the bands. See [`graph_type`](Entity-Settings#option-graph_type).
 
 ### Editor

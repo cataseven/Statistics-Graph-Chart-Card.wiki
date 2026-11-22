@@ -276,6 +276,8 @@ Setting `color: threshold`, `state_color: threshold`, `icon_color: threshold`, o
 - `smooth` — gradual interpolation as values pass through thresholds
 - `hard` — instant color switch exactly at the threshold value
 
+Heatmap and Calendar cells follow `transition` too *(v4.09)*; set `transition: hard` to keep their stepped look of earlier versions.
+
 > ⚠️ Cannot be combined with `rise_fall_colors` on the same entity.
 
 ---

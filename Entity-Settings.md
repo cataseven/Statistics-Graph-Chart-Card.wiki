@@ -118,7 +118,7 @@ Series, points, state, icon, fill and gradients, directional colors, thresholds,
 |---|---|---|---|
 | <a id="option-show_fill"></a>`show_fill` | boolean | `true` | Show the fill area below the line. Timeline mode only. Fill and Gradient are one section together in the editor's **Colors** tab. |
 | <a id="option-fill_opacity"></a>`fill_opacity` | number | `0.4` | Strength of the fill under the line, 0 (invisible) to 1 (solid). With `gradient: true` this is the opacity at the top, fading to an eighth of it at the bottom; with `gradient: false` the flat fill uses half of it. Only applies when `show_fill` is true. Timeline mode only. |
-| <a id="option-gradient"></a>`gradient` | boolean | `true` | Fade the fill from the entity color to transparent. Only applies when `show_fill` is true. Timeline mode only. |
+| <a id="option-gradient"></a>`gradient` | boolean | `true` | Fade the fill from the entity color to transparent (Timeline mode, only when `show_fill` is true). In Gauge mode `false` draws the bright range band at one even strength instead of fading it in along the arc. |
 | <a id="option-color"></a>`color` | string | `"#ff4757"` | Line and fill color. Use `threshold` to drive from color thresholds. Accepts `{{ }}` Jinja2 templates for dynamic server-side color resolution (e.g. `{{ state_attr('sensor.entity_colors','entities')['Temperature'] }}`). See [Color Templates](Examples#-color-templates). |
 | <a id="option-point_colors"></a>`point_colors` | string | `null` | Color of data point dots. Use `threshold` for per-point threshold color. Accepts `{{ }}` templates. |
 | <a id="option-icon_color"></a>`icon_color` | string | `null` | State row icon color. Use `threshold` for dynamic color. Accepts `{{ }}` templates. |
