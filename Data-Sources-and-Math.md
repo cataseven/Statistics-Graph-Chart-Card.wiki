@@ -515,7 +515,7 @@ Since v3.32 the editor hides options that do nothing for the selected chart mode
 <summary><strong>📡 Attribute Data Source</strong></summary>
 <a id="-attribute-data-source"></a>
 
-Read chart data directly from an entity attribute instead of history. The attribute must contain an array of objects with time and value fields. The X-axis automatically extends into the future when data contains future timestamps.
+Read chart data directly from an entity attribute instead of history. The attribute must contain an array of objects with time and value fields. The X-axis automatically extends into the future when data contains future timestamps. With the date picker, ▶ can step into the periods an array with dated entries reaches, except on cards in a `date_picker_group` / `sync_group` (see [Date Picker](Time-History-and-Comparison#-date-picker)) *(v4.09)*.
 
 Ideal for energy spot prices, weather forecasts, and solar production predictions. No history or statistics API calls are made for these entities.
 
@@ -668,8 +668,8 @@ entities:
 
 - **What you get:** hourly points in **kWh** (the forecast is energy per hour), as far back as the integration returns them (Open-Meteo keeps about three months of past hours, Forecast.Solar starts today) and as far ahead as it forecasts. `aggregate_func` defaults to `sum` and `unit` to `kWh`; override either like on any row (`unit: W` + `value_factor: 3` plots the hourly mean power — an hourly Wh value is numerically the mean W of that hour).
 - **Sources:** by default every solar source of the Energy dashboard that has a forecast configured is summed per hour, the way the dashboard draws it. [`solar_forecast_source`](Entity-Settings#option-solar_forecast_source)`: sensor.pv_a_energy` (the source's energy-production statistic) draws one source only. The row is named after the source (Energy dashboard name or friendly name + " forecast"), or *Solar forecast*; `name:` overrides as usual.
-- **Daily totals:** `group_by: date` (or `week` / `month`) sums the hours into calendar cells — the right view for a week or month card.
-- **Window:** the row follows the card window like an attribute source. A rolling window (`hours_to_show`) is stretched to the last forecast hour — about 16 days ahead with Open-Meteo. `graph_start: day|week|month` ends at *now* unless you add [`show_full_period: true`](General-Settings#option-show_full_period), which shows the whole period including the hours ahead. With [`energy_date_sync`](General-Settings#option-energy_date_sync) or the built-in date picker the current period also ends at *now* and is then stretched to the last forecast hour; add `show_full_period: true` to stay on the selected period (today, this week, this month) with the forecast clipped to it. Past periods show the past hours the integration returns. `auto_scale_points` steps aside for a solar forecast row, exactly as it does for `data_attribute`.
+- **Daily totals:** `group_by: date` (or `week` / `month`) sums the hours into calendar cells — the right view for a week or month card. Set it **on the card** for one equal-width bar per day: on the row alone the days are real calendar spans on the card's finer time axis, and a rolling window cuts the first and the last day where it starts and ends. For today and the days ahead add [`graph_start_hour: 0`](General-Settings#option-graph_start_hour) as well — with the default 24-hour window the chart then starts at today's midnight instead of 24 hours ago, so yesterday's hours are neither drawn nor added to `primary_state_as: sum` (use exactly `0`: the daily totals sit at midnight, and a later hour hides them).
+- **Window:** the row follows the card window like an attribute source. A rolling window (`hours_to_show`) is stretched to the last forecast hour — about 16 days ahead with Open-Meteo. `graph_start: day|week|month` ends at *now* unless you add [`show_full_period: true`](General-Settings#option-show_full_period), which shows the whole period including the hours ahead. With [`energy_date_sync`](General-Settings#option-energy_date_sync) or the built-in date picker the current period also ends at *now* and is then stretched to the last forecast hour; add `show_full_period: true` to stay on the selected period (today, this week, this month) with the forecast clipped to it. Past periods show the past hours the integration returns. `auto_scale_points` steps aside for a solar forecast row, exactly as it does for `data_attribute`. With the built-in date picker's Day / Week / Month / Year modes ▶ also steps into the coming periods, as far as the forecast reaches, except on cards in a `date_picker_group` / `sync_group` *(v4.09)*.
 - **State row:** shows the forecast of the current hour (today's total under `group_by: date`); `primary_state_as: sum` shows the total of the window, `last` the last forecast hour.
 - **Nothing to draw?** If the Energy dashboard is not configured, no solar source has a forecast, or the forecast integration is not loaded, the row stays empty, one warning is written to the browser console and the detail legend notes it. The forecast refreshes with the card's periodic poll (every 5 minutes, 15 with a calendar `group_by`) or with `update_interval`.
 
@@ -702,6 +702,18 @@ entities:
   - solar_forecast: true
     solar_forecast_source: sensor.pv_a_energy
     graph_type: bar
+```
+
+Days ahead — one bar per day from today to the last forecast day:
+
+```yaml
+type: custom:statistics-graph-chart-card
+group_by: date          # on the card: one equal-width bar per day
+graph_start_hour: 0     # start today 00:00 instead of 24 hours ago
+entities:
+  - solar_forecast: true
+    graph_type: bar
+    primary_state_as: sum   # total of the days shown
 ```
 
 Following the Energy dashboard's own date picker:

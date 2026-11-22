@@ -274,7 +274,7 @@ annotations:
 | `event` | Vertical marker — entity-driven (at each transition into a state or attribute value) or manual (fixed timestamp) |
 | `span` | Vertical shaded band — entity-driven (duration in a specific state or attribute value) or manual (fixed start/end timestamps) |
 
-An entity-driven `span` stops at *now* *(v4.03)*: the current state is never shaded into the future, even with `show_full_period: true` — the band ends where the graph lines do (see [Show Full Period](Time-History-and-Comparison#-show-full-period)).
+An entity-driven `span` stops at *now* *(v4.03)*: the current state is never shaded into the future, even with `show_full_period: true` (see [Show Full Period](Time-History-and-Comparison#-show-full-period)).
 
 | Option | Applies to | Description |
 |--------|-----------|-------------|

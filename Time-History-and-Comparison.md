@@ -41,6 +41,7 @@ The date picker bar shows the current period label with arrow buttons to move fo
 
 - **D / W / M / Y** — switch between Day, Week, Month, and Year views
 - **◀ ▶** — navigate to the previous/next period
+- **Into the forecast** — *(v4.09)* on a card whose rows include a price or forecast array with dated entries (`data_attribute`) or the solar forecast (`solar_forecast`), ▶ does not stop at today: it steps to tomorrow, next week or next month for as long as the forecast reaches, and shows that period whole. Arrays shifted with `forecast_horizon` and hour / day / month profiles (`data_time_unit` other than `iso` / `epoch_*`) do not count. The card opens on the current period again after a reload. Not in the rolling `last_…` modes, and not on cards in a `date_picker_group` / `sync_group` (a group keeps all its cards on one period).
 - **📅** — open the calendar popup for direct date selection
 - **↺** — *(v4.03)* optional Reset button: `date_picker_reset: true` adds it to any date picker bar; it returns to `date_picker_default_mode` (or the first visible mode) and clears any custom range. A [Controller card](#controller-card--pickers-without-a-chart-v403) shows it by default (`date_picker_reset: false` hides it there)
 
@@ -403,7 +404,7 @@ General Settings → **Calendar** tab → *Date Navigation* → **Energy Date Sy
 <summary><strong>📅 Show Full Period</strong></summary>
 <a id="-show-full-period"></a>
 
-Extends the X-axis to cover a complete calendar period, leaving empty space after the current time. A dashed vertical "now" line marks where live data ends.
+Extends the X-axis to cover a complete calendar period, leaving empty space after the current time. A dashed vertical "now" line marks where live data ends. On a card that mixes bars and a line grouped by `hour`, `date` or `week`, the now line walks through the running bar and the line's point for that period is drawn on the bar's centre, like every completed period; with multi-hour grouping (`2h` … `24h`) the line's points sit on their bars the same way, while the now line keeps showing the exact time (beside bars from an attribute array or the solar forecast it walks through the running bar) *(v4.09)*.
 
 ```yaml
 graph_start_hour: 0
@@ -422,8 +423,8 @@ The end of the period is determined by `graph_start`:
 
 ### What ends at *now* *(v4.03)*
 
-- **States stop at *now*.** [State Timeline](Chart-Modes#state-timeline) bands, state strips (`graph_type: state_strip`) and entity-driven `span` [annotations](Zoom-Export-and-Tools#-annotations) end at *now*, exactly like the graph lines — the last known state is never drawn into the future. Comparison rows and forecast series, whose periods really are complete, are unaffected.
-- **Complete buckets reach the right edge.** In calendar-bucketed views (day points in a week, month …) a line or area whose last bucket is complete — a previous-period comparison, or the main series of a finished period — is drawn flat to the end of that bucket so it reaches the right edge. The live series still stops at *now*, and the extension is drawing only: tooltips, statistics, markers and CSV export ignore it.
+- **States stop at *now*.** [State Timeline](Chart-Modes#state-timeline) bands, state strips (`graph_type: state_strip`) and entity-driven `span` [annotations](Zoom-Export-and-Tools#-annotations) end at *now* — the last known state is never drawn into the future. Comparison rows and forecast series, whose periods really are complete, are unaffected.
+- **Complete buckets reach the right edge.** In calendar-bucketed views (day points in a week, month …) a line or area whose last bucket is complete — a previous-period comparison, or the main series of a finished period — is drawn flat to the end of that bucket so it reaches the right edge. The live series still stops at *now* (beside bars on an `hour`, `2h` … `24h`, `date` or `week` grid: on the centre of the running period's bar *(v4.09)*), and the extension is drawing only: tooltips, statistics, markers and CSV export ignore it.
 
 ### With Energy Date Sync
 
@@ -497,7 +498,7 @@ entities:
     aggregate_func: avg        # daily mean, drawn on top
 ```
 
-- The monthly bars span their whole calendar month (real spans on the daily axis, not equal-width slots); a window that starts mid-month gets a partial first cell. List the coarse entity first so it draws behind the finer ones.
+- The monthly bars span their whole calendar month (real spans on the daily axis, not equal-width slots); a window that starts mid-month gets a partial first cell, and one that ends mid-month a partial last cell. A chart that needs only one grouping gets equal-width bars from `group_by` on the card instead. List the coarse entity first so it draws behind the finer ones.
 - The tooltip shows the day's values and the containing month's total; stacking never mixes different grids.
 - The grid follows the finest grouping: `group_by: month` on the card with `group_by: date` on one entity gives a daily grid where the other entities become monthly cells — the same chart as `date` on the card with `month` on them. Only `raw`/`interval` cannot be set per entity, and nothing changes while the card is grouped by `raw`.
 - Y axis: a monthly total is ~30× a daily value in the same unit, so give it `y_axis: secondary` (its ticks sit at the same heights as the left axis, both zeros on the shared baseline) or `independent` (private hidden scale). Editor: Entities → entity → **Data** → *Group By* (option reference: [`group_by`](Entity-Settings#option-group_by)).
