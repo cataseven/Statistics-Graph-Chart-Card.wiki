@@ -10,7 +10,6 @@
 - [📑 Chart Pages](#-chart-pages)
 - [🔄 Invert Bars (Butterfly Charts)](#-invert-bars-butterfly-charts)
 - [🏷️ Data Labels](#-data-labels)
-- [🎛️ Gauge Display](#-gauge-display)
 - [✨ Sparkline Mode](#-sparkline-mode)
 - [🔋 Battery Icon](#-battery-icon)
 - [🏷️ Compact Legend](#-compact-legend)
@@ -141,6 +140,8 @@ The *Y Axis* dropdown stays visible in **every** chart mode, not just Timeline �
 <a id="-stacked-mode"></a>
 
 Card-level `stacked: true` stacks entities on top of each other (Timeline mode only). Bar entities stack vertically. Line/area entities stack as bands. Entities on the same Y axis and graph type are stacked together. The tooltip shows a "Total" row.
+
+A series that is zero for a while is not drawn over that stretch: its outline and fill would only retrace the edge of the series underneath, so that edge keeps its own colour. A series that starts from zero or drops back to it does so on its own side of the zero line. Zero readings still count for the stack, the tooltip and the Total, a single reading between zeros is still drawn, and `show_points` still marks every reading. While every stacked series is zero, the first series in the list draws the zero line.
 
 ```yaml
 stacked: true
@@ -357,31 +358,6 @@ Entity → **Graph** tab → **Data Labels** toggle, sitting next to **Show Aver
 </details>
 
 <details>
-<summary><strong>🎛️ Gauge Display</strong></summary>
-<a id="-gauge-display"></a>
-
-Replace the numeric state row with a half-circle gauge arc. Set `show_state: gauge` on any entity.
-
-![Gauge Example](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/gauge-example.png)
-
-```yaml
-entities:
-  - entity: sensor.temperature
-    show_state: gauge
-    color: "#ff4757"
-    lower_bound: 15    # gauge minimum
-    upper_bound: 30    # gauge maximum
-```
-
-The gauge arc sweeps 270° from `lower_bound` to `upper_bound`. The center shows the current value + unit, bottom edges show min/max labels. Multiple gauge entities display side-by-side: 1 entity = large gauge, 2+ = compact.
-
-`color_thresholds` work with gauge — the arc color changes dynamically based on value.
-
-The graph below the gauge continues to show the historical trend as usual.
-
-</details>
-
-<details>
 <summary><strong>✨ Sparkline Mode</strong></summary>
 <a id="-sparkline-mode"></a>
 
@@ -515,7 +491,24 @@ Two deliberate differences from the state row:
 
 Otherwise the Live value refreshes as soon as the entity changes, without waiting for the next data refresh.
 
-The editor shows six checkboxes (Min, Avg, Max, Last, Sum, Live) inside the Legend section. Default is `[min, avg, max]` for backward compatibility.
+**Units** *(v4.09)* — add `unit` to the list and every value in that row carries the entity's unit:
+
+```yaml
+entities:
+  - entity: sensor.living_room_temperature
+    show_in_legend: true
+    legend_stats: [min, avg, max, live, unit]   # MIN 14.5 °C  AVG 21.8 °C  MAX 29.4 °C  LIVE 23.6 °C
+  - entity: sensor.living_room_humidity
+    show_in_legend: true
+    legend_stats: [min, max, unit]              # MIN 11.5 %  MAX 25.1 %
+```
+
+- It is the unit the tooltip shows: the entity's `unit` if you set one, otherwise the sensor's (or the statistic's) own unit. `unit: ""` shows none.
+- A value shown as `—`, and a Live value that is text (`on`, a `state_map` label), stay without a unit.
+- `legend_stats: [unit]` on its own adds the unit to the default Min, Avg and Max.
+- Units make the values wider, so on a narrow card a row can take more lines; a value too wide for its column shows its unit on the line below it.
+
+The editor shows seven checkboxes (Min, Avg, Max, Last, Sum, Live, Unit) inside the Legend section. Default is `[min, avg, max]` for backward compatibility.
 
 **Styling** — this legend follows [`axis_style`](General-Settings#option-axis_style). The default `subtle` keeps the entity names and stat values dimmer and smaller than the rest of the card; `axis_style: native` *(v4.04)* puts both on the theme's main text colour at full strength and grows the values to 12 px, matching the axis labels. The `MIN` / `AVG` / `MAX` captions stay small and dim either way. There is no legend-only switch — `axis_style: subtle` is the way back.
 

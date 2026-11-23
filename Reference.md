@@ -174,6 +174,7 @@ The card chooses both bucket size and `group_by` from a fixed table, optimized t
 
 | Visible window | Bucket | One point every |
 |----------------|--------|-----------------|
+| < 1 hour | interval | 1 min |
 | ≤ 4 hours | interval | 5 min |
 | ≤ 12 hours | interval | 15 min |
 | ≤ 48 hours | interval | 30 min |
@@ -181,6 +182,8 @@ The card chooses both bucket size and `group_by` from a fixed table, optimized t
 | ≤ 59 days | date | 1 day |
 | ≤ 180 days | week | 1 week |
 | > 180 days | month | 1 month |
+
+Windows shorter than an hour also read raw history for sensors that report every few seconds, and the time axis labels them every 5 or 10 minutes. Statistics-only entities (`statistic_id`) stay at 5-minute rows, and a card that also shows a `statistic_id` entity reads 5-minute statistics for all its sensors, so it stays at 5-minute points.
 
 The day bands compare on *rounded* days, so a DST-shortened 167-hour "7 day" window still lands in the daily band.
 

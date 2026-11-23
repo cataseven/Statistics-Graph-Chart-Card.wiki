@@ -92,7 +92,7 @@ entities:
     group_by: hour
 ```
 
-`show_in_legend: true` prints the stats row; choose which numbers with `legend_stats` — any combination of `min`, `avg`, `max`, `last`, `sum` and, new in v3.32, `live` (the entity's state right now, whatever period the chart shows).
+`show_in_legend: true` prints the stats row; choose which numbers with `legend_stats` — any combination of `min`, `avg`, `max`, `last`, `sum` and, new in v3.32, `live` (the entity's state right now, whatever period the chart shows); add `unit` *(v4.09)* to print the unit after each value.
 
 
 ---
@@ -247,7 +247,26 @@ All four direction × transition combinations are available from the editor unde
 
 Setting `color: threshold` propagates threshold colors to the state row dot as well. Setting `state_color: threshold` colors the displayed value text.
 
-**Gradient fill is threshold-aware.** When `gradient: true` is enabled alongside `color_thresholds`, the fill area under the line is rendered as a vertical gradient whose colors match the line — the gradient stops sample threshold colors at chart top, zero line, and chart bottom. For a chart that crosses zero with two threshold bands (e.g. purple above zero, green below), the fill blends from purple at the top through transparent at the zero line down to green at the bottom, just like the line itself.
+**The fill follows the thresholds too.** With the default vertical direction the area under the line takes the threshold colors by height, just like the line. How strong it is depends on `fill_opacity` and `gradient`:
+
+- no `fill_opacity`: one even strength (0.3) — every band equally visible;
+- `fill_opacity` set, `gradient: true` (the default): `fill_opacity` at the top of the fill, fading to an eighth of it towards zero. On a chart that crosses zero with two threshold bands (e.g. purple above zero, green below) the purple fades down and the green fades up to almost transparent at the zero line. The fade dims the lowest band too — use `gradient: false` if every band must stay equally strong;
+- `fill_opacity` set, `gradient: false`: an even fill at half of `fill_opacity` (`0.6` gives the classic look).
+
+```yaml
+entities:
+  - entity: sensor.living_room_temperature
+    fill_opacity: 0.6          # 0–1: the colored fill starts at 0.6 under the line
+    gradient: true             # default; false = even fill at half of fill_opacity
+    color_thresholds:
+      enabled: true
+      values:
+        - { value: 15, color: "#5b9bd5" }
+        - { value: 20, color: "#6fbf5a" }
+        - { value: 28, color: "#f0a33c" }
+```
+
+With `direction: horizontal` or `source: raw` every segment's fill takes its own color and follows `fill_opacity` and `gradient` like a plain fill, each segment fading towards zero (towards the zero line from both sides when the values cross zero).
 
 **Dynamic thresholds from entities.** Both the `value` and the `color` of each threshold entry can be an entity reference instead of a fixed literal. Use `sensor.x` for an entity's state or `sensor.x.attribute` for one of its attributes (nested attribute paths are supported). This lets thresholds track other sensors — a seasonal comfort target, a calculated limit, or a color served by a template sensor — and they update live as those entities change, without waiting for the next data refresh.
 
@@ -431,7 +450,7 @@ These colors are used as the **segment color in `state_timeline`** mode (and for
 
 ```yaml
 type: custom:statistics-graph-chart-card
-title: Daily Wind Direction
+card_header: Daily Wind Direction
 graph_start: day
 group_by: interval
 points_per_hour: 2          # 30-minute buckets
@@ -749,7 +768,17 @@ interval_options:
   - "30D"
 ```
 
-Available labels: `1H`, `2H`, `4H`, `8H`, `12H`, `24H`, `3D`, `7D`, `14D`, `30D`, `90D`, `6M`, `1Y`. The editor also provides a **Visible Intervals** checkbox grid under the Interval Picker toggle (General Settings → Overlays).
+```yaml
+# Minute buttons next to the hours — keep 1H as the home range
+hours_to_show: 1
+show_interval_picker: true
+interval_options: ["15m", "30m", "1H", "24H"]
+auto_scale_points: true      # one point per minute below one hour
+```
+
+Minute buttons work like the others: the card remembers the pick, `default_interval: "30m"` opens there, and an `interval_picker_group` carries them to every card of the group. Without `auto_scale_points` every button keeps your `points_per_hour` (2 by default = one point per 30 minutes), so a 15-minute view would show one or two points.
+
+Available labels: `15m`, `30m`, `1H`, `2H`, `4H`, `8H`, `12H`, `24H`, `3D`, `7D`, `14D`, `30D`, `90D`, `6M`, `1Y` (`m` = minutes, `M` = months). The editor also provides a **Visible Intervals** checkbox grid under the Interval Picker toggle (General Settings → Overlays).
 
 To always open on one of those buttons, set [`default_interval`](General-Settings#option-default_interval) *(new in v4.04)*:
 

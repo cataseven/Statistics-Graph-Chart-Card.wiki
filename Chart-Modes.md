@@ -217,7 +217,7 @@ entities:
 
 ### Ranking
 
-Horizontal bars sorted by value (highest first). Each bar shows name, proportional width, value, unit, and share percentage.
+Horizontal bars, highest value first unless `ranking_order` says otherwise. Each bar shows name, proportional width, value, unit, and share percentage. The name column grows with the longest name, up to 40 % of the chart's width; a longer name ends in … and the tooltip shows it in full. With `ranking_min_value` or `ranking_max_value` the column is sized for every entity in the list, also the ones hidden at the moment, so the bars do not shift sideways when one appears or disappears.
 
 ![Ranking Example](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/ranking-example.png)
 
@@ -234,6 +234,19 @@ entities:
 ```
 
 **v4.05** — [`ranking_min_value`](General-Settings#option-ranking_min_value) and [`ranking_max_value`](General-Settings#option-ranking_max_value) trim the list. `ranking_min_value: 5` drops idle appliances reading under 5 W from a power ranking; `ranking_max_value: 20` on battery sensors lists only the ones at 20 % or lower; set both to keep a band. Both compare against the absolute value, and the card says so when every entity falls outside the range. Editor: Chart Settings → **Chart** → *Ranking* → *Min Value* / *Max Value*.
+
+**v4.09** — [`ranking_order`](General-Settings#option-ranking_order) keeps the bars in a fixed order: `config` follows your `entities:` list (drag the entities into place in the editor), `alphabetic` sorts them by name, and `value` (the default) is the ranking. On a live power overview every device then keeps its row while its bar grows and shrinks. With `ranking_min_value` set, a device that drops below the threshold still disappears and the bars below it move up one row. Editor: Chart Settings → **Chart** → *Ranking* → *Sort By*.
+
+```yaml
+chart_mode: ranking
+ranking_order: config      # value (default) | config | alphabetic
+ranking_min_value: 1
+entities:
+  - entity: sensor.washing_machine_power
+    aggregate_func: last
+  - entity: sensor.fridge_power
+    aggregate_func: last
+```
 
 ### Heatmap
 
@@ -300,7 +313,7 @@ Set `lower_bound` / `upper_bound` per entity to define the 0–100% range. If no
 
 ### Gauge
 
-A needle dial per entity, arranged in a column grid. Unlike the [Gauge **display**](Layout-and-Appearance#-gauge-display) (which replaces a single state row), `chart_mode: gauge` is a full chart mode — every entity becomes its own dial.
+A needle dial per entity, arranged in a column grid. `chart_mode: gauge` is a full chart mode — every entity becomes its own dial.
 
 ![Gauge Example](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/gauges.png)
 

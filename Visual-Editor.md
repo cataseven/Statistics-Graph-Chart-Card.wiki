@@ -45,7 +45,7 @@ Where the fields added in v4.03 sit:
 - **Overlay → Tooltip → Crosshair Pins** — the `crosshair` toggle, followed by **Pins** (`crosshair_pins`: `1` or `2`), **Pin Delta** (`crosshair_delta`) and **Pins in Legend** (`crosshair_legend`). What the pins do is described in [Crosshair Pins](Zoom-Export-and-Tools#-crosshair-pins).
 - **Overlay → Annotations** — an entity-driven `event` or `span` row shows **Entity**, **Attribute** and **State** side by side. Leave Attribute empty to match the entity's state; fill it (e.g. `percentage`, dots reach nested attributes) and State holds the attribute value to match. See [Annotations](Zoom-Export-and-Tools#-annotations).
 - **Calendar → Picker Sync** — **Sync Group** (`sync_group`, one name that fills every picker group key left empty: `date_picker_group`, `interval_picker_group`, `pph_picker_group`, `group_by_picker_group`) and **Reset Button** (`date_picker_reset`, the ↺ button that returns to the Default Mode or the first visible mode and clears any custom range). See [Picker Group Sync](Multi-Card-Sync#-picker-group-sync) and the [Date Picker](Time-History-and-Comparison#-date-picker).
-- **Calendar → Visible Modes / Default Mode** — the rolling-window chips under *Rolling windows* start at **1H**, **6H** and **12H** (`last_1h`, `last_6h`, `last_12h`) ahead of 24H … 12M and end with **2Y**, **3Y** and **5Y** (`last_2y`, `last_3y`, `last_5y`) *(new in v4.04)*, and the Default Mode dropdown lists the same rolling windows next to Day / Week / Month / Year.
+- **Calendar → Visible Modes / Default Mode** — the rolling-window chips under *Rolling windows* start at **15m** and **30m** (`last_15m`, `last_30m`) *(new in v4.09)*, then **1H**, **6H** and **12H** (`last_1h`, `last_6h`, `last_12h`) ahead of 24H … 12M and end with **2Y**, **3Y** and **5Y** (`last_2y`, `last_3y`, `last_5y`) *(new in v4.04)*, and the Default Mode dropdown lists the same rolling windows next to Day / Week / Month / Year.
 
 ### Card Settings — Three Tabs
 
@@ -70,7 +70,7 @@ Each entity panel has six tabs in a 3×2 grid:
 | Tab | Contents |
 |-----|----------|
 | [**General**](Entity-Settings#general) | Enabled toggle and Enabled Follows field *(v4.05)*, entity picker, statistic ID, custom name, custom unit, tooltip name and tap action |
-| [**Basic**](Entity-Settings#basic) | Data settings: Y axis, aggregation (plus Damp midnight reset artifacts / Ignore transient zeros), attribute, decimals, points/hour, number format — and the Legend block: Show in Legend with Min / Avg / Max / Last / Sum / Live |
+| [**Basic**](Entity-Settings#basic) | Data settings: Y axis, aggregation (plus Damp midnight reset artifacts / Ignore transient zeros), attribute, decimals, points/hour, number format — and the Legend block: Show in Legend with Min / Avg / Max / Last / Sum / Live / Unit |
 | [**Graph**](Entity-Settings#graph) | Graph type (line / step / bar / candlestick / state strip *(v4.03)*), hide on load, show in compact legend *(v4.07)*, stacked override (Inherit / On / Off) *(v4.07)*, graph group — chart pages *(v4.08)*, extrema, average line, moving averages, range band, period comparison, break on gaps, line / fill / data points, Y axis range |
 | [**State Row**](Entity-Settings#state-row) | State visibility and layout, primary state, trend icon, timestamp and name/state positioning |
 | [**Colors**](Entity-Settings#colors) | Base colors (line/fill, point, icon, state), rise/fall colors and color thresholds with transition mode |
@@ -105,7 +105,7 @@ Changing the Chart Mode dropdown instantly reconfigures the entire editor. Chart
 |---|---|---|
 | **Timeline** | All five tabs | Nothing — full editor |
 | **Scatter** | Chart, X Axis, Y Axis, Overlay, Calendar | Stacked / Sparkline / Animate / Auto Scale (+ Custom Scale Rules) / Visible Window + Scroll Mode / Extended Window hidden in Chart. In X Axis the label options stay (X Label Size / Opacity / Color) — what goes is X Ticks, Date Label Color, X Axis Interval, Bar Spacing and the whole Grid block; in Y Axis the bounds, the Y2-Axis and Y Ticks toggles, Round Ticks, the grid block, Y Axis Format (number format) and Logarithmic go — the label, tick-count, decimals and tick-format options stay. |
-| **Pie / Ranking / Polar Area / Radial Bar / Radar** | Chart, Overlay, Calendar | X Axis and Y Axis tabs gone. Chart keeps only the mode-relevant blocks (Pie block for pie, Ranking's Min / Max Value, …). Overlay keeps the interval picker, attribute list, points/hour picker, group-by picker, tooltip and battery blocks. |
+| **Pie / Ranking / Polar Area / Radial Bar / Radar** | Chart, Overlay, Calendar | X Axis and Y Axis tabs gone. Chart keeps only the mode-relevant blocks (Pie block for pie, Ranking's Min / Max Value and Sort By, …). Overlay keeps the interval picker, attribute list, points/hour picker, group-by picker, tooltip and battery blocks. |
 | **Gauge / Box Plot / Waterfall / Histogram** | Chart, Overlay, Calendar | X Axis and Y Axis tabs gone — these modes read no axis settings at all. Gauge adds its own block in Chart; Histogram its Bins; Waterfall its Total. |
 | **Heatmap / Calendar** | All five tabs | The Y Axis tab keeps only the label and format options — bounds, ticks, grid, number format and Logarithmic go. |
 | **State Timeline** | Chart, X Axis, Overlay, Calendar | Y Axis tab gone (no Y values). The X Axis tab shows label options only — size, opacity, color, and date color. |
@@ -156,7 +156,6 @@ Within each entity, toggle states cascade downward — disabling a parent hides 
 | `show_line: off` | Line Width, Bezier, Line Style — disabled |
 | `show_fill: off` | Gradient — disabled |
 | `show_state: off` | Show Last, Adaptive Color, Icon, Align, all Size fields — disabled |
-| `show_state: gauge` | Nothing is disabled — the State Row control is a plain On/Off dropdown and the editor treats every value other than `false` as On |
 | `show_trend_icon: off` | Trend Period, Trend Icon Size — disabled |
 
 #### Entity Count Limits
@@ -186,14 +185,14 @@ Some options depend on or conflict with each other:
 | `auto_scale_points: true` | Only scales entities that inherit the card-level `points_per_hour` — entity-level overrides are not affected |
 | `auto_scale_rules` set | Only consulted when `auto_scale_points: true`. The smallest matching `up_to_hours` threshold wins; periods beyond every threshold use the built-in auto-scale table |
 | `color_thresholds` enabled | Cannot combine with `rise_fall_colors` on the same entity |
-| `show_state: gauge` | Uses entity `lower_bound` / `upper_bound` as gauge min/max; falls back to stats if not set |
+| `chart_mode: gauge` | Each dial runs from the entity's `lower_bound` to its `upper_bound` (default `0`–`100`) |
 | `chart_mode: heatmap` + `color_thresholds` | Heatmap cells use threshold colors instead of single-color opacity gradient |
 | `sparkline: true` | Only works in Timeline mode; ignored in other chart modes |
 | `max_visible_interval` set | Enables scroll; `scroll_mode` controls whether scrollbar is visible or mouse-wheel only |
 | `show_y_axis: false` | Hides primary (left) axis labels; secondary axis is not affected |
 | `show_y2_axis: false` | Hides secondary (right) axis labels; primary axis is not affected. Right padding shrinks. |
 | `show_legend: true` | Compact Legend appears below graph. Combine with `show_state: false` on entities for maximum graph space |
-| `legend_stats` | Only takes effect when entity `show_in_legend` is `true`. Any combination of `min`, `avg`, `max`, `last`, `sum`, `live` |
+| `legend_stats` | Only takes effect when entity `show_in_legend` is `true`. Any combination of `min`, `avg`, `max`, `last`, `sum`, `live`; `unit` adds the unit after the values *(v4.09)* |
 | `align_state: bottom-*` | State row renders below the graph instead of above. Can be mixed — some entities top, some bottom |
 | `show_range_band: true` | Only visible in Timeline mode with line/step entities. Band is drawn behind the normal line and fill. Tooltip adds a min → max row |
 | `chart_mode: radialbar` | Uses `lower_bound` / `upper_bound` per entity to define the 0–100% ring fill. Falls back to stats min/max if not set |

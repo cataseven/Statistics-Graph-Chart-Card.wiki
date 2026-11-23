@@ -28,7 +28,7 @@ Click and drag on any Timeline mode graph to zoom into a specific time range. No
 - **Instant zoom** — zooming never re-fetches data from Home Assistant; zoom and reset are immediate.
 - **Y axis follows the zoom** — the Y axis rescales to the data visible in the zoomed range, so small variations that looked flat in the full window become readable. Hard bounds (`lower_bound` / `upper_bound`) and `min_bound_range` still win, and double-clicking (double-tapping) back to the full window restores the full axis
 - **Progressive zoom** — zoom again within an already-zoomed view to drill deeper into spikes or anomalies
-- **Touch support** — works on mobile: long-press, then drag to select; once zoomed, a one-finger drag pans the window *(v4.03)* — see [Mouse & Touch Behavior](#mouse--touch-behavior)
+- **Touch support** — works on mobile: long-press, then drag to select; once zoomed, a one-finger drag pans the window *(v4.03)* — with a mouse, **Shift + drag** *(v4.09)*; see [Mouse & Touch Behavior](#mouse--touch-behavior)
 - **Minimum 15px selection** — prevents accidental zoom from regular clicks or taps
 - **Time formatting** — selection labels show time only for ranges under 24H, date + time for longer ranges
 - **Interval picker aware** — changing the time range via the interval picker resets any active zoom and fetches fresh data
@@ -92,7 +92,7 @@ No new YAML options — pinch zoom and zoom history are part of the standard bru
 - **Double-click** — steps back one zoom level, or drills up when not zoomed. It also undoes whatever its first click did to the pins.
 - **Right and middle click** — ignored.
 - `drill_down: true` — a single click drills down. With `crosshair` on, the click places a pin instead, so combine drill-down with `crosshair: false`.
-- A zoomed window is **not** panned with the mouse — a mouse drag is always a brush. Wheel and scroll mode are unchanged.
+- **Shift + drag** on a zoomed graph *(v4.09)* — slides the window left or right, keeping its length and stopping at the loaded data, like the one-finger pan on touch; only the sideways movement counts. Zoom Sync cards receive the new window once, on release, and the pan adds no zoom level, so a double-click still steps back through the levels you brushed. Without Shift a drag is still a brush, and on a graph that is not zoomed Shift + drag is a brush too. On a zoomed graph a Shift + click does not drill down — a plain click still does. Wheel and scroll mode are unchanged.
 - Touch-screen Windows devices follow the touch rules below.
 
 **Touch (phones, tablets)**

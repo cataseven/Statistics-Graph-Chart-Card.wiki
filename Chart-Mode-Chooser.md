@@ -8,7 +8,7 @@ Choose a chart by the question you want the dashboard to answer. Follow the mode
 | Show open, high, low, and close per bucket | [Candlestick](Chart-Modes#candlestick-ohlc) — *Timeline mode, `graph_type: candlestick` per entity* | Price ranges or any bucketed variation | One or more numeric entities |
 | Compare one value against another | [Scatter](Chart-Modes#scatter) | Correlation between two sensors | Exactly two entities |
 | Show each entity's share of a total | [Pie](Chart-Modes#pie-chart) | Energy use, category proportions | One or more entities |
-| Rank entities from highest to lowest | [Ranking](Chart-Modes#ranking) | Appliance consumption or room comparisons | One or more entities |
+| Rank entities from highest to lowest, or list them in a fixed order | [Ranking](Chart-Modes#ranking) | Appliance consumption or room comparisons | One or more entities |
 | See value intensity by day and hour | [Heatmap](Chart-Modes#heatmap) | Occupancy, usage, temperature patterns | One entity |
 | See values in a weekly calendar grid | [Calendar](Chart-Modes#calendar) | Daily totals and long-range patterns | One entity |
 | Compare progress within individual ranges | [Radial Bar](Chart-Modes#radial-bar) | Targets, percentages, normalized sensors | One or more entities with bounds |

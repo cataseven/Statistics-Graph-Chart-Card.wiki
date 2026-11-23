@@ -236,6 +236,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 |---|---|---|---|---|
 | [`ranking_min_value`](General-Settings#option-ranking_min_value) | General Settings | [Chart](General-Settings#chart) | number | `null` |
 | [`ranking_max_value`](General-Settings#option-ranking_max_value) *(v4.05)* | General Settings | [Chart](General-Settings#chart) | number | `null` |
+| [`ranking_order`](General-Settings#option-ranking_order) *(v4.09)* | General Settings | [Chart](General-Settings#chart) | string | `"value"` |
 | [`ref_attribute`](Entity-Settings#option-ref_attribute) | Entity | [Advanced](Entity-Settings#advanced) | string | `null` |
 | [`ref_entity`](Entity-Settings#option-ref_entity) | Entity | [Advanced](Entity-Settings#advanced) | string | `null` |
 | [`ref_op`](Entity-Settings#option-ref_op) | Entity | [Advanced](Entity-Settings#advanced) | string | `"subtract"` |
@@ -275,7 +276,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`show_range_band`](Entity-Settings#option-show_range_band) | Entity | [Graph](Entity-Settings#graph) | boolean | `false` |
 | [`show_range_values`](Entity-Settings#option-show_range_values) | Entity | [State Row](Entity-Settings#state-row) | boolean | `false` |
 | [`show_second_state_as`](Entity-Settings#option-show_second_state_as) | Entity | [State Row](Entity-Settings#state-row) | string | `null` |
-| [`show_state`](Entity-Settings#option-show_state) | Entity | [State Row](Entity-Settings#state-row) | string/boolean | `true` |
+| [`show_state`](Entity-Settings#option-show_state) | Entity | [State Row](Entity-Settings#state-row) | boolean | `true` |
 | [`show_state_last`](Entity-Settings#option-show_state_last) | Entity | [State Row](Entity-Settings#state-row) | boolean | `false` |
 | [`show_timestamp`](Entity-Settings#option-show_timestamp) | Entity | [State Row](Entity-Settings#state-row) | boolean | `false` |
 | [`show_tooltip`](General-Settings#option-show_tooltip) | General Settings | [Overlay](General-Settings#overlay) | boolean | `true` |
@@ -420,7 +421,7 @@ New values on existing options:
 | Option | New value | What it does |
 |---|---|---|
 | [`lower_bound`](General-Settings#option-lower_bound) / [`upper_bound`](General-Settings#option-upper_bound) / [`lower_bound_secondary`](General-Settings#option-lower_bound_secondary) / [`upper_bound_secondary`](General-Settings#option-upper_bound_secondary) / [`min_bound_range`](General-Settings#option-min_bound_range) / [`min_bound_range_secondary`](General-Settings#option-min_bound_range_secondary) / per-entity [`lower_bound`](Entity-Settings#option-lower_bound) / [`upper_bound`](Entity-Settings#option-upper_bound) | an entity ID, with or without the soft `~` prefix | The axis edge follows that helper's state live — move an `input_number` or pick an `input_select` preset and every card pointing at it rescales at once, with no refetch. A state that isn't a number hands that edge back to auto-scale. See [Bounds](Reference#-bounds). |
-| [`date_picker_modes`](General-Settings#option-date_picker_modes) / [`date_picker_default_mode`](General-Settings#option-date_picker_default_mode) | `last_2y`, `last_3y`, `last_5y` | Rolling windows of 24, 36 and 60 months ending at *now*, shown as the `2Y` / `3Y` / `5Y` buttons after `12M`. The arrows step a whole period at a time. See [Rolling windows](Time-History-and-Comparison#rolling-windows-last-1h--last-5y). |
+| [`date_picker_modes`](General-Settings#option-date_picker_modes) / [`date_picker_default_mode`](General-Settings#option-date_picker_default_mode) | `last_2y`, `last_3y`, `last_5y` | Rolling windows of 24, 36 and 60 months ending at *now*, shown as the `2Y` / `3Y` / `5Y` buttons after `12M`. The arrows step a whole period at a time. See [Rolling windows](Time-History-and-Comparison#rolling-windows-last-15m--last-5y). |
 | [`value_transform`](Entity-Settings#option-value_transform) | the time variables `t`, `now`, `hour`, `weekday` | The expression also receives this point's timestamp, the current time, the hour of day as a decimal and the ISO weekday — enough for a per-entity time filter without a template entity. See [Time variables](Data-Sources-and-Math#time-variables-new-in-v404). |
 | [`axis_style`](General-Settings#option-axis_style) | `native` (widened) | `native` now restyles the per-entity legend as well as the axes and grid: names and values take `--primary-text-color` at full strength and the values grow to 12 px. See [`axis_style`](General-Settings#option-axis_style). |
 

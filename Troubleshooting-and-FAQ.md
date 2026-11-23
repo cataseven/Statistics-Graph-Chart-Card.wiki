@@ -86,7 +86,7 @@ See [Multi-Card Sync](Multi-Card-Sync) and [Date Picker Group Sync](Time-History
 
 ## Cards on an older version ignore 1H/6H/12H from a controller
 
-The `last_1h`, `last_6h` and `last_12h` rolling modes (buttons `1H`, `6H`, `12H`) exist since v4.03. A chart card still running an older card version does not know them: when a controller selects one of them, that card keeps its own mode and follows only the offset. Update the card and hard-refresh every browser (and the companion app) so all cards in the group run the same version — the calendar modes and the other rolling modes sync as before in the meantime. The same goes for `last_2y`, `last_3y` and `last_5y` (buttons `2Y`, `3Y`, `5Y`), which arrived in v4.04.
+The `last_1h`, `last_6h` and `last_12h` rolling modes (buttons `1H`, `6H`, `12H`) exist since v4.03. A chart card still running an older card version does not know them: when a controller selects one of them, that card keeps its own mode and follows only the offset. Update the card and hard-refresh every browser (and the companion app) so all cards in the group run the same version — the calendar modes and the other rolling modes sync as before in the meantime. The same goes for `last_2y`, `last_3y` and `last_5y` (buttons `2Y`, `3Y`, `5Y`), which arrived in v4.04. `last_15m` and `last_30m` (buttons `15m`, `30m`) arrived in v4.09: a card on an older version ignores them and stays on its own period until it is updated.
 
 See [Date Picker Group Sync](Time-History-and-Comparison#-date-picker).
 

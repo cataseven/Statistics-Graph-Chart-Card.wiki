@@ -150,9 +150,9 @@ entities:
 
 `sync_group` covers the pickers only — Tooltip, Zoom and Scroll Sync keep their own group keys, see [Multi-Card Sync](Multi-Card-Sync).
 
-### Rolling windows (Last 1H … Last 5Y)
+### Rolling windows (Last 15m … Last 5Y)
 
-Alongside the calendar modes, the picker offers **rolling windows** that always end at *now*: `last_1h`, `last_6h`, `last_12h` *(v4.03)*, `last_24h`, `last_3d`, `last_7d`, `last_15d`, `last_30d`, `last_90d`, `last_180d`, `last_12m`, `last_2y`, `last_3y`, `last_5y` *(new in v4.04)*. Unlike Day / Week / Month / Year (which snap to calendar boundaries), these show the **last *N* up to the current moment**, and the ◀ ▶ arrows jump a full *N* back/forward (e.g. the previous 7 days).
+Alongside the calendar modes, the picker offers **rolling windows** that always end at *now*: `last_15m`, `last_30m`, `last_1h`, `last_6h`, `last_12h` *(v4.03)*, `last_24h`, `last_3d`, `last_7d`, `last_15d`, `last_30d`, `last_90d`, `last_180d`, `last_12m`, `last_2y`, `last_3y`, `last_5y` *(new in v4.04)*. Unlike Day / Week / Month / Year (which snap to calendar boundaries), these show the **last *N* up to the current moment**, and the ◀ ▶ arrows jump a full *N* back/forward (e.g. the previous 7 days).
 
 Use them two ways:
 
@@ -171,8 +171,9 @@ date_picker_modes:
   - last_30d
 ```
 
-- As **Default Mode** (`date_picker_default_mode`) a rolling window is forced as the starting view on every load.
-- As **Visible Modes** (`date_picker_modes`) the rolling options appear as extra buttons — `1H`, `6H`, `12H`, `24H`, `3D`, `7D`, `15D`, `30D`, `90D`, `180D`, `12M`, `2Y`, `3Y`, `5Y` — next to D/W/M/Y. Calendar modes are on by default; rolling buttons are off until you add them. In the editor the two families are shown under separate **Calendar periods** / **Rolling windows** headings, and on the picker bar a thin divider separates the D/W/M/Y buttons from the rolling ones so the two aren't mistaken for each other. *(v3.30)*
+- As **Default Mode** (`date_picker_default_mode`) a rolling window is forced as the starting view on every load. `last_15m` / `last_30m` work here too; on a Controller this is how the dashboard opens on the last 15 or 30 minutes.
+- As **Visible Modes** (`date_picker_modes`) the rolling options appear as extra buttons — `15m`, `30m`, `1H`, `6H`, `12H`, `24H`, `3D`, `7D`, `15D`, `30D`, `90D`, `180D`, `12M`, `2Y`, `3Y`, `5Y` — next to D/W/M/Y. Calendar modes are on by default; rolling buttons are off until you add them. In the editor the two families are shown under separate **Calendar periods** / **Rolling windows** headings, and on the picker bar a thin divider separates the D/W/M/Y buttons from the rolling ones so the two aren't mistaken for each other. *(v3.30)*
+- `last_15m` / `last_30m` *(v4.09)* are the way to offer minutes on a Controller card, which has no interval picker; give the charts that follow it `auto_scale_points: true` for one point per minute.
 - The label reads e.g. *Last 7 days* at the current window, switching to a date range (`May 16 – May 23`) once you navigate back.
 - *(v4.03)* The hour windows `1H`, `6H` and `12H` count exact elapsed hours — a window that crosses a daylight-saving change is still 1, 6 or 12 hours long — and once you step back through them the label shows the time of day. A [Controller card](#controller-card--pickers-without-a-chart-v403) offers them by default; cards still running an older card version ignore these three modes when a controller selects them (they keep their own mode and follow the offset only).
 
@@ -511,13 +512,15 @@ Even in `interval` mode with short ranges (`hours_to_show ≤ 24`), the card aut
 2. **`hours_to_show > 240`** (≈ 10 days, the typical recorder retention) — statistics is the only source that can serve the range, so the card switches automatically.
 3. **High-frequency auto-detection** *(new in v4.02)* — when a history query for a window of at least 6 hours returns flood-size data (more than 5,000 rows *and* more than 200 rows per hour of window), the card marks that sensor high-frequency, switches it to the statistics source on the spot, and remembers the decision in the browser for a week, so the expensive query happens only once. A one-time console note reports the switch. Setting `data_source: history` on the entity opts it out.
 
-Auto-routing operates under the default `data_source: auto` — an explicit `data_source` value, on the card or on the entity, always wins. The route is **conditional on every relevant entity having long-term statistics available** — meaning a `state_class` of `measurement`, `total`, or `total_increasing`, or an explicit `statistic_id`. If any entity in the card lacks LTS, the route falls back to the regular history API to keep that entity working.
+Auto-routing operates under the default `data_source: auto` — an explicit `data_source` value, on the card or on the entity, always wins. The route is **conditional on every relevant entity having long-term statistics available** — meaning a `state_class` of `measurement`, `measurement_angle` (wind direction), `total`, or `total_increasing`, or an explicit `statistic_id`. If any entity in the card lacks LTS, the route falls back to the regular history API to keep that entity working.
 
 When the requested range exceeds 10 days but some entities lack LTS, a console warning is printed once listing the offending entities and explaining how to enable `state_class` in HA.
 
 **Date picker, synced picker groups and the Controller card** *(v4.04)* — a picker view of a day or less (Day, 24H, 12H, 6H, 1H, today so far, or a short custom range) that reaches no further back than about 10 days is treated like a short `hours_to_show` card and reads raw recorder history, so short spikes keep their real height. Longer views (Week, Month, 7D, 30D …), older days, cards that contain an energy counter (`total` / `total_increasing`), a `statistic_id`, a `ref_entity` or a `price_entity`, and Energy-dashboard sync keep using long-term statistics. If the recorder no longer holds the start of that day (a `purge_keep_days` shorter than 10), the card switches that sensor to statistics by itself. Set `data_source: statistics` to keep the smoother statistics view on picker days.
 
 Statistics store 5-minute averages, which flatten bursts shorter than a few minutes. On long views, use `aggregate_func: max` when the peak matters more than the average. Statistics averages are also weighted by time: a 5-minute row holds the value averaged over the minutes it was valid, whereas a bucket built from raw history averages the readings recorded inside it, each counting once. A sensor that changes rarely (a setpoint held for 59 minutes, then changed once) shows the new reading as that hour's `avg` on raw history and the time-weighted value on statistics, so the same hour can read differently on a 24-hour and a 48-hour card. Sensors that report at a steady pace give the same number either way.
+
+**Wind direction** (`state_class: measurement_angle`) — Home Assistant keeps a direction average that is correct across north (350° and 10° average to 0°) and no minimum or maximum. The card shows these averages unchanged when each point holds one statistics row: `group_by: hour` or `date`, or `group_by: raw`. A bucket that merges several rows (for example the default 30-minute buckets of a 7-day chart, or month cells) averages the degrees, so a northerly wind can still read S there. On these windows `max`, `min`, `delta` and the range band use the direction averages.
 
 ### Graph Start Anchoring
 
@@ -709,7 +712,7 @@ Entity → **Advanced** tab → *Advanced Calculations* → **Offset** (in hours
 ### Notes
 
 - Offset entities do not receive live WebSocket updates (they show historical data)
-- The state row, sparkline, and gauge correctly display the last value from the offset time window — not the live entity state
+- The state row and sparkline correctly display the last value from the offset time window — not the live entity state
 - Works with all chart modes that support multiple entities
 - Can be combined with `value_transform`, `value_factor`, and all other entity options
 - Each offset generates a separate cache entry, so switching between views is fast
@@ -844,7 +847,7 @@ entities:
 
 ### Behavior
 
-- The ghost is drawn faded and dashed **under** the main series and is named *"&lt;main name&gt; (previous period)"* — the suffix follows the dashboard language.
+- The ghost is drawn faded and dashed **under** the main series and is named *"&lt;main name&gt; (previous period)"* — the suffix follows the dashboard language. With `compare: yesterday`, `last_week`, `last_month` or `last_year` the suffix names that period instead: *"(yesterday)"*, *"(last week)"*, *"(last month)"*, *"(last year)"*.
 - `previous_period` shifts by the current window length. In the date picker's **Month / Year** modes the shift is **calendar-aware**: July compares against June, wall-clock aligned, and month-end dates are clamped (Mar 31 → Feb 28/29). `yesterday`, `last_week` and the picker's **Day / Week** modes shift by whole days, wall-clock anchored at the window start (23 or 25 hours across a daylight-saving change); a *number* of hours stays exact.
 - A main entity with its own `offset` compares against the previous period of its **shifted** window.
 - *(v4.03)* In week and month views (one point per day or week) a ghost whose last bucket is complete is drawn flat to the end of that bucket, so the comparison reaches the right edge of the chart — see [Show Full Period](#-show-full-period). The extension is drawing only; tooltips, statistics and exports ignore it.

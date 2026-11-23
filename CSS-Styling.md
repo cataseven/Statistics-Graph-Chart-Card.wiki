@@ -53,7 +53,7 @@ card_mod:
 | `.sgc-title` | Header | Title text element (wrapped in `.sgc-title-wrap`, which also carries `.pos-left` / `.pos-center` / `.pos-right`). |
 | `.sgc-header-icon` | Header | MDI / image icon next to the title. |
 | `.sgc-battery-icon` | Header | Battery indicator. |
-| `.sgc-state-rows` | Above/below graph | Wrapper for all state rows. |
+| `.sgc-state-row-group` | Above/below graph | Wrapper for all state rows, inside `.sgc-state-wrap` (`data-pos="top"` or `"bottom"`). |
 | `.sgc-state-row` | Per entity | One row with name + value + dot. |
 | `.sgc-state-color` | Per entity | The colored dot. |
 | `.sgc-state-name` | Per entity | Entity name text. |
@@ -82,16 +82,17 @@ card_mod:
 | `.sgc-legend` | Compact legend | Inline color-key under the graph (inside `.sgc-legend-wrap`). |
 | `.sgc-legend-item` | Per entry | One legend item (swatch + name). |
 | `.sgc-legend-swatch` | Per entry | The colored swatch. |
-| `.sgc-legend-stats` | Per entry | The stats text next to a legend name — the `legend_stats` values, including the new **`live`** chip. |
 | `.sgc-detail-legend` | Detail legend | Grid container for the per-entity stats legend (inside `.sgc-detail-legend-wrap`). |
-| `.sgc-detail-legend-entity` | Detail legend | One entity block in the per-entity stats legend; gets `.legend-hidden` when the series is toggled off. Its parts are `.sgc-detail-legend-name`, `.sgc-detail-legend-stats` and `.sgc-detail-stat-label`. |
+| `.sgc-detail-legend-entity` | Detail legend | One entity block in the per-entity stats legend; gets `.legend-hidden` when the series is toggled off. Its parts are `.sgc-detail-legend-name`, `.sgc-detail-legend-stats`, `.sgc-detail-stat-label` and, with `unit`, `.sgc-detail-stat-unit`. |
+| `.sgc-detail-legend-stats` | Detail legend | One entity's value chips (`legend_stats`, including `live`): each chip is a `span` with a `.sgc-detail-stat-label` caption, the value and, with `unit`, a `.sgc-detail-stat-unit`. |
+| `.sgc-detail-stat-unit` | Detail legend | The unit after a value when `legend_stats` includes `unit` *(v4.09)*. It takes the value's colour, size and opacity; to restyle it, use `.sgc-detail-legend-stats .sgc-detail-stat-unit` (a single-class selector loses to the card's own rule). |
 | `ha-card.sgc-native-style` | Whole card | Present while [`axis_style: native`](General-Settings#option-axis_style) is set *(v4.04)*. Under it the card colours `.sgc-detail-legend-name` and the direct spans of `.sgc-detail-legend-stats` with `--primary-text-color` — add `!important` if your own rule for those needs to win. |
 | **Mode-specific** | | |
 | `.sgc-stl-cell` | State Timeline | One state segment in the timeline. Round corners, color, or per-state styling go here. |
 | `.sgc-ann-label` | Annotations | Every annotation caption, further qualified by `.sgc-ann-threshold-label`, `.sgc-ann-band-label`, `.sgc-ann-span-label`, `.sgc-ann-event-label`. Useful because in v3.32 label opacity is derived proportionally from the annotation's `opacity` — target these classes (or use `label_opacity`) to override it. |
 | `.sgc-ann-threshold` / `.sgc-ann-band` / `.sgc-ann-span` / `.sgc-ann-event` | Annotations | The annotation shapes themselves, drawn into `.sgc-annotations-bg` / `.sgc-annotations-fg`. |
 | `.sgc-extrema` | Min/Max labels | The `<g>` holding all floating Min/Max value labels on bars / data points. |
-| `.sgc-dp-wrap` / `.sgc-dp-bar` | Date picker bar | `.sgc-dp-wrap` is the slot in the card; `.sgc-dp-bar` is the bar itself (variants `.dp-centered`, `.dp-center-stacked`). Inner parts include `.sgc-dp-nav`, `.sgc-dp-label`, `.sgc-dp-modes`, `.sgc-dp-preset`, `.sgc-dp-panel`. |
+| `.sgc-dp-wrap` / `.sgc-dp-bar` | Date picker bar | `.sgc-dp-wrap` is the slot in the card; `.sgc-dp-bar` is the bar itself (variants `.dp-split` — navigator and shortcuts in different zones; this bar wraps onto a second row when they do not fit — and `.dp-center-stacked`). Inner parts include `.sgc-dp-nav`, `.sgc-dp-label`, `.sgc-dp-modes`, `.sgc-dp-preset`, `.sgc-dp-panel`. |
 | `.sgc-ip-wrap` / `.sgc-ip` / `.sgc-ip-btn` | Interval picker | `.sgc-ip-wrap` is the slot, `.sgc-ip` the row (with `.align-left` / `.align-center` / `.align-right`), `.sgc-ip-btn` each quick-select button (`.active` on the selected one). |
 
 ### Example: Tooltip with a different background than the card
