@@ -479,6 +479,17 @@ graph_type: bar
 
 When `group_by` is set to `date`, `week`, `month`, or `year`, the card fetches data using native HA statistics periods (`period: 'day'`, `'week'`, `'month'`). Year mode fetches monthly data and aggregates client-side. This enables Home Assistant's native `change` column for counters (a `change` series on a sensor without that column — `state_class: measurement` — reads hourly rows instead, like `diff`, `max`, `first` and `last` on such sensors *(v4.06)*) and bypasses the database retention limit — you can display a full year of data even if your recorder purge is set to 10 days.
 
+### Rolling views up to a year *(v4.09)*
+
+With the default grouping (`group_by: interval`), a rolling view — the interval picker's 6M and 1Y buttons, any `hours_to_show` up to 8784 (a year), and the date picker's *Last 180 days* and *Last 12 months* — reads Home Assistant's **hourly** statistics, the same rows as 90D. Only the number of points changes:
+
+- Buckets are whole hours on round clock times in the card's time zone: 3 h at 6 months and 6 h at a year on a wide card; on narrower cards 4, 6, 8, 12 or 24 h, so the chart never has more buckets than it can draw. Each bar adds up whole hours, and a day's bars add up to that day's total.
+- The line ends at *now* with the live value; moving averages and `ref_entity` rows use the same buckets.
+- For one point or bar per day use `group_by: date`; for weeks or months use `group_by: week` / `month`, or `auto_scale_points: true`.
+- Daily statistics are still used by calendar groupings, by views anchored to a calendar start (`graph_start`, `show_full_period`, the date picker's Day, Week, Month, Year and custom ranges), by Energy-dashboard sync and by views longer than a year.
+- Wind-direction sensors keep Home Assistant's daily direction averages on these views (see *Wind direction* below).
+- The first load of a year-long view reads about 8,800 rows per sensor instead of 366; later refreshes fetch only the newest hour.
+
 ### Mixing groupings in one chart *(v4.05)*
 
 A daily series and a monthly total of the same sensor — or a daily temperature line with monthly energy bars — can share one chart. Each entity may carry its own `group_by`; the chart's time grid is the finest grouping in use, and every series grouped coarser than that grid is drawn as calendar cells on it:
@@ -520,7 +531,7 @@ When the requested range exceeds 10 days but some entities lack LTS, a console w
 
 Statistics store 5-minute averages, which flatten bursts shorter than a few minutes. On long views, use `aggregate_func: max` when the peak matters more than the average. Statistics averages are also weighted by time: a 5-minute row holds the value averaged over the minutes it was valid, whereas a bucket built from raw history averages the readings recorded inside it, each counting once. A sensor that changes rarely (a setpoint held for 59 minutes, then changed once) shows the new reading as that hour's `avg` on raw history and the time-weighted value on statistics, so the same hour can read differently on a 24-hour and a 48-hour card. Sensors that report at a steady pace give the same number either way.
 
-**Wind direction** (`state_class: measurement_angle`) — Home Assistant keeps a direction average that is correct across north (350° and 10° average to 0°) and no minimum or maximum. The card shows these averages unchanged when each point holds one statistics row: `group_by: hour` or `date`, or `group_by: raw`. A bucket that merges several rows (for example the default 30-minute buckets of a 7-day chart, or month cells) averages the degrees, so a northerly wind can still read S there. On these windows `max`, `min`, `delta` and the range band use the direction averages.
+**Wind direction** (`state_class: measurement_angle`) — Home Assistant keeps a direction average that is correct across north (350° and 10° average to 0°) and no minimum or maximum. The card shows these averages unchanged when each point holds one statistics row: `group_by: hour` or `date`, or `group_by: raw`. A bucket that merges several rows (for example the default 30-minute buckets of a 7-day chart, or month cells) averages the degrees, so a northerly wind can still read S there. On rolling views longer than 90 days (6M, 1Y), such a wind-direction series keeps Home Assistant's daily direction averages, one point per day, while the other series switch to hourly rows *(v4.09)*. On these windows `max`, `min`, `delta` and the range band use the direction averages.
 
 ### Graph Start Anchoring
 
