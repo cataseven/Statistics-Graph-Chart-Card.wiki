@@ -791,6 +791,7 @@ entities:
 | Sub-option | Default | Description |
 |---|---|---|
 | `period` | `previous_period` | Which period the ghost shows — same values as the short forms above (`previous_period`, `yesterday`, `last_week`, `last_month`, `last_year`, or a number of hours). |
+| `label` | `null` | *(v4.09)* Your own text for the brackets of the ghost's name: `label: 2 weeks ago` reads *"Speed (2 weeks ago)"* instead of *"Speed (previous period)"*. Empty = the period's own word, which follows the card language. Shown as written in every language, and `periods_back` adds no *×2* to it. Also the *Label* field on each editor row. See [Your own label](#your-own-label-v409). |
 | `layout` | `overlay` | *(new in v4.02)* How the comparison is drawn. `overlay` places the ghost on top of the current window; `sequential` extends the X-axis backward by one window and draws the previous period at its **real position**, before the live data — see [Sequential layout](#sequential-layout-new-in-v402). Sequential applies to `period: previous_period` on line/bar Timeline charts; other periods and chart modes keep the overlay drawing. |
 | `periods_back` | `1` | *(new in v3.26)* How many periods back this comparison reaches — an integer ≥ 1, max `520`. `1` = the previous period, `2` = two periods ago, and so on; the value multiplies the shift of `period` (e.g. `period: last_week` + `periods_back: 2` = two weeks ago). Most useful in the [list form](#multiple-comparisons-list-form-new-in-v326) below. |
 | `hide_on_load` | `false` | *(new in v3.26)* This comparison starts hidden when the card loads — click its legend entry to reveal it (the reveal sticks; it is not re-hidden). Note that clicking the **main** series in the legend still toggles the whole comparison group together. Also available as a *Hide on Load* toggle on each editor row. |
@@ -806,6 +807,28 @@ entities:
 | `show_delta` | `true` | Show a Δ% next to the main value in the tooltip — green for a positive delta, red for a negative one. |
 
 In the tooltip, each comparison row is preceded by a small line showing that ghost value's **actual date and time** (hover *15 Jul, 14:00* and the previous-period row is headed by *14 Jul, 14:00* for `yesterday`), so it is always clear which moment is being compared.
+
+### Your own label *(v4.09)*
+
+The brackets name the period: *(previous period)*, *(yesterday)*, *(last week)*, *(last month)*, *(last year)*. When none of them says what the chart shows — a rolling 14-day view, say, or a number of hours — give the comparison a `label`, and your words go between the brackets instead:
+
+```yaml
+type: custom:statistics-graph-chart-card
+hours_to_show: 336             # a rolling 14-day view
+entities:
+  - entity: sensor.wind_speed
+    name: Speed
+    compare:
+      period: previous_period
+      label: 2 weeks ago       # "Speed (2 weeks ago)" instead of "Speed (previous period)"
+```
+
+- The label names the ghost wherever its name appears: legend, tooltip, State Timeline rows and the CSV export. The comparison itself, its date line in the tooltip and the Δ% do not change.
+- Write it without brackets; the card adds them. Your text is shown as written, for every viewer: it is not translated, and a `{{ }}` template is shown as typed too. Leave it empty to get the period's own word, which follows the card language. In YAML, quote a label that looks like a number, a time, a date or yes/no (`label: "14:00"`), so it stays text.
+- `periods_back` adds no *×2* to a label, so write the whole wording. In the [list form](#multiple-comparisons-list-form-new-in-v326) each entry takes its own label — for example `label: 2 weeks ago` on the first entry and `periods_back: 2` with `label: 4 weeks ago` on the second. Give each entry its own text; two equal labels read the same in the legend and the CSV header.
+- On a stacked chart, the ghost stack's *Total* row uses the label when every comparison in that stack has the same one; otherwise it shows the period's own word.
+- The label is fixed text. `previous_period` follows the window, so a date picker switching Day / Week / Month, the interval picker or a drill-down changes what is compared, but not your label. On such a card, leave the label empty (the date line above each ghost row in the tooltip always shows the compared date), or give the comparison a fixed look-back: `period: 336` (hours) or `period: last_week` with `periods_back: 2` always compares with two weeks earlier.
+- In the editor it is the **Label** field of each comparison row; its placeholder shows the word the card uses when the field is empty.
 
 ### Multiple comparisons (list form) *(new in v3.26)*
 
@@ -826,9 +849,9 @@ entities:
 ```
 
 - **Follows the date picker.** With the picker on Week, the entries above show the last three weeks; switch to Year and the same config shows the last three years — calendar-aligned in Month/Year modes, leap years handled.
-- **Each ghost is distinct.** Later entries fade progressively by default (opacity `0.45` → `0.30` → `0.20` …), and legend entries beyond the first read *"Name (previous period ×2)"*, *"… ×3"*, and so on.
+- **Each ghost is distinct.** Later entries fade progressively by default (opacity `0.45` → `0.30` → `0.20` …), and legend entries beyond the first read *"Name (previous period ×2)"*, *"… ×3"*, and so on; an entry with its own [`label`](#your-own-label-v409) reads just that label.
 - **Per-ghost tooltip.** Every ghost row is headed by its own date sub-header, and with multiple comparisons each ghost row carries its **own Δ%** against the current value. With a single comparison the tooltip looks exactly as in v3.25 — one date sub-header and the Δ% next to the main value.
-- Every entry still takes the full style set (`period`, `color`, `opacity`, `line_style`, `line_width`, `show_fill`, `show_average`, `show_points`, `show_in_legend`, `show_in_compact_legend`, `show_delta`, `hide_on_load`), and hiding the main series from the legend hides all of its ghosts.
+- Every entry still takes the full style set (`period`, `label`, `color`, `opacity`, `line_style`, `line_width`, `show_fill`, `show_average`, `show_points`, `show_in_legend`, `show_in_compact_legend`, `show_delta`, `hide_on_load`), and hiding the main series from the legend hides all of its ghosts.
 - Existing single string/object `compare` configs are untouched — the list form is purely additive.
 
 ### Sequential layout *(new in v4.02)*
@@ -858,7 +881,7 @@ entities:
 
 ### Behavior
 
-- The ghost is drawn faded and dashed **under** the main series and is named *"&lt;main name&gt; (previous period)"* — the suffix follows the dashboard language. With `compare: yesterday`, `last_week`, `last_month` or `last_year` the suffix names that period instead: *"(yesterday)"*, *"(last week)"*, *"(last month)"*, *"(last year)"*.
+- The ghost is drawn faded and dashed **under** the main series and is named *"&lt;main name&gt; (previous period)"* — the suffix follows the dashboard language. With `compare: yesterday`, `last_week`, `last_month` or `last_year` the suffix names that period instead: *"(yesterday)"*, *"(last week)"*, *"(last month)"*, *"(last year)"*. *(v4.09)* A [`label`](#your-own-label-v409) puts your own text in the brackets instead: *"Speed (2 weeks ago)"*.
 - `previous_period` shifts by the current window length. In the date picker's **Month / Year** modes the shift is **calendar-aware**: July compares against June, wall-clock aligned, and month-end dates are clamped (Mar 31 → Feb 28/29). `yesterday`, `last_week` and the picker's **Day / Week** modes shift by whole days, wall-clock anchored at the window start (23 or 25 hours across a daylight-saving change); a *number* of hours stays exact.
 - A main entity with its own `offset` compares against the previous period of its **shifted** window.
 - *(v4.03)* In week and month views (one point per day or week) a ghost whose last bucket is complete is drawn flat to the end of that bucket, so the comparison reaches the right edge of the chart — see [Show Full Period](#-show-full-period). The extension is drawing only; tooltips, statistics and exports ignore it.
@@ -872,8 +895,8 @@ entities:
 
 Per-entity → **Graph** tab → **Period Comparison** section (shown in Timeline and State Timeline modes; also hidden on a candlestick entity). Since v3.32 that kind of hiding is systematic: the editor drops every option that does nothing for the selected chart mode, field by field, and a section vanishes once all of its fields have gone — as does a tab once all of its sections have, moving you to the first surviving tab. Your YAML is untouched by it: a hidden option keeps its value and reappears when you switch back. Redesigned as a **list** in v3.26:
 
-- The section starts empty with an **Add Comparison** button; each click adds one comparison row and steps the default *Periods Back* automatically (1, 2, 3 …).
-- Each row holds a period select (labels now read **Previous Period** / **Day Before** / **Week Before** / **Month Before** / **Year Before** — only the labels changed, the YAML values are still `previous_period`, `yesterday`, `last_week`, `last_month`, `last_year`), a **Periods Back** input, a **Layout** dropdown (enabled only when *Compare With* is **Previous Period** — see [Sequential layout](#sequential-layout-new-in-v402)), line style, color, opacity, a **Show Δ% in tooltip** toggle, and a delete button.
+- The section starts empty with an **Add Comparison** button; each click adds one comparison row with the defaults (Previous Period, 1 period back).
+- Each row holds a period select (labels now read **Previous Period** / **Day Before** / **Week Before** / **Month Before** / **Year Before** — only the labels changed, the YAML values are still `previous_period`, `yesterday`, `last_week`, `last_month`, `last_year`), a **Periods Back** input, a **Layout** dropdown (enabled only when *Compare With* is **Previous Period** — see [Sequential layout](#sequential-layout-new-in-v402)), line style, a **Label** field (your own text for the brackets; empty = the period's own word, shown as the placeholder — see [Your own label](#your-own-label-v409)), color, opacity, a **Show Δ% in tooltip** toggle, and a delete button.
 - Legacy string/object `compare` configs load into the list unchanged, and a one-row list commits back to the legacy short form — your YAML stays as compact as before.
 
 </details>
