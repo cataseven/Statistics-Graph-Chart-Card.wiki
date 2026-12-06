@@ -90,7 +90,6 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`date_picker_reset`](General-Settings#option-date_picker_reset) *(v4.03)* | General Settings | [Calendar](General-Settings#calendar) | boolean | `false` |
 | [`date_picker_shortcuts_position`](General-Settings#option-date_picker_shortcuts_position) | General Settings | [Calendar](General-Settings#calendar) | string | `"right"` |
 | [`date_picker_step`](General-Settings#option-date_picker_step) | General Settings | [Calendar](General-Settings#calendar) | number | `1` |
-| [`datetime_format`](Entity-Settings#option-datetime_format) | Entity | [Advanced](Entity-Settings#advanced) | string | `"system"` |
 | [`datetime_format`](General-Settings#option-datetime_format) | General Settings | [X Axis](General-Settings#x-axis) | string | `"system"` |
 | [`debug_fetch`](General-Settings#option-debug_fetch) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`decimals`](Entity-Settings#option-decimals) | Entity | [Basic](Entity-Settings#basic) | number | `1` |

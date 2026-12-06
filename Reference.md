@@ -80,25 +80,47 @@ Values can differ from a raw-history chart by a few tenths, because statistics r
 
 ### 🕐 Date Formats
 
-Set `datetime_format` at the card level to control how timestamps appear on the X-axis, tooltips, and extrema labels. `system` follows HA's locale setting. All other formats are applied regardless of locale — useful when your dashboard is shared across regions or when you need a more compact display.
+Set [`datetime_format`](General-Settings#option-datetime_format) at the card level (editor: X Axis tab → Labels → **Date Format**) to choose how the card writes dates and times. The pattern you pick is printed on **every X-axis label** *(v2026.12.1)* and in the tooltip, extrema and record (`show_timestamp`) times. `system` — **Default** in the editor — keeps the card's own format, which follows your HA profile (12h / 24h is honored). Every other pattern is applied regardless of locale — useful when your dashboard is shared across regions or when you need a more compact display.
 
-> **Note:** In earlier versions, `datetime_format` was an entity-level option. It has been promoted to a card-level setting. Entity-level values still work for backward compatibility and override the card setting when present.
+```yaml
+datetime_format: DD MMM YYYY   # 30-day chart: 04 Nov 2026 · 08 Nov 2026 · 12 Nov 2026 …
+```
+
+> **Changed in v2026.12.1:** up to 4.09 a picked Date Format reached only part of the axis — the clock labels, and the day labels only for `DD/MM`, `MM/DD` and weekday patterns; month and year labels never showed it. It is now printed on every axis label. To keep the card's own axis labels and use the pattern only in the tooltip, add `x_axis_datetime_format: system`.
+
+#### The pattern on the X-axis *(v2026.12.1)*
+
+- **Every label prints the pattern** — clock labels, the bold date labels at midnight, and the day, week, month and year labels, each at its own time. `DD/MM HH:mm` on a 24-hour chart reads *02/12 16:00 · 02/12 20:00 · **03/12 00:00** · 03/12 04:00 …*; `DD MMM YYYY` on a 30-day chart grouped by day reads *04 Nov 2026 · 08 Nov 2026 …* (Default: *Nov 4 · 8 · 12 …*); `MMM YY` on the date picker's Year view grouped by month reads *Jan 26 · Feb 26 · Mar 26 …* (Default: *Jan · Feb · Mar …*).
+- **A pattern that can't tell the labels apart gives way to the card's own labels.** If the pattern would print the same text on two neighbouring labels, it can't tell them apart on that view, so the whole axis shows the card's own labels — exactly what Default shows: `HH:mm` on a 7-day chart (00:00 under every day), `DD/MM` on a 24-hour chart (*02/12 · 02/12 · 03/12 …*), `MM` on a 30-day chart, `ddd` on a 24-hour chart. The check runs again on every redraw — zoom, date picker, interval buttons — so one card can print its pattern on the week view and its own clock labels on a single day. The tooltip keeps the full pattern either way. A pattern that names both the date and the time, such as `YYYY-MM-DD HH:mm`, is printed on every view.
+- **Long patterns get fewer labels, never overlapping ones.** The card measures every label at the font size in use (`x_axis_font_size`) and leaves out a label that would overlap the one before it; with automatic spacing it also picks the label interval from the width of the labels it draws. `DD MMM YYYY` on the date picker's Year view grouped by month can show every second month (*01 Jan 2026 · 01 Mar 2026 · …*) where Default shows all twelve; narrower cards show fewer.
+- **A different pattern for the axis.** [`x_axis_datetime_format`](General-Settings#option-x_axis_datetime_format) (YAML only) gives the axis its own pattern, with the same rules, while `datetime_format` keeps formatting the tooltip, extrema and record times. `x_axis_datetime_format: system` keeps the card's own axis labels.
+
+```yaml
+datetime_format: DD/MM/YYYY HH:mm   # tooltip, extrema and record times
+x_axis_datetime_format: DD MMM      # axis labels only; "system" = the card's own axis labels
+```
+
+#### What stays the same
+
+- The tooltip header, the extrema labels, the record time (`show_timestamp`), a comparison's date line in the tooltip and the State Timeline tooltips print the full `datetime_format`, whatever the axis shows.
+- With [`tooltip_match_axis: true`](General-Settings#option-tooltip_match_axis) the tooltip header follows the axis instead: the axis pattern when the axis prints it, otherwise the card's own short date or time.
+- The State Timeline axis, the timestamps at the edges of a zoom selection and the date picker's range label keep their own format.
+- While an `auto_scale_rules` rule is active, the rule's own `datetime_format` / `x_axis_datetime_format` take the place of the card-level ones — see [Custom Scale Rules](#-auto-scale-points) below.
 
 #### Smart X-Axis Labels
 
-When using the default `system` format, the X-axis automatically adapts to the visible time range. If the graph spans multiple calendar days, midnight ticks (00:00) display the date (e.g. "28 Mar") instead of the time — making it easy to identify day boundaries at a glance. All other ticks show `HH:mm` as usual. This behavior is inspired by ApexCharts.
+With **Default** (`system`) — and whenever a pattern gives way — the X-axis uses the card's own labels, which adapt to the visible time range. If the graph spans multiple calendar days, midnight ticks (00:00) display the date (e.g. "28 Mar") instead of the time — making it easy to identify day boundaries at a glance. All other ticks show the time in your profile's 12h / 24h format. This behavior is inspired by ApexCharts.
 
-When a custom `datetime_format` is set, all ticks use that format uniformly. (Exception: a weekday-only format such as `dddd` labels the day boundaries but leaves the intraday clock ticks showing the time — see the note below the table.)
-
-The number of ticks on the X-axis is calculated dynamically based on the label width, which depends on font size (`x_axis_font_size`) and the chosen format. Shorter formats like `HH:mm` fit more ticks; longer formats like `DD/MM HH:mm` produce fewer ticks automatically.
+The number of labels on the X-axis follows their width, which depends on the font size (`x_axis_font_size`) and on the format: short labels such as `HH:mm` fit more of them, long ones such as `DD/MM HH:mm` fewer.
 
 | Value | Example output |
 |-------|---------------|
-| `system` | Follows HA locale |
+| `system` | **Default** — the card's own labels and formats, following your HA profile |
 | `DD/MM` | 24/01 |
 | `MM/DD` | 01/24 |
 | `DD/MM HH:mm` | 24/01 14:35 |
 | `MM/DD HH:mm` | 01/24 14:35 |
+| `HH` | 14 |
 | `HH:mm` | 14:35 |
 | `DD/MM hh:mm A` | 24/01 02:35 PM |
 | `MM/DD hh:mm A` | 01/24 02:35 PM |
@@ -117,7 +139,9 @@ The number of ticks on the X-axis is calculated dynamically based on the label w
 
 **Custom patterns** can also be written directly in YAML using these tokens: `dddd` / `ddd` (full / short weekday name, localized), `YYYY` / `YY` (year), `MMMM` / `MMM` (full / short month name, localized), `MM` (month number), `DD` (day), `HH` / `hh` (24h / 12h hour), `mm` (minute), `ss` (second), `A` / `a` (AM/PM). Month names follow the dashboard language — e.g. `MMM YY` shows *Jan 26* in English and *Jan 26* / *Jän 26* in German depending on locale.
 
-> **Weekday names on the X-axis:** a format containing `ddd` or `dddd` also drives the X-axis *date* labels on multi-day and "last N days" views — use `dddd` on its own to show just the day name (e.g. *Monday*). Because day names follow your dashboard language, you get *Mon* / *Mo* / *Pzt* automatically. The intraday clock ticks keep showing the time, so the weekday appears only at the day boundaries, not on every hour tick.
+> **Weekday names on the X-axis:** `ddd` / `dddd` print the day name in your dashboard language (*Mon* / *Mo* / *Pzt* …). On week and month views every axis label can carry it — `ddd DD MMM` → *Fri 27 Nov · Sat 28 Nov …*, `dddd` on its own → *Friday · Saturday …*. Where two neighbouring labels would show the same name — the clock labels of a single day, or weekly labels that all fall on the same weekday — the axis keeps its own labels and the name stays in the tooltip.
+
+> **Entity-level `datetime_format`:** earlier versions had a per-entity `datetime_format`. It is not used — set the format on the card. A value left on an entity is ignored, and the visual editor removes it whenever it saves the card.
 
 > **Localization:** the card ships with **16 languages** — all renderer tooltip labels (*Peak*, *Low*, *Range*, *Share*, *Progress*, *Level*, *Count*, *Change*, *Altitude*), the Scatter and unknown-chart-mode messages are translated, and the Calendar mode's weekday headers and the Box Plot's month names follow the card language automatically.
 
@@ -215,9 +239,18 @@ entities:
 | `group_by` | string | `interval` | Bucketing to use — same values as the main `group_by`: `interval`, `hour`, `2h`, `3h`, `4h`, `6h`, `12h` (any `Nh` works, e.g. `5h`), `date`, `week`, `month`, `year`, `raw`. `day` is accepted as an alias of `date`. |
 | `points_per_hour` | number | `null` | Optional bucket density for this rule — only meaningful with `group_by: interval`. The editor offers the standard divisor-of-60 presets. |
 | `x_axis_interval` | string | `null` | Optional X-axis tick interval **while this rule is active** (same syntax as the card-level option, e.g. `4h`). YAML only. *(v3.29)* |
-| `datetime_format` | string | `null` | Optional date/time format **while this rule is active** (same patterns as the card-level option, e.g. `HH:mm`). YAML only. *(v3.29)* |
+| `x_axis_datetime_format` | string | `null` | Optional X-axis label pattern **while this rule is active** (same tokens and rules as the card-level option, e.g. `MMM` on the month rule, `ddd DD` on the day rule; `system` keeps the card's own axis labels). YAML only. *(v3.34)* |
+| `datetime_format` | string | `null` | Optional date/time format **while this rule is active** (same patterns as the card-level option, e.g. `HH:mm`): printed on the axis labels *(v2026.12.1)* and in the tooltip; a rule `x_axis_datetime_format` takes over the axis. YAML only. *(v3.29)* |
 
-**Presentation follows the active rule** *(v3.29)*: while a rule rescales the chart, the card-level `x_axis_interval` and `datetime_format` are suspended — they were tuned for your base scale, and keeping them left a Day view with a near-empty axis and time-less tooltips ([#308](https://github.com/cataseven/Statistics-Graph-Chart-Card/issues/308)). Automatic ticks and locale date+time formatting take over, unless the rule provides its own overrides above.
+**Presentation follows the active rule** *(v3.29)*: while a rule rescales the chart, the card-level `x_axis_interval`, `datetime_format` and `x_axis_datetime_format` are suspended — they were tuned for your base scale, and keeping them left a Day view with a near-empty axis and time-less tooltips ([#308](https://github.com/cataseven/Statistics-Graph-Chart-Card/issues/308)). Automatic ticks, the card's own axis labels and locale date+time formatting take over, unless the rule provides its own overrides above. Because the card-level `datetime_format` is suspended as well, a rule that sets only `x_axis_datetime_format` leaves the tooltip on the locale format — add `datetime_format` to that rule to keep your tooltip pattern on those views:
+
+```yaml
+auto_scale_rules:
+  - up_to_hours: 28
+    group_by: hour
+    x_axis_datetime_format: HH:mm   # axis labels while this rule is active
+    datetime_format: DD/MM HH:mm    # tooltip; without it the tooltip falls back to the locale format here
+```
 
 **How the rules resolve:**
 
