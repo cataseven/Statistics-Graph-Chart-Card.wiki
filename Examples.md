@@ -585,6 +585,8 @@ entities:
     line_width: 1.5
 ```
 
+The target is also listed in the tooltip and counted in its Total; [`hide_on_tooltip: true`](Entity-Settings#option-hide_on_tooltip) *(v2026.12.1)* leaves it out.
+
 
 ---
 

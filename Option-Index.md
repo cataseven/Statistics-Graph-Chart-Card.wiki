@@ -145,6 +145,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 |---|---|---|---|---|
 | [`height`](General-Settings#option-height) | General Settings | [Card](General-Settings#card) | number / `auto` | `150` |
 | [`hide_name`](Entity-Settings#option-hide_name) | Entity | [State Row](Entity-Settings#state-row) | boolean | `false` |
+| [`hide_on_tooltip`](Entity-Settings#option-hide_on_tooltip) *(v2026.12.1)* | Entity | [Graph](Entity-Settings#graph) | boolean | `false` |
 | [`histogram_bins`](General-Settings#option-histogram_bins) | General Settings | [Chart](General-Settings#chart) | number | auto |
 | [`hours_to_show`](General-Settings#option-hours_to_show) | General Settings | [Chart](General-Settings#chart) | number | `24` |
 

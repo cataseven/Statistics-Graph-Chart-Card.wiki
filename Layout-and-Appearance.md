@@ -200,7 +200,7 @@ entities:
     stacked: true
 ```
 
-An unset entity `stacked` follows the card, so existing cards look exactly as before. [`stack_group`](Entity-Settings#option-stack_group) still only names the group — on its own, without the card's or the entity's `stacked: true`, it does nothing. [Comparison ghosts](Time-History-and-Comparison#period-comparison) inherit their main entity's setting, the tooltip's per-group totals only add up the entities that are actually stacked, and the grand *Total* keeps adding up every visible entity. The key accepts a `{{ }}` [template](Templates) like the card-level switch.
+An unset entity `stacked` follows the card, so existing cards look exactly as before. [`stack_group`](Entity-Settings#option-stack_group) still only names the group — on its own, without the card's or the entity's `stacked: true`, it does nothing. [Comparison ghosts](Time-History-and-Comparison#-period-comparison) inherit their main entity's setting, the tooltip's per-group totals only add up the entities that are actually stacked, and the grand *Total* keeps adding up every entity the tooltip lists. The key accepts a `{{ }}` [template](Templates) like the card-level switch.
 
 <a id="-stacked-groups"></a>
 

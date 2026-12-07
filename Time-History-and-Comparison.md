@@ -788,6 +788,7 @@ entities:
       show_points: false
       show_in_legend: true   # empty = inherit the main entity's setting
       show_in_compact_legend: false   # empty = inherit; false leaves only the ghost out of the compact legend
+      hide_on_tooltip: false          # empty = inherit; true leaves the ghost out of the tooltip
       show_delta: true       # Δ% next to the main value in the tooltip
 ```
 
@@ -807,6 +808,7 @@ entities:
 | `show_points` | `false` | Draw dots at the ghost's data points. |
 | `show_in_legend` | `null` | Show the ghost as its own legend entry. Empty = inherit the main entity's `show_in_legend`; an explicit `false` also hides the ghost from the simple legend. |
 | `show_in_compact_legend` | `null` | *(v4.07)* List the ghost in the compact legend. Empty = inherit the main entity's [`show_in_compact_legend`](Entity-Settings#option-show_in_compact_legend) (a templated main value is followed too); an explicit `false` leaves only the ghost out of the compact legend, an explicit `true` lists it even when the main entity is left out. |
+| `hide_on_tooltip` | `null` | *(v2026.12.1)* Leave the ghost and its date line out of the tooltip. Empty = inherit the main entity's [`hide_on_tooltip`](Entity-Settings#option-hide_on_tooltip) (a templated main value is followed too); an explicit `true` leaves out only the ghost, an explicit `false` lists it even when the main entity is left out. With a single comparison the Δ% of `show_delta` stays next to the main value. Also available as a *Hide on Tooltip* toggle on each editor row. |
 | `show_delta` | `true` | Show a Δ% next to the main value in the tooltip — green for a positive delta, red for a negative one. |
 
 In the tooltip, each comparison row is preceded by a small line showing that ghost value's **actual date and time** (hover *15 Jul, 14:00* and the previous-period row is headed by *14 Jul, 14:00* for `yesterday`), so it is always clear which moment is being compared.
@@ -854,7 +856,7 @@ entities:
 - **Follows the date picker.** With the picker on Week, the entries above show the last three weeks; switch to Year and the same config shows the last three years — calendar-aligned in Month/Year modes, leap years handled.
 - **Each ghost is distinct.** Later entries fade progressively by default (opacity `0.45` → `0.30` → `0.20` …), and legend entries beyond the first read *"Name (previous period ×2)"*, *"… ×3"*, and so on; an entry with its own [`label`](#your-own-label-v409) reads just that label.
 - **Per-ghost tooltip.** Every ghost row is headed by its own date sub-header, and with multiple comparisons each ghost row carries its **own Δ%** against the current value. With a single comparison the tooltip looks exactly as in v3.25 — one date sub-header and the Δ% next to the main value.
-- Every entry still takes the full style set (`period`, `label`, `color`, `opacity`, `line_style`, `line_width`, `show_fill`, `show_average`, `show_points`, `show_in_legend`, `show_in_compact_legend`, `show_delta`, `hide_on_load`), and hiding the main series from the legend hides all of its ghosts.
+- Every entry still takes the full style set (`period`, `label`, `color`, `opacity`, `line_style`, `line_width`, `show_fill`, `show_average`, `show_points`, `show_in_legend`, `show_in_compact_legend`, `hide_on_tooltip`, `show_delta`, `hide_on_load`), and hiding the main series from the legend hides all of its ghosts.
 - Existing single string/object `compare` configs are untouched — the list form is purely additive.
 
 ### Sequential layout *(new in v4.02)*
@@ -899,7 +901,7 @@ entities:
 Per-entity → **Graph** tab → **Period Comparison** section (shown in Timeline and State Timeline modes; also hidden on a candlestick entity). Since v3.32 that kind of hiding is systematic: the editor drops every option that does nothing for the selected chart mode, field by field, and a section vanishes once all of its fields have gone — as does a tab once all of its sections have, moving you to the first surviving tab. Your YAML is untouched by it: a hidden option keeps its value and reappears when you switch back. Redesigned as a **list** in v3.26:
 
 - The section starts empty with an **Add Comparison** button; each click adds one comparison row with the defaults (Previous Period, 1 period back).
-- Each row holds a period select (labels now read **Previous Period** / **Day Before** / **Week Before** / **Month Before** / **Year Before** — only the labels changed, the YAML values are still `previous_period`, `yesterday`, `last_week`, `last_month`, `last_year`), a **Periods Back** input, a **Layout** dropdown (enabled only when *Compare With* is **Previous Period** — see [Sequential layout](#sequential-layout-new-in-v402)), line style, a **Label** field (your own text for the brackets; empty = the period's own word, shown as the placeholder — see [Your own label](#your-own-label-v409)), color, opacity, a **Show Δ% in tooltip** toggle, and a delete button.
+- Each row holds a period select (labels now read **Previous Period** / **Day Before** / **Week Before** / **Month Before** / **Year Before** — only the labels changed, the YAML values are still `previous_period`, `yesterday`, `last_week`, `last_month`, `last_year`), a **Periods Back** input, a **Layout** dropdown (enabled only when *Compare With* is **Previous Period** — see [Sequential layout](#sequential-layout-new-in-v402)), line style, a **Label** field (your own text for the brackets; empty = the period's own word, shown as the placeholder — see [Your own label](#your-own-label-v409)), color, opacity, the **Show Δ% in tooltip** and **Hide on Tooltip** toggles, and a delete button.
 - Legacy string/object `compare` configs load into the list unchanged, and a one-row list commits back to the legacy short form — your YAML stays as compact as before.
 
 </details>

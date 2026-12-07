@@ -63,7 +63,7 @@ entities:
 
 **Card level:** `show_legend`, `show_grid`, `show_tooltip`, `show_tooltip_total`, `tooltip_stacked_total`, `show_now_line`, `show_x_axis`, `show_y_axis`, `show_y2_axis`, `show_x_ticks`, `show_y_ticks`, `show_y_axis_label`, `stacked`, `period_highlight`, `logarithmic`, `state_timeline_show_labels`, `show_export`.
 
-**Entity level:** `show_state`, `show_in_legend`, `show_in_compact_legend`, `show_graph`, `show_line`, `show_fill`, `show_points`, `smooth`, `gradient`, `show_data_labels`, `show_average`, `show_trend_icon`, `show_color_dot`, `show_timestamp`, `show_range_values`, `show_extrema_min`, `show_extrema_max`, `extrema_show_timestamp`, `state_adaptive_color`, `stacked` *(v4.07; unresolved = inherit the card setting)*.
+**Entity level:** `show_state`, `show_in_legend`, `show_in_compact_legend`, `hide_on_tooltip` *(v2026.12.1)*, `show_graph`, `show_line`, `show_fill`, `show_points`, `smooth`, `gradient`, `show_data_labels`, `show_average`, `show_trend_icon`, `show_color_dot`, `show_timestamp`, `show_range_values`, `show_extrema_min`, `show_extrema_max`, `extrema_show_timestamp`, `state_adaptive_color`, `stacked` *(v4.07; unresolved = inherit the card setting)*.
 
 ### The `entity` variable *(new in v3.29)*
 
