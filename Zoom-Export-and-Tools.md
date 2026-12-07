@@ -26,7 +26,7 @@ Click and drag on any Timeline mode graph to zoom into a specific time range. No
 **Key details:**
 
 - **Instant zoom** — zooming never re-fetches data from Home Assistant; zoom and reset are immediate.
-- **Y axis follows the zoom** — the Y axis rescales to the data visible in the zoomed range, so small variations that looked flat in the full window become readable. Hard bounds (`lower_bound` / `upper_bound`) and `min_bound_range` still win, and double-clicking (double-tapping) back to the full window restores the full axis
+- **Y axis follows the zoom** — the Y axis rescales to the data visible in the zoomed range, so small variations that looked flat in the full window become readable. Hard bounds (`lower_bound` / `upper_bound`), limits (`"!100"`) and `min_bound_range` still win, and double-clicking (double-tapping) back to the full window restores the full axis
 - **Progressive zoom** — zoom again within an already-zoomed view to drill deeper into spikes or anomalies
 - **Touch support** — works on mobile: long-press, then drag to select; once zoomed, a one-finger drag pans the window *(v4.03)* — with a mouse, **Shift + drag** *(v4.09)*; see [Mouse & Touch Behavior](#mouse--touch-behavior)
 - **Minimum 15px selection** — prevents accidental zoom from regular clicks or taps

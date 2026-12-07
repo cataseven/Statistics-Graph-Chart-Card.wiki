@@ -17,6 +17,7 @@ The complete [Examples](Examples) page contains ready-to-use YAML. Use this inde
 - [Average reference line](Examples#-average-line)
 - [Fixed-value reference line](Examples#-fixed-value-reference-line)
 - [Soft bounds](Examples#-soft-bounds)
+- [Axis limits](Examples#-axis-limits) *(v2026.12.1)*
 - [Dynamic Y-axis bounds](Examples#-dynamic-y-axis-bounds)
 
 ## Colors and appearance

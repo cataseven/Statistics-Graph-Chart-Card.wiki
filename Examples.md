@@ -19,6 +19,7 @@
 - [📌 Span Annotation from a Fan Attribute (v4.03)](#-span-annotation-from-a-fan-attribute-v403)
 - [📏 Fixed Value Reference Line](#-fixed-value-reference-line)
 - [〰️ Soft Bounds](#-soft-bounds)
+- [🚧 Axis Limits](#-axis-limits)
 - [📡 Dynamic Y Axis Bounds](#-dynamic-y-axis-bounds)
 - [👆 Tap Actions](#-tap-actions)
 - [🌅 Dynamic Graph Hours](#-dynamic-graph-hours)
@@ -48,6 +49,8 @@ entities:
 
 
 ---
+
+<a id="-multi-entity-with-dual-axes"></a>
 
 ### 🌡️ Multi-Entity with Dual Axes
 
@@ -616,6 +619,8 @@ The target is also listed in the tooltip and counted in its Total; [`hide_on_too
 
 ---
 
+<a id="-soft-bounds"></a>
+
 ### 〰️ Soft Bounds
 
 Use a `~` prefix to create a soft bound — the axis will prefer the value but expand if data exceeds it. Hard bounds (no prefix) force the axis edge regardless of data.
@@ -627,6 +632,23 @@ entities:
     name: Battery
     lower_bound: "~0"    # prefer 0 as minimum; expands if data goes below
     upper_bound: "~100"  # prefer 100 as max; expands if data exceeds
+```
+
+
+---
+
+### 🚧 Axis Limits
+
+Use a `!` prefix to create a limit *(v2026.12.1)* — the axis zooms in on the data but never goes past the limit. A rainy day with a humidity between 92 and 96 % fills the chart, and a day at 100 % still ends at 100.
+
+```yaml
+type: custom:statistics-graph-chart-card
+lower_bound: "!0"      # the quotes are required
+upper_bound: "!100"
+min_bound_range: 5     # optional: the axis always covers at least 5 %
+entities:
+  - entity: sensor.outdoor_humidity
+    name: Humidity
 ```
 
 
@@ -756,6 +778,8 @@ entities:
 
 ---
 
+<a id="-interval-picker--attribute-switcher"></a>
+
 ### 🎚️ Interval Picker & Attribute Switcher
 
 Add on-card controls for quick time range switching and live attribute exploration — no need to open the editor.
@@ -855,6 +879,8 @@ On mobile/touch devices, swipe always works regardless of the scroll mode settin
 
 ---
 
+<a id="-controller-card-with-followers-v403"></a>
+
 ### 🎛️ Controller Card with Followers *(v4.03)*
 
 One picker bar for a whole dashboard. A **Statistics Graph Chart Controller** is a one-row card that contains only the date-picker bar — no chart, no entities, no data of its own — and drives every chart card that shares its `sync_group`. The chart cards need nothing but the same group name.
@@ -925,6 +951,8 @@ entities:
 - Works in every chart mode and needs no second card or sync group. Option reference: [`graph_group`](Entity-Settings#option-graph_group); guide: [Chart pages](Layout-and-Appearance#-chart-pages).
 
 ---
+
+<a id="-icon-position"></a>
 
 ### ↔️ Icon Position
 

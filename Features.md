@@ -49,6 +49,7 @@
 | 📊 | **Stacked** mode — stack line/area/bar entities to show composition |
 | ↔️ | **Time Offset** — per-entity hour offset to overlay the same sensor from different periods on one graph. Supports helper entities (e.g. `input_number`) for dynamic offset values |
 | 〰️ | Soft bounds (`~` prefix) — axis expands when data exceeds the bound |
+| 🚧 | Axis limits (`!` prefix) — axis zooms in on the data but never goes past the bound *(v2026.12.1)* |
 | 🔣 | `state_map` for non-numeric entities (binary sensors, input selects) |
 | 🔗 | Attribute reading with dot-notation nested path support |
 | ⏩ | Forward-fill for sparse sensors (e.g. weather entities) |

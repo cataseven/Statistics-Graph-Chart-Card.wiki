@@ -147,18 +147,24 @@ The number of labels on the X-axis follows their width, which depends on the fon
 
 ---
 
+<a id="-bounds"></a>
+
 ### 〰️ Bounds
 
-Both entity-level (`lower_bound`, `upper_bound`) and card-level axis options (`lower_bound`, `upper_bound` for primary; `lower_bound_secondary`, `upper_bound_secondary` for secondary) support four value types:
+Both entity-level (`lower_bound`, `upper_bound`) and card-level axis options (`lower_bound`, `upper_bound` for primary; `lower_bound_secondary`, `upper_bound_secondary` for secondary) accept these values:
 
 | Format | Behavior |
 |--------|----------|
 | `0` | **Hard bound** — axis edge is fixed at this value regardless of data |
 | `"~0"` | **Soft bound** — axis prefers this value but expands if data exceeds it |
+| `"!0"` | **Limit** *(v2026.12.1)* — axis zooms in on the data, as if the bound were empty, but never goes past this value |
 | `"input_number.x"` | **Dynamic bound** — follows the live state of another entity or helper; the chart rescales the moment that helper changes |
 | `"~input_number.x"` | **Soft dynamic bound** — the helper's value is a preference, not a lock: data beyond it still expands the axis |
+| `"!input_number.x"` | **Dynamic limit** *(v2026.12.1)* — the helper's value is a limit |
 
 Card-level bounds set the baseline for the axis; entity-level bounds can further tighten or extend the range. When both are present, the most restrictive hard bound or the widest soft bound wins.
+
+> **Limits *(v2026.12.1)*:** they suit values with a natural end, such as 0 and 100 % for humidity or a battery: a quiet day fills the chart, and the axis still never shows 105 %. Readings past a limit are cut off, and `min_bound_range` stays inside the limits. The two ends of an axis can have different kinds of bounds, for example `lower_bound: 0` with `upper_bound: "!100"`. A limit on an entity holds for that entity; another entity on the same axis can take the axis further. In Heatmap and Calendar charts a limit holds for the color scale, in a Scatter chart it only ends the free space around the dots, and Gauge, Radial Bar and Radar read it like the plain number. In YAML the quotes are required: an unquoted `!100` is an error.
 
 > **Bounds from a helper *(new in v4.04)*:** every bound key — [`lower_bound`](General-Settings#option-lower_bound), [`upper_bound`](General-Settings#option-upper_bound), [`lower_bound_secondary`](General-Settings#option-lower_bound_secondary), [`upper_bound_secondary`](General-Settings#option-upper_bound_secondary), [`min_bound_range`](General-Settings#option-min_bound_range), [`min_bound_range_secondary`](General-Settings#option-min_bound_range_secondary) and the per-entity [`lower_bound`](Entity-Settings#option-lower_bound) / [`upper_bound`](Entity-Settings#option-upper_bound) — takes an entity ID wherever it takes a number. Point them at an `input_number` for a slider that stretches the axis from the dashboard, or at an `input_select` for named preset ranges. The rescale is instant and local: every card pointing at that helper redraws together, with no trip back to the database. A state that isn't a number gives the edge back to the card — an `Auto` option in an `input_select`, or a helper that goes `unavailable`, returns that edge to auto-scale, so one preset can mean *"let the card decide"*. See [Dynamic Y Axis Bounds](Examples#-dynamic-y-axis-bounds).
 
