@@ -542,7 +542,7 @@ When `graph_start` is set, `hours_to_show` is ignored — the calendar period di
 |-------|----------|
 | `week` | Start from Monday 00:00 |
 | `month` | Start from the 1st of the month |
-| `year` | Start from January 1st |
+| `year` | Start from January 1st, or from the day set with [`year_start_month`](General-Settings#option-year_start_month) and [`year_start_day`](General-Settings#option-year_start_day) |
 
 > **Editor:** General Settings → **Calendar** tab → *Time Window* → *Graph Start*
 
@@ -562,7 +562,18 @@ entities:
     compare: last_year           # ghost = 1 Jul 2025 → 30 Jun 2026
 ```
 
-The same key shifts `graph_start: year` (with `show_full_period` the axis then runs to 30 June). It only moves the window: the month buckets, the tick labels and the Month / Week periods stay on the calendar. Every card in a `date_picker_group` should carry the same value — the group shares mode and offset, each card computes its own window. Editor: Chart Settings → **Calendar** → *Time Window* → *Year Starts In*.
+The same key shifts `graph_start: year` (with `show_full_period` the axis then runs to 30 June). It only moves the window: the month buckets, the tick labels and the Month / Week periods stay on the calendar. Every card in a `date_picker_group`, the Controller included, should carry the same values — the group shares mode and offset, each card computes its own window. Editor: Chart Settings → **Calendar** → *Time Window* → *Year Starts On*, a calendar without a year.
+
+The Year can also start in the middle of a month *(v2026.12.1)*: [`year_start_day`](General-Settings#option-year_start_day) sets the day, for example for a contract that runs from 14 January to 13 January.
+
+```yaml
+graph_start: year
+show_full_period: true           # draws the whole year, up to the next 14 January
+year_start_month: 1
+year_start_day: 14               # unset or 1 = the first of the month
+```
+
+With `group_by: month`, such a chart has 13 months: 14–31 January at the start and 1–13 January at the end.
 
 ### Graph Start: Tomorrow
 
