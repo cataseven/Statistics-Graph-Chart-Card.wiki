@@ -266,7 +266,7 @@ entities:
 The color range can be controlled three ways:
 - **Automatic** — min/max derived from data
 - **Manual bounds** — set entity `lower_bound` / `upper_bound` for a fixed color scale
-- **Color thresholds** — enable `color_thresholds` for multi-color heatmaps (e.g., blue → green → red)
+- **Color thresholds** — enable `color_thresholds` for multi-color heatmaps (e.g., blue → green → red); with `relative: true` *(v2026.12.1)* the colors spread from the lowest to the highest cell
 
 ### Calendar
 
@@ -309,7 +309,7 @@ entities:
     upper_bound: 40
 ```
 
-Set `lower_bound` / `upper_bound` per entity to define the 0–100% range. If not set, the entity's historical min/max from the current time window is used. Supports color thresholds for dynamic ring colors.
+Set `lower_bound` / `upper_bound` per entity to define the 0–100% range. If not set, the range is 0 to 100. Supports color thresholds for dynamic ring colors.
 
 ### Gauge
 

@@ -125,7 +125,7 @@ Series, points, state, icon, fill and gradients, directional colors, thresholds,
 | <a id="option-icon_color"></a>`icon_color` | string | `null` | State row icon color. Use `threshold` for dynamic color. Accepts `{{ }}` templates. |
 | <a id="option-state_color"></a>`state_color` | string | `null` | State row value text color. Use `threshold` for dynamic color. Accepts `{{ }}` templates. |
 | <a id="option-rise_fall_colors"></a>`rise_fall_colors` | object | `null` | Color by rise/fall direction. See [Rise/Fall Colors](Reference#-risefall-colors). |
-| <a id="option-color_thresholds"></a>`color_thresholds` | object | `null` | Color by value. See [Color Thresholds](Reference#-color-thresholds). |
+| <a id="option-color_thresholds"></a>`color_thresholds` | object | `null` | Color by value, or with `relative: true` *(v2026.12.1)* by the percentage of the range on the chart. See [Color Thresholds](Reference#-color-thresholds). |
 | <a id="option-needle_color"></a>`needle_color` | string | `null` | **Gauge mode** — color of the needle. Use `threshold` to color it from `color_thresholds` at the current value, or any CSS color / `{{ }}` template. Leave empty to follow the value color (threshold-resolved, or the entity `color`). |
 
 ## Advanced

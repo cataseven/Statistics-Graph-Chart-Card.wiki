@@ -268,7 +268,7 @@ auto_scale_rules:
 
 ### 📈 Rise/Fall Colors
 
-Colors each graph segment based on its slope relative to the previous point. Unlike color thresholds (which react to absolute values), rise/fall coloring reacts to *direction of change* — making it easy to spot momentum shifts at a glance. The `trend_period_hours` setting on the entity controls the smoothing window used to determine whether a segment counts as rising, falling, or stable.
+Colors each graph segment based on its slope relative to the previous point. Unlike color thresholds (which react to the value itself), rise/fall coloring reacts to *direction of change* — making it easy to spot momentum shifts at a glance. The `trend_period_hours` setting on the entity controls the smoothing window used to determine whether a segment counts as rising, falling, or stable.
 
 ```yaml
 rise_fall_colors:
@@ -289,6 +289,7 @@ color_thresholds:
   enabled: true
   direction: vertical    # vertical or horizontal
   transition: smooth     # smooth or hard
+  relative: false        # true: the values are percentages, see below (v2026.12.1)
   values:
     - value: 0           # at or above this value → use this color
       color: "#3498db"
@@ -313,6 +314,30 @@ Setting `color: threshold`, `state_color: threshold`, `icon_color: threshold`, o
 - `hard` — instant color switch exactly at the threshold value
 
 Heatmap and Calendar cells follow `transition` too *(v4.09)*; set `transition: hard` to keep their stepped look of earlier versions.
+
+**`relative: true`** *(v2026.12.1)* turns the values into percentages: `0` is the lowest value on the chart, `100` the highest and `50` halfway between the two. The same thresholds then fit a cheap day and an expensive one:
+
+```yaml
+color_thresholds:
+  enabled: true
+  relative: true
+  values:
+    - value: 0             # the lowest value on the chart
+      color: "#4caf50"
+    - value: 50            # halfway between the two
+      color: "#ffeb3b"
+    - value: 100           # the highest value on the chart
+      color: "#f44336"
+```
+
+| Chart | `0` | `100` |
+|---|---|---|
+| Timeline, sparkline | the entity's lowest value in view | its highest value in view |
+| Heatmap, Calendar | the lowest cell, or `lower_bound` | the highest cell, or `upper_bound` |
+| Pie, Polar Area, Ranking | the lowest entity on the chart | the highest entity on the chart |
+| Gauge, Radial Bar, Radar | `lower_bound` (default 0) | `upper_bound` (default 100) |
+
+The colors adapt when you zoom, pick another period or new data arrives. One extreme value shifts all of them, and so does today's unfinished bar on a daily energy chart. The state row uses the same scale. [State Timeline slices](General-Settings#option-state_timeline_bucket) ignore the option: their thresholds are percentages already. Editor: **Colors** tab → *Color Thresholds* → *Relative (%)*.
 
 > ⚠️ Cannot be combined with `rise_fall_colors` on the same entity.
 

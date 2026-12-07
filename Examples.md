@@ -268,6 +268,32 @@ entities:
 
 With `direction: horizontal` or `source: raw` every segment's fill takes its own color and follows `fill_opacity` and `gradient` like a plain fill, each segment fading towards zero (towards the zero line from both sides when the values cross zero).
 
+**Colors that follow the range on the chart** *(v2026.12.1)*. With `relative: true` the values are percentages: `0` is the lowest value on the chart, `100` the highest. That suits electricity prices: the cheapest hour is green and the most expensive one red, whatever the day costs.
+
+```yaml
+type: custom:statistics-graph-chart-card
+graph_start: day
+show_full_period: true
+group_by: hour
+entities:
+  - entity: sensor.electricity_price
+    graph_type: bar
+    decimals: 3
+    state_adaptive_color: true   # the current price in the same colors
+    color_thresholds:
+      enabled: true
+      relative: true
+      values:
+        - value: 0
+          color: "#4caf50"
+        - value: 50
+          color: "#ffeb3b"
+        - value: 100
+          color: "#f44336"
+```
+
+The colors adapt when you zoom, pick another day or new prices arrive. What `0` and `100` stand for on the other chart types: [Color Thresholds](Reference#-color-thresholds).
+
 **Dynamic thresholds from entities.** Both the `value` and the `color` of each threshold entry can be an entity reference instead of a fixed literal. Use `sensor.x` for an entity's state or `sensor.x.attribute` for one of its attributes (nested attribute paths are supported). This lets thresholds track other sensors — a seasonal comfort target, a calculated limit, or a color served by a template sensor — and they update live as those entities change, without waiting for the next data refresh.
 
 ```yaml

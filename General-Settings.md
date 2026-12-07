@@ -87,7 +87,7 @@ Header, icon, card sizing, layout, borders, background, and typography.
 | <a id="option-card_header"></a>`card_header` | string | `""` | Title shown at the top. Leave empty to hide. |
 | <a id="option-card_icon"></a>`card_icon` | string | `null` | MDI icon next to the title, e.g. `mdi:thermometer` |
 | <a id="option-card_icon_image"></a>`card_icon_image` | string | `null` | URL to a custom image. Overrides `card_icon`. |
-| <a id="option-card_icon_color"></a>`card_icon_color` | string | `null` | Color of the header icon (CSS color). Set to `"threshold"` to color dynamically based on the first entity's value and its color threshold rules. |
+| <a id="option-card_icon_color"></a>`card_icon_color` | string | `null` | Color of the header icon (CSS color). Set to `threshold` to color it by the first entity's value and its color thresholds. |
 | <a id="option-card_header_size"></a>`card_header_size` | string | `null` | Font size of the title and battery icon. The battery indicator scales proportionally with this value. Accepts CSS values like `16px` or `1.2em`. |
 | <a id="option-card_icon_size"></a>`card_icon_size` | string | `null` | Size of the header icon, e.g. `22px` |
 | <a id="option-card_icon_position"></a>`card_icon_position` | string | `"left"` | Header icon position: `left` or `right` |
