@@ -260,11 +260,11 @@ entities:
 
 ### How it works
 
-- The price is read as a **step function** from the price entity's own history — each price is valid from the moment it was recorded until the next change. Long windows automatically use long-term statistics (hourly mean) for the price series.
-- The multiplication happens **per consumption slice, before bucketing** — every slice of consumption is billed at the price that was active at that moment, so each bucket is the exact sum **Σ(valueᵢ × priceᵢ)**.
-- Designed for `aggregate_func: change` on cumulative energy counters — set `unit` to your currency so the state row, tooltip, and axis all read as money.
+- The price is read as a **step function** from the price entity's own history — each price is valid from the moment it was recorded until the next change. Long windows automatically use long-term statistics (hourly mean) for the price series. A price entity that is not recorded is used with its current value.
+- The multiplication happens **per consumption slice, before bucketing** — every slice of consumption is billed at the price that was active at that moment, so each bucket is the exact sum **Σ(valueᵢ × priceᵢ)**. That includes day, week, month and year bars: with `aggregate_func: change` or `sum` the card looks at the meter hour by hour, so a day with cheap and expensive hours adds up correctly. Charts longer than a year, and rows with `change_ignore_zero: true`, bill every day (with `group_by: week` every week) at its average price.
+- Designed for `aggregate_func: change` on cumulative energy counters — set `unit` to your currency so the state row, tooltip, and axis all read as money. The state row shows the newest point of the chart: in the example above, today's cost up to the last full hour (in the first hour of the day still yesterday's).
 - `price_attribute` reads an attribute of the price entity instead of its state — dot notation is supported for nested paths (e.g. `raw_today.0.value`).
-- A state change of the tariff entity **auto-refreshes** the card, so a price update redraws the cost immediately.
+- A state change of the price entity **auto-refreshes** the card. The new price applies from then on; charts drawn from long-term statistics use it for the whole hour in progress.
 - [Period Comparison](Time-History-and-Comparison#-period-comparison) ghosts are billed at **their own period's prices** — last week's ghost uses last week's tariffs, keeping the comparison honest.
 - Not applied to `fixed_value` or `data_attribute` entities.
 

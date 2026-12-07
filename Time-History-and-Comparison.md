@@ -59,7 +59,7 @@ Click the calendar icon to open a panel with:
 - **Calendar grid** — click two dates to select a custom range
 - **Quick presets** — Today, Yesterday, This/Last Week, This/Last Month, This/Last Year, Last 7 Days, Last 30 Days, Last 12 Months, Last 2 / 3 / 5 Years *(new in v4.04)*
 
-The calendar stays open after selection so you can adjust the range. Click the 📅 icon again to close it.
+The calendar closes after your choice; click the 📅 icon to pick another range.
 
 ### Group Sync
 
@@ -204,11 +204,12 @@ The label adapts automatically: `step > 1` shows the date range (`Mar 11 – Apr
 
 | Period | X-axis range | Live updates |
 |---|---|---|
-| **Today** | 00:00 → end of day | ✅ Active |
+| **Today** | 00:00 → now (→ end of day with `show_full_period: true`) | ✅ Active |
 | **Yesterday** | 00:00 → 23:59 | ❌ Paused |
-| **This Week** | Monday 00:00 → end of week | ✅ Active |
-| **Last 7 Days** | 7 days ago → now | ✅ Active |
-| **Custom range** | Start → End | Depends on whether end is today |
+| **This Week** | Start of the week → now (→ end of the week with `show_full_period: true`) | ✅ Active |
+| **Rolling buttons** (24H, 7D, 30D …) | 24 hours, 7 days, 30 days … ago → now | ✅ Active |
+| **Two dates clicked in the calendar** | First day 00:00 → last day 23:59 | ✅ Active if the last day is today |
+| **Calendar presets** (Last 7 Days … Last 5 Years) | First day 00:00 → the minute of the click | ❌ Paused |
 
 ### Editor
 
@@ -218,7 +219,7 @@ General Settings → **Calendar** tab → *Date Navigation* → **Date Picker** 
 
 - Cannot be used together with `energy_date_sync` — enabling one disables the other
 - Date picker state is persisted in `localStorage` and restored on page reload
-- When viewing the current period, the X-axis extends to the end of the period with empty space after the current time
+- The current period ends at the current time; `show_full_period: true` extends the X-axis to the end of the period
 - Cards with only `date_picker_group` / `sync_group` (no `show_date_picker`) use their normal `hours_to_show` until a sync event arrives from a card in the same group — in a group driven by a [Controller card](#controller-card--pickers-without-a-chart-v403) a late-joining card asks for the current period as soon as it connects *(v4.03)*
 
 </details>

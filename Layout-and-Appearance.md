@@ -337,7 +337,7 @@ entities:
 
 - Labels render above each point, in the entity's color, with a card-background halo so they stay readable over crowded areas. On a `stacked: true` bar chart each label is centered inside its own segment instead, in white or dark text — whichever stands out against that segment's color — and a segment too short to hold the number shows no label.
 - Number formatting follows the entity's own `decimals` and `number_format` settings — no separate config.
-- For **bars**, the font size adapts to the available bar width and shrinks down to a minimum of 7 px — it stops shrinking there and the label is still drawn, so on very narrow bars labels can overlap. Use `data_labels_font_size` to pin a specific size if you'd rather control it yourself.
+- For **bars**, the font size adapts to the available bar width and shrinks down to a minimum of 7 px — it stops shrinking there and the label is still drawn, so on very narrow bars labels can overlap. Use `data_labels_font_size` to pin a specific size if you'd rather control it yourself: it is used as is, however narrow the bars are.
 - For **lines / steps**, labels anchor to the X position of each data point at a default 10 px.
 
 ### When to use it
@@ -480,14 +480,14 @@ It goes through the same value pipeline as the state row, so the two agree on wh
 
 - an `attribute:` entity shows that attribute, not the entity's own state;
 - a `state_map` entity shows its mapped text label;
-- `invert`, `value_factor` and `value_transform` are applied;
+- `value_factor` and `value_transform` are applied; an inverted row (`invert`) shows the positive number, like the state row;
+- with `price_entity` it shows the **priced** value (the newest point of the cost chart), and `—` while that chart has no data;
 - with `ref_entity` it shows the **combined** value (the `A − B` your chart draws), and shows `—` rather than a misleading number if the combination has nothing to report;
 - comparison ghost rows never get a Live value — a ghost shares the main entity's ID, so "now" would be printed under a "previous period" heading.
 
-Two deliberate differences from the state row:
+One deliberate difference from the state row: `primary_state_as` (and the legacy `show_state_last`) are **ignored** here. Those pick what the state row displays; the Live chip is always the live reading, so a card with `primary_state_as: max` shows the max in the header and the current value in the legend.
 
-- `primary_state_as` (and the legacy `show_state_last`) are **ignored** here. Those pick what the state row displays; the Live chip is always the live reading, so a card with `primary_state_as: max` shows the max in the header and the current value in the legend.
-- Three configurations have no live state to show and fall back to the last value in the fetched window instead: `ref_entity` (the last point of the combined series), a non-zero `offset`, and long-term-statistics rows. For those the value is the last value of the loaded period — it changes with the period, not with a zoom.
+As in the state row, four configurations have no live state and show a value of the loaded period instead: rows with `price_entity` or `ref_entity` the newest point of the calculated series, long-term-statistics rows the last point, rows with an `offset` the point nearest to now. It changes with the period, not with a zoom.
 
 Otherwise the Live value refreshes as soon as the entity changes, without waiting for the next data refresh.
 
