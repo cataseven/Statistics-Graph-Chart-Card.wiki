@@ -5,7 +5,7 @@
 A feature-rich custom card for [Home Assistant](https://www.home-assistant.io/) that combines a time-series graph with live state rows in a single card. It has no external dependencies and can be configured through either the visual editor or YAML.
 
 > [!NOTE]
-> **Source availability** — this card is distributed as a **minified/protected bundle**. The readable source code is not published, so the repository is not set up for external code review or pull requests. Bug reports and feature requests are very welcome in [Issues](https://github.com/cataseven/Statistics-Graph-Chart-Card/issues) — that is how every feature in this card has been shaped so far. Please factor this in when deciding whether to install. The card is free to use and installs via GitHub/HACS under a custom proprietary license — see [LICENSE](https://github.com/cataseven/Statistics-Graph-Chart-Card/blob/main/LICENSE) for the terms.
+> **Source availability** — the source code of this card is available on [GitHub](https://github.com/cataseven/Statistics-Graph-Chart-Card). Bug reports and feature requests are very welcome in [Issues](https://github.com/cataseven/Statistics-Graph-Chart-Card/issues) — that is how every feature in this card has been shaped so far. The card is free to use and installs via GitHub/HACS — see [LICENSE](https://github.com/cataseven/Statistics-Graph-Chart-Card/blob/main/LICENSE) for the terms.
 
 ![Statistics Graph Chart Card preview](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/editor22.png)
 
