@@ -251,6 +251,8 @@ csv_delimiter: ";"    # between the columns: "," (default), ";" or "tab"
 csv_decimal: ","      # in the numbers: "." (default) or ","
 ```
 
+> **Set Excel the same way.** Excel opens the file with its own separators, and this example needs `,` as the *Decimal separator* and `.` as the *Thousands separator*. Where people write 21,5 that is usually already so. If not, open *File → Options → Advanced* in Excel, clear *Use system separators* and enter the two signs. If Excel and the card don't match, everything lands in one column or the numbers come out wrong.
+
 ### Behavior
 
 - **Export what you see** — if the chart is zoomed (brush or pinch), both the PNG and the CSV cover exactly the zoomed range
