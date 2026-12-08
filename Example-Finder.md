@@ -45,6 +45,7 @@ The complete [Examples](Examples) page contains ready-to-use YAML. Use this inde
 - [A CSV file for your Excel](Zoom-Export-and-Tools#-png--csv-export) *(v2026.12.1)*
 - [Hide the entities that stay below a value](Zoom-Export-and-Tools#-auto-hide-entities) *(v2026.12.1)*
 - [Show only one entity with a click](Layout-and-Appearance#-compact-legend) *(v2026.12.1)*
+- [The highest value on top in the tooltip](General-Settings#option-tooltip_order) *(v2026.12.1)*
 - [Controller card with followers (sync_group)](Examples#-controller-card-with-followers-v403) *(v4.03)*
 
 ## Looking for a chart type?
