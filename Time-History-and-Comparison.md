@@ -638,7 +638,7 @@ The X-axis automatically adapts to the `group_by` setting:
 
 In `interval` mode, midnight labels also show the date for any view longer than 12 hours.
 
-These are the card's own labels, shown with the Date Format *Default*. A picked [`datetime_format`](General-Settings#option-datetime_format) (or [`x_axis_datetime_format`](General-Settings#option-x_axis_datetime_format)) prints its pattern on every one of these labels instead *(v2026.12.1)* — see [Date Formats](Reference#-date-formats).
+These are the card's own labels, shown with the Date Format *Default*. A picked [`datetime_format`](General-Settings#option-datetime_format) (or [`x_axis_datetime_format`](General-Settings#option-x_axis_datetime_format)) prints its pattern on every one of these labels instead *(v2026.12.1)*, at midnight only its date *(v2026.12.2)* — see [Date Formats](Reference#-date-formats).
 
 </details>
 
