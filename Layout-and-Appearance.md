@@ -438,6 +438,25 @@ This produces: `● Memory  ● Disk  ● CPU` in a centered wrapping row below 
 
 For per-entity statistics (Min, Avg, Max, Sum, Last, Live), use the entity-level **Legend** toggle instead — see [Entity Legend Stats](#per-entity-legend-stats).
 
+### Show only one entity: `legend_click_mode` *(v2026.12.1)*
+
+By default, a click on a name hides that entity, and another click shows it again. With `legend_click_mode: 2`, a click shows **only** that entity:
+
+```yaml
+show_legend: true
+legend_click_mode: 2
+```
+
+| On a name in the legend | What happens |
+|---|---|
+| Click | Only this entity is shown. Click another name to switch, or the same one again to bring the others back |
+| Double-click | Only this entity is hidden. Double-click again to show it |
+| Ctrl/Cmd+click, or press and hold | This entity is added or removed |
+
+It also works in the [legend with numbers](#per-entity-legend-stats) and in the state row, except for entities with a `tap_action`. A single click waits a moment, in case it becomes a double-click.
+
+> **Editor:** Chart Settings → Chart → Visual Options → *Legend Click Mode*, visible while a legend is on
+
 ![tempo](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/temp.gif)
 
 </details>

@@ -172,6 +172,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 
 | Option | Scope | Section | Type | Default |
 |---|---|---|---|---|
+| [`legend_click_mode`](General-Settings#option-legend_click_mode) *(v2026.12.1)* | General Settings | [Chart](General-Settings#chart) | number | `1` |
 | [`legend_position`](General-Settings#option-legend_position) | General Settings | [Chart](General-Settings#chart) | string | `"center"` |
 | [`legend_stats`](Entity-Settings#option-legend_stats) | Entity | [State Row](Entity-Settings#state-row) | list | `["min","avg","max"]` |
 | [`line_style`](Entity-Settings#option-line_style) | Entity | [Graph](Entity-Settings#graph) | string | `solid` |
