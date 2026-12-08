@@ -830,7 +830,7 @@ auto_scale_points: true      # one point per minute below one hour
 
 Minute buttons work like the others: the card remembers the pick, `default_interval: "30m"` opens there, and an `interval_picker_group` carries them to every card of the group. Without `auto_scale_points` every button keeps your `points_per_hour` (2 by default = one point per 30 minutes), so a 15-minute view would show one or two points.
 
-Available labels: `15m`, `30m`, `1H`, `2H`, `4H`, `8H`, `12H`, `24H`, `3D`, `7D`, `14D`, `30D`, `90D`, `6M`, `1Y` (`m` = minutes, `M` = months). The editor also provides a **Visible Intervals** checkbox grid under the Interval Picker toggle (General Settings → Overlays).
+Available labels: `15m`, `30m`, `1H`, `2H`, `4H`, `8H`, `12H`, `24H`, `3D`, `7D`, `14D`, `30D`, `90D`, `6M`, `1Y` (`m` = minutes, `M` = months). The editor also provides a **Visible Intervals** checkbox grid under the Interval Picker toggle (Chart Settings → Overlay).
 
 To always open on one of those buttons, set [`default_interval`](General-Settings#option-default_interval) *(new in v4.04)*:
 

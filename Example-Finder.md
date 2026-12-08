@@ -41,6 +41,8 @@ The complete [Examples](Examples) page contains ready-to-use YAML. Use this inde
 - [Tap actions](Examples#-tap-actions)
 - [Interval picker and attribute switcher](Examples#-interval-picker--attribute-switcher)
 - [Scrollable graph](Examples#-scrollable-graph)
+- [A card in the full window](Zoom-Export-and-Tools#-fullscreen) *(v2026.12.1)*
+- [A CSV file for your Excel](Zoom-Export-and-Tools#-png--csv-export) *(v2026.12.1)*
 - [Controller card with followers (sync_group)](Examples#-controller-card-with-followers-v403) *(v4.03)*
 
 ## Looking for a chart type?

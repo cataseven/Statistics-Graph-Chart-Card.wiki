@@ -101,7 +101,7 @@ pph_picker_group: page
 
 ### Editor
 
-General Settings → **Overlay** tab → *Card Overlays* → **Points/Hour Picker** and **Group By Picker** rows. The **Group** fields are always editable, even while the toggles are off.
+Chart Settings → **Overlay** tab → *Card Overlays* → **Points/Hour Picker** and **Group By Picker** rows. The **Group** fields are always editable, even while the toggles are off.
 
 </details>
 

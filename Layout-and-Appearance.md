@@ -79,7 +79,7 @@ Templates accept numbers, `value`, `+ - * / %`, parentheses and the functions `f
 
 ### Editor
 
-General Settings → Y Axis → Labels → **Y Tick Format / Y2 Tick Format / Duration Unit**.
+Chart Settings → Y Axis → Labels → **Y Tick Format / Y2 Tick Format / Duration Unit**.
 
 </details>
 
@@ -407,7 +407,7 @@ The low threshold defaults to 20% and accepts a number, entity ID (`sensor.x`), 
 
 The icon and percentage text scale proportionally with the **Header & Battery Size** setting (`card_header_size`). This applies in both header and state row positions.
 
-> **Editor:** General Settings → **Display** tab → *Battery*
+> **Editor:** Chart Settings → **Overlay** tab → *Battery*
 
 </details>
 

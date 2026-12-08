@@ -198,7 +198,7 @@ date_picker_modes:
 
 The label adapts automatically: `step > 1` shows the date range (`Mar 11 – Apr 7`), `step = 1` keeps the existing single-period labels (`April 2026`, `Apr 1 – Apr 7`).
 
-> **Editor:** General Settings → **Calendar** tab → *Date Navigation* → *Window Step* (appears next to *Visible Modes* when the date picker is enabled)
+> **Editor:** Chart Settings → **Calendar** tab → *Date Navigation* → *Window Step* (appears next to *Visible Modes* when the date picker is enabled)
 
 ### Behavior
 
@@ -213,7 +213,7 @@ The label adapts automatically: `step > 1` shows the date range (`Mar 11 – Apr
 
 ### Editor
 
-General Settings → **Calendar** tab → *Date Navigation* → **Date Picker** toggle. Position and Group options appear on the same row. The **Group** field is always editable — even when the Date Picker toggle is off — so you can assign a group to cards that don't show their own picker. When enabled, a **Visible Modes** section appears below with D/W/M/Y checkboxes plus the rolling options (1H / 6H / 12H / 24H … 12M), and a **Default Mode** dropdown that also lists the rolling windows. The **Date Nav** and **Shortcuts** dropdowns control where the navigator and the mode buttons sit in the bar. *(v4.03)* The same tab also carries the **Sync Group** field (`sync_group`) and the **Reset Button** toggle (`date_picker_reset`).
+Chart Settings → **Calendar** tab → *Date Navigation* → **Date Picker** toggle. Position and Group options appear on the same row. The **Group** field is always editable — even when the Date Picker toggle is off — so you can assign a group to cards that don't show their own picker. When enabled, a **Visible Modes** section appears below with D/W/M/Y checkboxes plus the rolling options (1H / 6H / 12H / 24H … 12M), and a **Default Mode** dropdown that also lists the rolling windows. The **Date Nav** and **Shortcuts** dropdowns control where the navigator and the mode buttons sit in the bar. *(v4.03)* The same tab also carries the **Sync Group** field (`sync_group`) and the **Reset Button** toggle (`date_picker_reset`).
 
 ### Notes
 
@@ -283,7 +283,7 @@ The rules below apply unchanged: the area comes from the entity or, failing that
 
 ### Editor
 
-General Settings → **Chart** tab → *Visual Options* → the **Area names** and **Area names only** *(v4.07)* toggles (next to the legend options). Switching one on turns the other off.
+Chart Settings → **Chart** tab → *Visual Options* → the **Area names** and **Area names only** *(v4.07)* toggles (next to the legend options). Switching one on turns the other off.
 
 </details>
 
@@ -331,7 +331,7 @@ Details:
 
 ### Editor
 
-General Settings → **Chart** tab → *Visual Options* → the **Attribute names** and **Attribute names only** toggles, next to *Area names* and *Area names only*.
+Chart Settings → **Chart** tab → *Visual Options* → the **Attribute names** and **Attribute names only** toggles, next to *Area names* and *Area names only*.
 
 </details>
 
@@ -392,7 +392,7 @@ Each dashboard then keeps its own independent date picker. Leave `energy_collect
 
 ### Editor
 
-General Settings → **Calendar** tab → *Date Navigation* → **Energy Date Sync** toggle, with the **Key** input inline next to it for `energy_collection_key`.
+Chart Settings → **Calendar** tab → *Date Navigation* → **Energy Date Sync** toggle, with the **Key** input inline next to it for `energy_collection_key`.
 
 ### Notes
 
@@ -444,7 +444,7 @@ This is especially useful for:
 - **Energy dashboard** — combine with `energy_date_sync` to see the full billing period
 - **Solar forecast rows** ([`solar_forecast: true`](Entity-Settings#option-solar_forecast)) — a synced or date-picker window without it ends at *now* and is then stretched to the last forecast hour; with it the card stays on the selected period and the forecast is clipped to it
 
-> **Editor:** General Settings → **Calendar** tab → *Time Window* → *Show Full Period* checkbox
+> **Editor:** Chart Settings → **Calendar** tab → *Time Window* → *Show Full Period* checkbox
 
 ![full Example](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/full1.png)
 
@@ -544,7 +544,7 @@ When `graph_start` is set, `hours_to_show` is ignored — the calendar period di
 | `month` | Start from the 1st of the month |
 | `year` | Start from January 1st, or from the day set with [`year_start_month`](General-Settings#option-year_start_month) and [`year_start_day`](General-Settings#option-year_start_day) |
 
-> **Editor:** General Settings → **Calendar** tab → *Time Window* → *Graph Start*
+> **Editor:** Chart Settings → **Calendar** tab → *Time Window* → *Graph Start*
 
 ### Year starting in another month *(v4.05)*
 
@@ -607,7 +607,7 @@ x_axis_interval: 1M    # Monthly (1st of month)
 
 Available presets in the editor: Auto, 1H–12H, 1D, 2D, 7D, 1W, 2W, 1M, 3M.
 
-> **Editor:** General Settings → X-Axis → *X Axis Interval*
+> **Editor:** Chart Settings → X Axis → *X Axis Interval*
 
 ### Grid Customization
 

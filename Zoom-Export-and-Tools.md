@@ -5,6 +5,7 @@
 - [🔍 Brush Zoom](#-brush-zoom)
 - [📍 Crosshair Pins](#-crosshair-pins)
 - [🔽 Drill Down](#-drill-down)
+- [🖥️ Fullscreen](#-fullscreen)
 - [📥 PNG / CSV Export](#-png--csv-export)
 - [📌 Annotations](#-annotations)
 - [🙈 Auto Hide Entities](#-auto-hide-entities)
@@ -36,7 +37,7 @@ Click and drag on any Timeline mode graph to zoom into a specific time range. No
 
 ### Zoom Buttons *(new in v4.04)*
 
-`show_zoom_buttons: true` puts three small buttons in the top-right corner of the plot — **reset**, **zoom out**, **zoom in**, in that order — shifted left to sit beside the download icon when `show_export` is on.
+`show_zoom_buttons: true` puts three small buttons in the top-right corner of the plot — **reset**, **zoom out**, **zoom in**, in that order — beside the download icon and the fullscreen button when those are on.
 
 ```yaml
 type: custom:statistics-graph-chart-card
@@ -186,6 +187,34 @@ With [Zoom Sync](Multi-Card-Sync#-zoom-sync) on, each drill step broadcasts its 
 </details>
 
 <details>
+<summary><strong>🖥️ Fullscreen</strong></summary>
+<a id="-fullscreen"></a>
+
+`fullscreen_button: true` *(v2026.12.1)* adds a small button to the top-right corner of the card, beside the download icon if there is one. It shows the card in the full browser window, on phones and tablets too; the same button or the Esc key closes it.
+
+```yaml
+type: custom:statistics-graph-chart-card
+card_header: Consumption
+fullscreen_button: true
+entities:
+  - entity: sensor.washing_machine_power
+  - entity: sensor.dishwasher_power
+```
+
+- **It is the same card** — date picker, zoom, legend, tooltip and export menu work as usual, and what you zoom or hide in the full window stays when you close it
+- **The chart gets the room** — it fills the window whatever its `height` in the dashboard, the state rows stand side by side, and long lists scroll on their own
+- **A larger picture** — with `show_export: true`, the PNG you download from there is as large as the window
+- A tap that opens a Home Assistant dialog or page (More Info, a `tap_action`) closes the full window first
+- Works in every chart mode, hidden in sparkline mode
+- `fullscreen_button` accepts `{{ }}` templates — see [Template Toggles](Templates#-template-toggles-boolean-templates)
+
+### Editor
+
+Chart Settings → Chart → Visual Options → **Fullscreen Button**.
+
+</details>
+
+<details>
 <summary><strong>📥 PNG / CSV Export</strong></summary>
 <a id="-png--csv-export"></a>
 
@@ -210,9 +239,17 @@ entities:
 ### CSV
 
 - **Wide format** — the first column is `time` (ISO 8601, UTC), followed by one column per **visible** series; series hidden via the legend are excluded
-- **UTF-8 with BOM** and **CRLF** row endings, so the file opens correctly in Excel without an import wizard
+- **UTF-8 with BOM** and **CRLF** row endings, with commas between the columns and a point in the numbers. In countries that write 21,5 with a comma, Excel expects a different file: set the two options below
 - [Period Comparison](Time-History-and-Comparison#-period-comparison) ghosts export as their own suffixed columns, with timestamps shifted into the current window so they align with the main series
 - Candlestick series export the bucket value only — no separate OHLC columns
+
+**If Excel puts everything into one column** *(v2026.12.1)*, choose the separator and the decimal sign it expects, and the file opens with a double-click:
+
+```yaml
+show_export: true
+csv_delimiter: ";"    # between the columns: "," (default), ";" or "tab"
+csv_decimal: ","      # in the numbers: "." (default) or ","
+```
 
 ### Behavior
 
@@ -223,7 +260,7 @@ entities:
 
 ### Editor
 
-General Settings → Chart → Visual Options → **Show Export Button**.
+Chart Settings → Chart → Visual Options → **Show Export Button**. Once it is on, **CSV Separator** and **CSV Number Format** appear below the switches.
 
 </details>
 
@@ -231,7 +268,7 @@ General Settings → Chart → Visual Options → **Show Export Button**.
 <summary><strong>📌 Annotations</strong></summary>
 <a id="-annotations"></a>
 
-Add reference lines, event markers, and highlight bands to the graph (Timeline mode only). Configure via the editor (General Settings → Overlays → Annotations) or YAML.
+Add reference lines, event markers, and highlight bands to the graph (Timeline mode only). Configure via the editor (Chart Settings → Overlay → Annotations) or YAML.
 
 ![Anno Example](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/anno.png)
 ![Anno Example](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/anno2.png)
@@ -440,6 +477,6 @@ Click legend items to reveal series. Reveals stick for the session, and entities
 
 ### Editor
 
-General Settings → Chart → Visual Options → **Auto Hide Entities**.
+Chart Settings → Chart → Visual Options → **Auto Hide Entities**.
 
 </details>
