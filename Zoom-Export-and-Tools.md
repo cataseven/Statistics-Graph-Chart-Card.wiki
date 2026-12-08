@@ -89,7 +89,7 @@ No new YAML options — pinch zoom and zoom history are part of the standard bru
 - **Hover** — the tooltip follows the pointer; leaving the graph hides it.
 - **Click** with `crosshair: true` — pins the crosshair at that time and the tooltip stays (see [Crosshair Pins](#-crosshair-pins)). With `crosshair_pins: 2` a second click places pin **B**. Once all pins are placed, a click on empty graph area clears them.
 - **Press on a pin line** (within about 12 px) **and drag** — moves the pin; no brush zoom starts.
-- **Press and drag on empty area** — brush zoom (a drag shorter than 15 px does nothing).
+- **Press and drag on empty area** — brush zoom (a drag shorter than 15 px does nothing). The mouse may leave the graph while you drag: the selection stops at the edge, and the zoom happens when you release the button *(v2026.12.2)*.
 - **Double-click** — steps back one zoom level, or drills up when not zoomed. It also undoes whatever its first click did to the pins.
 - **Right and middle click** — ignored.
 - `drill_down: true` — a single click drills down. With `crosshair` on, the click places a pin instead, so combine drill-down with `crosshair: false`.
