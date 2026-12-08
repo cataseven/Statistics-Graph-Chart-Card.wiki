@@ -33,7 +33,7 @@ Entity settings are included: entity cards with a match open up showing just the
 
 | Tab | Contents |
 |-----|----------|
-| [**Chart**](General-Settings#chart) | Graph data (hours to show, points/hour, group by, update interval, visible window, scroll mode) and the visual options (grid, animate, stacked, sparkline, auto scale + custom scale rules, compact legend, auto hide, export button, bar spacing with **Corner Radius** *(v4.03)* below it…) |
+| [**Chart**](General-Settings#chart) | Graph data (hours to show, points/hour, group by, update interval, visible window, scroll mode) and the visual options (grid, animate, stacked, sparkline, auto scale + custom scale rules, compact legend, auto hide with a threshold *(v2026.12.1)*, export button, bar spacing with **Corner Radius** *(v4.03)* below it…) |
 | [**X Axis**](General-Settings#x-axis) | Labels (date format, font size, opacity, X axis interval), visibility and grid style |
 | [**Y Axis**](General-Settings#y-axis) | Labels (custom axis text, ticks, decimals, font), visibility (Y and Y2, logarithmic), grid style and bounds (min range, lower/upper bounds) |
 | [**Overlay**](General-Settings#overlay) | On-card overlays: interval picker, attribute list, tooltip / zoom / scroll sync, **Zoom Buttons** *(v4.04)*, battery icon, tooltip settings (including **Crosshair Pins** *(v4.03)*) and annotations |
@@ -71,7 +71,7 @@ Each entity panel has six tabs in a 3×2 grid:
 |-----|----------|
 | [**General**](Entity-Settings#general) | Enabled toggle and Enabled Follows field *(v4.05)*, entity picker, statistic ID, custom name, custom unit, tooltip name and tap action |
 | [**Basic**](Entity-Settings#basic) | Data settings: Y axis, aggregation (plus Damp midnight reset artifacts / Ignore transient zeros), attribute, decimals, points/hour, number format — and the Legend block: Show in Legend with Min / Avg / Max / Last / Sum / Live / Unit |
-| [**Graph**](Entity-Settings#graph) | Graph type (line / step / bar / candlestick / state strip *(v4.03)*), hide on load, hide on tooltip *(v2026.12.1)*, show in compact legend *(v4.07)*, stacked override (Inherit / On / Off) *(v4.07)*, graph group — chart pages *(v4.08)*, extrema, average line, moving averages, range band, period comparison, break on gaps, line / fill / data points, Y axis range |
+| [**Graph**](Entity-Settings#graph) | Graph type (line / step / bar / candlestick / state strip *(v4.03)*), hide on load with a threshold *(v2026.12.1)*, hide on tooltip *(v2026.12.1)*, show in compact legend *(v4.07)*, stacked override (Inherit / On / Off) *(v4.07)*, graph group — chart pages *(v4.08)*, extrema, average line, moving averages, range band, period comparison, break on gaps, line / fill / data points, Y axis range |
 | [**State Row**](Entity-Settings#state-row) | State visibility and layout, primary state, trend icon, timestamp and name/state positioning |
 | [**Colors**](Entity-Settings#colors) | Base colors (line/fill, point, icon, state), rise/fall colors and color thresholds with direction, transition and relative (%) values |
 | [**Advanced**](Entity-Settings#advanced) | Advanced calculations (time offset, value transform, value factor, cost view, forecast horizon), state map (+ *Share State* in State Timeline mode *(v4.08)*), solar forecast (Energy dashboard) and attribute data source |

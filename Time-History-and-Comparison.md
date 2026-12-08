@@ -810,6 +810,7 @@ entities:
 | `layout` | `overlay` | *(new in v4.02)* How the comparison is drawn. `overlay` places the ghost on top of the current window; `sequential` extends the X-axis backward by one window and draws the previous period at its **real position**, before the live data — see [Sequential layout](#sequential-layout-new-in-v402). Sequential applies to `period: previous_period` on line/bar Timeline charts; other periods and chart modes keep the overlay drawing. |
 | `periods_back` | `1` | *(new in v3.26)* How many periods back this comparison reaches — an integer ≥ 1, max `520`. `1` = the previous period, `2` = two periods ago, and so on; the value multiplies the shift of `period` (e.g. `period: last_week` + `periods_back: 2` = two weeks ago). Most useful in the [list form](#multiple-comparisons-list-form-new-in-v326) below. |
 | `hide_on_load` | `false` | *(new in v3.26)* This comparison starts hidden when the card loads — click its legend entry to reveal it (the reveal sticks; it is not re-hidden). Note that clicking the **main** series in the legend still toggles the whole comparison group together. Also available as a *Hide on Load* toggle on each editor row. |
+| `auto_hide_threshold` | `null` | *(v2026.12.1)* With `hide_on_load: true`: hide this comparison only while all its values match this expression, e.g. `"<10"` — see [Auto Hide Entities](Zoom-Export-and-Tools#-auto-hide-entities). |
 | `color` | `null` | Ghost color. Empty = a faded version of the main entity color. The editor offers the standard color picker for this field, with `{{ }}` template support. |
 | `opacity` | `0.45` | Ghost opacity, `0.05`–`1`. |
 | `line_style` | `dashed` | Ghost line pattern: `dashed`, `solid`, or `dotted`. |
@@ -867,7 +868,7 @@ entities:
 - **Follows the date picker.** With the picker on Week, the entries above show the last three weeks; switch to Year and the same config shows the last three years — calendar-aligned in Month/Year modes, leap years handled.
 - **Each ghost is distinct.** Later entries fade progressively by default (opacity `0.45` → `0.30` → `0.20` …), and legend entries beyond the first read *"Name (previous period ×2)"*, *"… ×3"*, and so on; an entry with its own [`label`](#your-own-label-v409) reads just that label.
 - **Per-ghost tooltip.** Every ghost row is headed by its own date sub-header, and with multiple comparisons each ghost row carries its **own Δ%** against the current value. With a single comparison the tooltip looks exactly as in v3.25 — one date sub-header and the Δ% next to the main value.
-- Every entry still takes the full style set (`period`, `label`, `color`, `opacity`, `line_style`, `line_width`, `show_fill`, `show_average`, `show_points`, `show_in_legend`, `show_in_compact_legend`, `hide_on_tooltip`, `show_delta`, `hide_on_load`), and hiding the main series from the legend hides all of its ghosts.
+- Every entry still takes the full style set (`period`, `label`, `color`, `opacity`, `line_style`, `line_width`, `show_fill`, `show_average`, `show_points`, `show_in_legend`, `show_in_compact_legend`, `hide_on_tooltip`, `show_delta`, `hide_on_load`, `auto_hide_threshold`), and hiding the main series from the legend hides all of its ghosts.
 - Existing single string/object `compare` configs are untouched — the list form is purely additive.
 
 ### Sequential layout *(new in v4.02)*

@@ -477,8 +477,39 @@ show_legend: true
 
 Click legend items to reveal series. Reveals stick for the session, and entities added later also start hidden.
 
+### Only the quiet ones: `auto_hide_threshold` *(v2026.12.1)*
+
+Add a threshold, and the card hides an entity only while **all** its values in the period shown match it. The others are drawn as usual:
+
+```yaml
+auto_hide_entities: true
+auto_hide_threshold: "<10"
+show_legend: true
+entities:
+  - entity: sensor.washer_power
+  - entity: sensor.dryer_power
+  - entity: sensor.router_power
+    auto_hide_threshold: "<2"    # this entity has its own
+```
+
+| Expression | Hides an entity whose values are all |
+|---|---|
+| `"<10"` | below 10 |
+| `">10"` | above 10 |
+| `"=0"` | exactly 0 |
+| `"<>0"` | anything but 0 |
+| `"-5< >5"` | from -5 to 5 |
+| `"<5 >10"` | below 5 or above 10 |
+
+`<=` and `>=` work too. Put the expression in quotes.
+
+- **It follows what you look at.** The card checks again when the date, the zoom or the values change. Zoomed in, only the zoomed part counts. An entity without any value there is hidden too.
+- **A click wins.** An entity you show or hide in the legend stays that way until you click it again or reload the page.
+- **An entity's own threshold replaces the card's.** To hide single entities without `auto_hide_entities`, set `auto_hide: true` and `auto_hide_threshold` on the entity; on a [comparison](Time-History-and-Comparison#-period-comparison) set `hide_on_load: true` and `auto_hide_threshold`.
+- **Charts with one number per entity** (pie, ranking, gauge and so on) compare that number. An entity with `invert: true` is compared without its sign. State strips and the state timeline have no threshold.
+
 ### Editor
 
-Chart Settings → Chart → Visual Options → **Auto Hide Entities**.
+Chart Settings → Chart → Visual Options → **Auto Hide Entities**. Once it is on, **Threshold** *(v2026.12.1)* opens beside it. A single entity has the same two in its Graph tab: **Hide on Load** and **Threshold**. An expression the card does not understand gets a red frame and hides nothing.
 
 </details>

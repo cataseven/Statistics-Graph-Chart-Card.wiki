@@ -15,8 +15,10 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`annotations`](General-Settings#option-annotations) | General Settings | [Overlay](General-Settings#overlay) | list | `[]` |
 | [`attribute`](Entity-Settings#option-attribute) | Entity | [Basic](Entity-Settings#basic) | string | `null` |
 | [`attribute_list_position`](General-Settings#option-attribute_list_position) | General Settings | [Overlay](General-Settings#overlay) | string | `"left"` |
-| [`auto_hide`](Entity-Settings#option-auto_hide) | Entity | [General](Entity-Settings#general) | boolean | `false` |
+| [`auto_hide`](Entity-Settings#option-auto_hide) | Entity | [Graph](Entity-Settings#graph) | boolean | `false` |
 | [`auto_hide_entities`](General-Settings#option-auto_hide_entities) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
+| [`auto_hide_threshold`](Entity-Settings#option-auto_hide_threshold) *(v2026.12.1)* | Entity | [Graph](Entity-Settings#graph) | string | `null` |
+| [`auto_hide_threshold`](General-Settings#option-auto_hide_threshold) *(v2026.12.1)* | General Settings | [Chart](General-Settings#chart) | string | `null` |
 | [`auto_scale_points`](General-Settings#option-auto_scale_points) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`auto_scale_rules`](General-Settings#option-auto_scale_rules) | General Settings | [Chart](General-Settings#chart) | list | `null` |
 | [`axis_style`](General-Settings#option-axis_style) *(v4.03, widened in v4.04)* | General Settings | [X Axis](General-Settings#x-axis) | string | `"subtle"` |
