@@ -29,7 +29,7 @@ The `chart_mode` option at the card level controls the overall visualization. Ea
 
 ### Timeline *(default)*
 
-Classic time-series chart. Entities can individually be `line`, `step`, `bar`, or `candlestick` — or, since **v4.03**, `state_strip`, a band of states drawn under the X axis (see [State Strips](#state-strips-new-in-v403)). Interval bars and candles align to clean clock boundaries and sit centered on the X-axis ticks. All Timeline-specific options (axes, grid, stacked, scroll, annotations, offset, zoom) are available.
+Classic time-series chart. Entities can individually be `line`, `step`, `bar`, or `candlestick` — or, since **v4.03**, `state_strip`, a band of states drawn under the X axis (see [State Strips](#state-strips-new-in-v403)). Interval bars and candles align to clean clock boundaries and sit centered on the X-axis ticks; a `step` next to bars covers the bar of its own period from edge to edge. All Timeline-specific options (axes, grid, stacked, scroll, annotations, offset, zoom) are available.
 
 ![image2](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/bar.png)
 
