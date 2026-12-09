@@ -558,7 +558,7 @@ entities:
 
 - Any number of strips — each one gets its own row under the axis, in configuration order.
 - Binary and select-style entities are colored automatically. To choose your own, give the entity a `state_map` with a `color:` per state — the same option the [State Timeline](Chart-Modes#state-timeline) chart mode uses.
-- Hovering the chart adds the strip's state to the tooltip next to the numeric values (*AC on*), and the strip's current state also appears in the state row. Strips never take part in the Y axis, the totals, stacking or auto-scaling — they carry states, not numbers.
+- Hovering the chart adds the strip's state to the tooltip next to the numeric values (*AC on*); pointing at the strip itself also tells when that state began and ended and how long it lasted *(v2026.12.2)*. The strip's current state also appears in the state row. Strips never take part in the Y axis, the totals, stacking or auto-scaling — they carry states, not numbers.
 - Strips are drawn inside the card's existing height, so the curve area shrinks a little for each row. Raise `height` (or lower `state_strip_height`) to taste.
 - A strip stops at *now*: the last known state is never drawn into the future, even with `show_full_period: true`.
 - Strips always read raw recorder history and are never bucketed; on `group_by: month` / `year` views they are not drawn. Timeline mode only. Full guide: [State Strips](Chart-Modes#state-strips-new-in-v403).
