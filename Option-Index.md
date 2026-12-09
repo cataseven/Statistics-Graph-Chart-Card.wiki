@@ -17,6 +17,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`attribute_list_position`](General-Settings#option-attribute_list_position) | General Settings | [Overlay](General-Settings#overlay) | string | `"left"` |
 | [`auto_hide`](Entity-Settings#option-auto_hide) | Entity | [Graph](Entity-Settings#graph) | boolean | `false` |
 | [`auto_hide_entities`](General-Settings#option-auto_hide_entities) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
+| [`auto_hide_from_legend`](General-Settings#option-auto_hide_from_legend) *(v2026.12.2)* | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`auto_hide_threshold`](Entity-Settings#option-auto_hide_threshold) *(v2026.12.1)* | Entity | [Graph](Entity-Settings#graph) | string | `null` |
 | [`auto_hide_threshold`](General-Settings#option-auto_hide_threshold) *(v2026.12.1)* | General Settings | [Chart](General-Settings#chart) | string | `null` |
 | [`auto_scale_points`](General-Settings#option-auto_scale_points) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |

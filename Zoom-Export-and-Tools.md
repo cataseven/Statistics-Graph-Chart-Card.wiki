@@ -508,8 +508,24 @@ entities:
 - **An entity's own threshold replaces the card's.** To hide single entities without `auto_hide_entities`, set `auto_hide: true` and `auto_hide_threshold` on the entity; on a [comparison](Time-History-and-Comparison#-period-comparison) set `hide_on_load: true` and `auto_hide_threshold`.
 - **Charts with one number per entity** (pie, ranking, gauge and so on) compare that number. An entity with `invert: true` is compared without its sign. State strips and the state timeline have no threshold.
 
+### Out of the legend too: `auto_hide_from_legend` *(v2026.12.2)*
+
+A hidden entity stays in the legend, dimmed, so that a click can show it. When most entities are quiet, that makes a long legend. With `auto_hide_from_legend: true` an entity leaves the legend while it is hidden and all its values in the period shown match its threshold, in the compact legend and in the legend with numbers:
+
+```yaml
+auto_hide_entities: true
+auto_hide_threshold: "<10"
+auto_hide_from_legend: true
+show_legend: true
+```
+
+- **It comes back by itself** as soon as one of its values no longer matches: after another date, a zoom or a new value.
+- **A click still works.** An entity you hide with a click stays in the legend while it has values to show, so another click brings it back.
+- **Entities without a threshold stay**, also those that start hidden.
+- A quiet entity can then be shown only from its state row.
+
 ### Editor
 
-Chart Settings → Chart → Visual Options → **Auto Hide Entities**. Once it is on, **Threshold** *(v2026.12.1)* opens beside it. A single entity has the same two in its Graph tab: **Hide on Load** and **Threshold**. An expression the card does not understand gets a red frame and hides nothing.
+Chart Settings → Chart → Visual Options → **Auto Hide Entities**. Once it is on, **Threshold** *(v2026.12.1)* opens beside it and **Remove from Legend** *(v2026.12.2)* below it; that switch also appears when an entity or a comparison has Hide on Load. A single entity has the same two in its Graph tab: **Hide on Load** and **Threshold**. An expression the card does not understand gets a red frame and hides nothing.
 
 </details>
