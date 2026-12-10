@@ -422,6 +422,7 @@ The end of the period is determined by `graph_start`:
 | `week` | End of week (next Monday 00:00) |
 | `month` | End of month (1st of next month) |
 | `year` | End of year (Jan 1st next year) |
+| any value + [`graph_span`](General-Settings#option-graph_span) | End of the span *(v2027.01.1)* |
 
 ### What ends at *now* *(v4.03)*
 
@@ -544,6 +545,8 @@ When `graph_start` is set, `hours_to_show` is ignored — the calendar period di
 | `month` | Start from the 1st of the month |
 | `year` | Start from January 1st, or from the day set with [`year_start_month`](General-Settings#option-year_start_month) and [`year_start_day`](General-Settings#option-year_start_day) |
 
+[`graph_span`](General-Settings#option-graph_span) sets how long the window runs from that start, for example today and tomorrow *(v2027.01.1)*: see [Graph Span](#graph-span-today-and-tomorrow-in-one-chart-v2027011).
+
 > **Editor:** Chart Settings → **Calendar** tab → *Time Window* → *Graph Start*
 
 ### Year starting in another month *(v4.05)*
@@ -593,6 +596,29 @@ entities:
     decimals: 2
     unit: c/kWh
 ```
+
+### Graph Span: today and tomorrow in one chart *(v2027.01.1)*
+
+[`graph_start`](General-Settings#option-graph_start) snaps the start of the window to a calendar boundary, and [`graph_span`](General-Settings#option-graph_span) sets how long the window runs from there. Today and tomorrow, from 00:00 to 24:00, in one chart:
+
+```yaml
+type: custom:statistics-graph-chart-card
+graph_start: day          # today 00:00
+graph_span: 2d            # today and tomorrow
+show_full_period: true    # the whole 48 h stay on the axis, also before tomorrow's prices are out
+entities:
+  - entity: sensor.epex_spot_data_total_price
+    data_attribute: data
+    graph_type: bar
+```
+
+- **Lengths:** `48h`, `2d`, `1w`, `1mo` or `1y`; `90min`, `2M` (months) and `2 days` work too. Days, weeks and months follow the calendar in the card's time zone: `2d` from today ends at 00:00 the day after tomorrow, also when the clocks change (that chart is then 47 or 49 hours long), while `48h` is always exactly 48 hours. One month from 31 January ends on 28 February. At most 10 years.
+- **With `show_full_period: true`** the X axis always covers the whole span, with empty space for what has not happened or been published yet.
+- **Without it** the axis ends at now and runs on as far as `data_attribute` or `solar_forecast` values reach, for example tomorrow's prices as soon as they are in the sensor, up to the end of the span; a forecast of several days stops there. With `graph_start: tomorrow` the whole span lies ahead, so the axis always covers it. A row with a positive `forecast_horizon` still extends the axis by its hours, as it does with `graph_start`.
+- **Other starts:** `graph_start: tomorrow` with `graph_span: 2d` shows tomorrow and the day after, `week` with `2w` this week and the next, `month` with `3mo` this month and the next two. The span runs forward from the start; for the last full days of history use `show_full_period: true` with `hours_to_show: 48` instead.
+- **In spans:** [`extended_window_multiplier`](General-Settings#option-extended_window_multiplier) scrolls back in whole spans, and `compare: previous_period` shows the span before.
+- **Pickers come first:** while the date picker, [`energy_date_sync`](General-Settings#option-energy_date_sync) or the interval picker sets the window, `graph_span` is ignored, like `graph_start`. `hours_to_show` stays ignored whenever `graph_start` is set. Without `graph_start`, `graph_span` does nothing (the browser console says so).
+- **Editor:** Chart Settings → **Calendar** → *Time Window* → *Graph Span*, shown once *Graph Start* is set. A value the card cannot read gets a red border.
 
 ### X-Axis Interval
 
@@ -766,7 +792,7 @@ entities:
 
 | Value | Ghost shows |
 |---|---|
-| `previous_period` | The window immediately before the visible one (a 24h view compares against the 24h before it) |
+| `previous_period` | The window immediately before the visible one (a 24h view compares against the 24h before it; with [`graph_span`](General-Settings#option-graph_span) the span before *(v2027.01.1)*) |
 | `yesterday` | Same window, one day earlier — same wall-clock time, so a daylight-saving change does not slide the ghost |
 | `last_week` | Same window, one week earlier — same wall-clock time |
 | `last_month` | Same window, one month earlier |

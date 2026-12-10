@@ -37,7 +37,7 @@ Entity settings are included: entity cards with a match open up showing just the
 | [**X Axis**](General-Settings#x-axis) | Labels (date format, font size, opacity, X axis interval), visibility and grid style |
 | [**Y Axis**](General-Settings#y-axis) | Labels (custom axis text, ticks, decimals, font), visibility (Y and Y2, logarithmic), grid style and bounds (min range, lower/upper bounds) |
 | [**Overlay**](General-Settings#overlay) | On-card overlays: interval picker, attribute list, tooltip / zoom / scroll sync, **Zoom Buttons** *(v4.04)*, battery icon, tooltip settings (including **Crosshair Pins** *(v4.03)*) and annotations |
-| [**Calendar**](General-Settings#calendar) | Date navigation (the built-in date picker: modes, position, group, presets), a **Picker Sync** section *(v4.03)* with Sync Group and Reset Button, the time window (graph start, show full period) and Energy Date Picker Sync with its Key input (`energy_collection_key`, v4.02) |
+| [**Calendar**](General-Settings#calendar) | Date navigation (the built-in date picker: modes, position, group, presets), a **Picker Sync** section *(v4.03)* with Sync Group and Reset Button, the time window (graph start, show full period, graph span *(v2027.01.1)*) and Energy Date Picker Sync with its Key input (`energy_collection_key`, v4.02) |
 
 Where the fields added in v4.03 sit:
 
