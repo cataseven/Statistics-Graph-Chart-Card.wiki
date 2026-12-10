@@ -33,7 +33,7 @@ Entity settings are included: entity cards with a match open up showing just the
 
 | Tab | Contents |
 |-----|----------|
-| [**Chart**](General-Settings#chart) | Graph data (hours to show, points/hour, group by, update interval, visible window, scroll mode) and the visual options (grid, animate, stacked, sparkline, auto scale + custom scale rules, compact legend, legend click mode *(v2026.12.1)*, auto hide with a threshold *(v2026.12.1)*, export button, bar spacing with **Corner Radius** *(v4.03)* below it…) |
+| [**Chart**](General-Settings#chart) | Graph data (hours to show, points/hour, group by, update interval, visible window, scroll mode) and the visual options (grid, animate, stacked, sparkline, auto scale + custom scale rules, compact legend, legend click mode *(v2026.12.1)*, auto hide with a threshold *(v2026.12.1)* and Remove from Legend *(v2026.12.2)*, export button, bar spacing with **Corner Radius** *(v4.03)* below it…) |
 | [**X Axis**](General-Settings#x-axis) | Labels (date format, font size, opacity, X axis interval), visibility and grid style |
 | [**Y Axis**](General-Settings#y-axis) | Labels (custom axis text, ticks, decimals, font), visibility (Y and Y2, logarithmic), grid style and bounds (min range, lower/upper bounds) |
 | [**Overlay**](General-Settings#overlay) | On-card overlays: interval picker, attribute list, tooltip / zoom / scroll sync, **Zoom Buttons** *(v4.04)*, battery icon, tooltip settings (including **Crosshair Pins** *(v4.03)*) and annotations |

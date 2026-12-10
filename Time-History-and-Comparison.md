@@ -406,7 +406,7 @@ Chart Settings → **Calendar** tab → *Date Navigation* → **Energy Date Sync
 <summary><strong>📅 Show Full Period</strong></summary>
 <a id="-show-full-period"></a>
 
-Extends the X-axis to cover a complete calendar period, leaving empty space after the current time. A dashed vertical "now" line marks where live data ends. On a card that mixes bars and a line grouped by `hour`, `date` or `week`, the now line walks through the running bar and the line's point for that period is drawn on the bar's centre, like every completed period; with multi-hour grouping (`2h` … `24h`) the line's points sit on their bars the same way, while the now line keeps showing the exact time (beside bars from an attribute array or the solar forecast it walks through the running bar) *(v4.09)*.
+Extends the X-axis to cover a complete calendar period, leaving empty space after the current time. A dashed vertical "now" line marks where live data ends. On a card that mixes bars and a line grouped by `hour`, `date` or `week`, the now line walks through the running bar and the line's point for that period is drawn on the bar's centre, like every completed period; with multi-hour grouping (`2h` … `24h`) the line's points sit on their bars the same way, while the now line keeps showing the exact time (beside bars from an attribute array or the solar forecast it walks through the running bar) *(v4.09)*. Beside a step that covers its bars and goes on past now, such as a price list, the now line walks through the running bar too, also with the default grouping *(v2026.12.2)*.
 
 ```yaml
 graph_start_hour: 0
