@@ -618,7 +618,7 @@ entities:
 - **Other starts:** `graph_start: tomorrow` with `graph_span: 2d` shows tomorrow and the day after, `week` with `2w` this week and the next, `month` with `3mo` this month and the next two. The span runs forward from the start; for the last full days of history use `show_full_period: true` with `hours_to_show: 48` instead.
 - **In spans:** [`extended_window_multiplier`](General-Settings#option-extended_window_multiplier) scrolls back in whole spans, and `compare: previous_period` shows the span before.
 - **Pickers come first:** while the date picker, [`energy_date_sync`](General-Settings#option-energy_date_sync) or the interval picker sets the window, `graph_span` is ignored, like `graph_start`. `hours_to_show` stays ignored whenever `graph_start` is set. Without `graph_start`, `graph_span` does nothing (the browser console says so).
-- **Editor:** Chart Settings → **Calendar** → *Time Window* → *Graph Span*, shown once *Graph Start* is set. A value the card cannot read gets a red border.
+- **Editor:** Chart Settings → **Calendar** → *Time Window* → *Graph Span*, shown once *Graph Start* is set. A value the card cannot read gets a red border. While the date picker, a sync group or Energy Date Sync sets the window, the field is greyed out and keeps its value.
 
 ### X-Axis Interval
 
