@@ -679,6 +679,8 @@ Day view — hourly forecast next to the real production:
 type: custom:statistics-graph-chart-card
 graph_start: day
 show_full_period: true
+group_by: hour            # one bar per hour
+period_bars: true         # each bar between its two hour labels
 show_legend: true
 entities:
   - entity: sensor.pv_energy_today
@@ -690,6 +692,8 @@ entities:
     graph_type: line
     line_style: dashed
 ```
+
+`group_by: hour` gives one production bar per hour, and [`period_bars: true`](General-Settings#option-period_bars) *(v2027.01.1)* draws each bar between its two hour labels, as on the Energy dashboard: the forecast point sits in the middle of its bar and the tooltip names the hour (*Oct 5, 12:00 – 13:00*). Forecast rows between the full hours, such as Forecast.Solar's at sunrise and sunset, are added to their hour, as on the Energy dashboard.
 
 Week view — one bar per day, one source only:
 

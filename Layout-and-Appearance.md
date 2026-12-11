@@ -9,6 +9,7 @@
 - [📊 Stacked Mode](#-stacked-mode)
 - [📑 Chart Pages](#-chart-pages)
 - [🔄 Invert Bars (Butterfly Charts)](#-invert-bars-butterfly-charts)
+- [📊 Period Bars](#-period-bars)
 - [🏷️ Data Labels](#-data-labels)
 - [✨ Sparkline Mode](#-sparkline-mode)
 - [🔋 Battery Icon](#-battery-icon)
@@ -154,7 +155,7 @@ entities:
     color: "#3498db"
 ```
 
-**Bar corners** *(v4.03)*: in a stacked chart only the outer end of each stack is rounded (its top, or its bottom for a negative stack) — the segments below stay square, so the stack reads as one bar; a stack with a single bar series keeps all four corners. Card-level `bar_corner_radius` (default `null` = automatic: up to 5 px, and never more than half the bar's width or height) sets the radius in pixels yourself; `0` gives square corners. Timeline mode only — in the editor it sits in the Chart tab, below Bar Spacing.
+**Bar corners** *(v4.03)*: in a stacked chart only the outer end of each stack is rounded (its top, or its bottom for a negative stack) — the segments below stay square, so the stack reads as one bar; a stack with a single bar series keeps all four corners. Card-level `bar_corner_radius` (default `null` = automatic: up to 5 px, and never more than half the bar's width or height) sets the radius in pixels yourself; `0` gives square corners. Timeline mode only — in the editor it sits in the X Axis tab, below Bar Spacing.
 
 <a id="mixing-stacked-and-unstacked-entities-v407"></a>
 
@@ -313,6 +314,38 @@ When used with **line or area charts** (not just bars), the fill correctly stops
 `invert` flips the sign of the value in the shared data pipeline, so it is **not** timeline-only: in **Waterfall** it turns the entity into a subtraction step (see [Waterfall](Chart-Modes#-chart-modes)), and it applies in every other chart mode too.
 
 > **Editor:** Per-entity → **Advanced** tab → *Invert (Mirror)* checkbox (next to *Fixed Value*)
+
+</details>
+
+<details>
+<summary><strong>📊 Period Bars</strong> <em>(v2027.01.1)</em></summary>
+<a id="-period-bars"></a>
+
+Home Assistant's Energy dashboard draws the 12:00 bar between the 12:00 and 13:00 labels, across the hour it stands for. By default this card centers an hourly, daily or weekly bar on the time its period starts, so the 12:00 bar sits on the 12:00 label. [`period_bars: true`](General-Settings#option-period_bars) draws every bar across its whole period instead, and the tooltip names that period. Only the drawing and the tooltip header change; the values stay the same.
+
+```yaml
+type: custom:statistics-graph-chart-card
+graph_start: day
+show_full_period: true
+group_by: hour
+period_bars: true              # default false = each bar centered on its start time
+entities:
+  - entity: sensor.grid_import
+    aggregate_func: change
+    graph_type: bar            # the 12:00 bar fills 12:00 – 13:00
+  - entity: sensor.outdoor_temperature
+    y_axis: secondary          # the line meets each bar in its middle
+```
+
+- **Groupings:** the card's `group_by` set to `hour`, `2h` … `24h`, `date` or `week`. With `3h` the 12:00 bar spans 12:00 – 15:00, a `date` bar runs from midnight to midnight, and a `week` bar from the first day of the week to the next, following Home Assistant's "First day of the week" setting. A period with a clock change keeps its real length, so that day's bar is 23 or 25 hours wide. [`bar_spacing`](General-Settings#option-bar_spacing) stays as a gap inside the period, several bar entities share the period side by side, and stacked bars fill it. On a `year` chart drawn to scale (one that also holds an attribute array, a solar forecast, a fixed value or a `state_map` row) each bar fills its year too; elsewhere year bars sit on equal-width slots that they already fill.
+- **Lines and steps:** lines, areas, dots, data labels, min/max markers, range bands and moving averages of the same grouping sit in the middle of their period, so a line meets its bar in the middle. A `step` next to the bars still covers its bar from edge to edge, so on an hourly chart it runs from one hour label to the next; when lines or areas are stacked together with a step, they stay at the start of the period, where the step begins. A series whose points do not fall on the starts of the periods, such as hourly attribute data on a `3h` card, stays at its own times, and so does attribute, forecast or statistics data that is coarser than its grouping, such as daily forecast values on an hourly card. A line, area or step with its own coarser `group_by`, such as a `date` line on an hourly card, is drawn as it is without the option.
+- **Labels:** the clock labels stay on the hour boundaries between the bars. On `date` and `week` charts the day and week labels sit under the middle of their bar, like the month labels, and their tick marks and grid lines move with them.
+- **Axis and now line:** the axis shows the running period of the card's `group_by` whole, so a rolling 24-hour chart grouped by hour runs on to the end of the current hour, and the now line stands at the exact current time, inside the running bar. A bar with its own coarser `group_by`, such as a `3h` bar on an hourly card, does not widen the axis: it stops at the edge of the chart.
+- **Tooltip:** hovering anywhere in a period, the gap between two bars included, shows that period, and the header names it: *Oct 5, 12:00 – 13:00* for an hour (*Oct 5, 23:00 – 00:00* for the last one of the day), *Oct 5* for a day, *Oct 5 – Oct 11* for a week, *2026* for a year; when periods of different lengths meet under the pointer, the header names the shortest. A [`datetime_format`](General-Settings#option-datetime_format) is printed for both ends, *05/10 12:00 – 05/10 13:00* (on day and week bars only its date part), and only once when both ends read the same; a pattern without a time, such as `DD/MM`, prints the date once on hourly and multi-hour bars (*05/10*), and one without a date, such as `HH:mm`, only the start on day and week bars (*00:00*). With [`tooltip_match_axis: true`](General-Settings#option-tooltip_match_axis) the header uses the axis texts: *12:00 – 13:00*.
+- **Highlight, pins and sync:** [`period_highlight`](General-Settings#option-period_highlight) shades the whole period, from one hour label to the next on an hourly chart. A crosshair pin names its period in the pinned header, and with two pins the header names both. [`tooltip_sync`](General-Settings#option-tooltip_sync) sends a time inside the hovered period, so synced cards land in the same period. Brush zoom works on the axis as drawn, and a selection covers whole periods: the bars under its two ends stay whole.
+- **What stays the same:** the values, the CSV export, extrema and record times and the state row keep the start of the period. `group_by: interval` and `raw` keep their bars centered, `month` and `year` bars on equal-width slots already fill them, and a card without a bar entity (only lines or candlesticks) is drawn as before, as are the other modes (Scatter, State Timeline, Sparkline …). Without the option nothing changes.
+
+> **Editor:** Chart Settings → **X Axis** tab → *Labels* → **Period Bars** switch, beside *Corner Radius* (shown in Timeline mode when the card has a bar entity). Switched on it writes `period_bars: true`; switched off the key is removed.
 
 </details>
 

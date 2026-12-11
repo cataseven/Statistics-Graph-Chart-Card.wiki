@@ -664,6 +664,8 @@ The X-axis automatically adapts to the `group_by` setting:
 
 In `interval` mode, midnight labels also show the date for any view longer than 12 hours.
 
+With [`period_bars: true`](General-Settings#option-period_bars) *(v2027.01.1)* the clock labels stay on the hour boundaries between the bars, while the day and week labels sit under the middle of their bar, like the month labels.
+
 These are the card's own labels, shown with the Date Format *Default*. A picked [`datetime_format`](General-Settings#option-datetime_format) (or [`x_axis_datetime_format`](General-Settings#option-x_axis_datetime_format)) prints its pattern on every one of these labels instead *(v2026.12.1)*, at midnight only its date *(v2026.12.2)* — see [Date Formats](Reference#-date-formats).
 
 </details>

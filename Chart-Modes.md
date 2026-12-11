@@ -29,11 +29,11 @@ The `chart_mode` option at the card level controls the overall visualization. Ea
 
 ### Timeline *(default)*
 
-Classic time-series chart. Entities can individually be `line`, `step`, `bar`, or `candlestick` — or, since **v4.03**, `state_strip`, a band of states drawn under the X axis (see [State Strips](#state-strips-new-in-v403)). Interval bars and candles align to clean clock boundaries and sit centered on the X-axis ticks; a `step` next to bars covers the bar of its own period from edge to edge. All Timeline-specific options (axes, grid, stacked, scroll, annotations, offset, zoom) are available.
+Classic time-series chart. Entities can individually be `line`, `step`, `bar`, or `candlestick` — or, since **v4.03**, `state_strip`, a band of states drawn under the X axis (see [State Strips](#state-strips-new-in-v403)). Interval bars and candles align to clean clock boundaries and sit centered on the X-axis ticks; a `step` next to bars covers the bar of its own period from edge to edge. With [`period_bars: true`](General-Settings#option-period_bars) *(v2027.01.1)* bars grouped by `hour`, `2h` … `24h`, `date` or `week` fill their whole period instead: the 12:00 bar runs from the 12:00 to the 13:00 label, and day and week labels move under the middle of their bar. All Timeline-specific options (axes, grid, stacked, scroll, annotations, offset, zoom) are available.
 
 ![image2](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/bar.png)
 
-**Bar corners** *(v4.03)* — bar corners are rounded automatically: up to 5 px, and never more than half the bar's width or height, so a short bar keeps its shape instead of turning into an oval. Set `bar_corner_radius` to choose the radius in pixels yourself; `0` gives square corners (negative values count as `0`). In `stacked` charts only the outer end of each stack is rounded (up to the outer segment's own height) — the segments below stay square, so a stack reads as one bar with a rounded top (or bottom, for negative stacks); a stack with a single bar series keeps all four corners. Timeline mode only; in the editor the field sits in the Chart tab, below *Bar Spacing*.
+**Bar corners** *(v4.03)* — bar corners are rounded automatically: up to 5 px, and never more than half the bar's width or height, so a short bar keeps its shape instead of turning into an oval. Set `bar_corner_radius` to choose the radius in pixels yourself; `0` gives square corners (negative values count as `0`). In `stacked` charts only the outer end of each stack is rounded (up to the outer segment's own height) — the segments below stay square, so a stack reads as one bar with a rounded top (or bottom, for negative stacks); a stack with a single bar series keeps all four corners. Timeline mode only; in the editor the field sits in the X Axis tab, below *Bar Spacing*.
 
 ```yaml
 type: custom:statistics-graph-chart-card
@@ -41,6 +41,19 @@ bar_spacing: 4
 bar_corner_radius: 0     # square corners; leave empty for automatic rounding (up to 5 px)
 entities:
   - entity: sensor.daily_energy
+    graph_type: bar
+```
+
+**Bars across their period** *(v2027.01.1)* — by default a bar is centered on the start of its period: with `group_by: hour` the 12:00 bar is centered on the 12:00 label. [`period_bars: true`](General-Settings#option-period_bars) draws it across the whole period instead, like the bars on Home Assistant's Energy dashboard: the 12:00 bar fills the space between the 12:00 and 13:00 labels, a `3h` bar spans 12:00–15:00, a `date` bar runs from midnight to midnight and a `week` bar from your first day of the week to the next. Lines and dots of the same grouping sit in the middle of their period, so a line meets its bar in the middle, and the tooltip names the period: *Oct 5, 12:00 – 13:00*. `interval` and `raw` bars stay centered; `month` bars and `year` bars on equal-width slots already fill their slot. Timeline mode only; in the editor the *Period Bars* switch sits beside *Corner Radius* in the X Axis tab, shown when the card has a bar entity.
+
+```yaml
+type: custom:statistics-graph-chart-card
+graph_start: day
+show_full_period: true
+group_by: hour
+period_bars: true        # the 12:00 bar between the 12:00 and 13:00 labels
+entities:
+  - entity: sensor.electricity_price
     graph_type: bar
 ```
 

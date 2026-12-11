@@ -103,8 +103,8 @@ x_axis_datetime_format: DD MMM      # axis labels only; "system" = the card's ow
 
 #### What stays the same
 
-- The tooltip header, the extrema labels, the record time (`show_timestamp`), a comparison's date line in the tooltip and the State Timeline tooltips print the full `datetime_format`, whatever the axis shows.
-- With [`tooltip_match_axis: true`](General-Settings#option-tooltip_match_axis) the tooltip header follows the axis instead: the axis pattern when the axis prints it, otherwise the card's own short date or time.
+- The tooltip header, the extrema labels, the record time (`show_timestamp`), a comparison's date line in the tooltip and the State Timeline tooltips print the full `datetime_format`, whatever the axis shows. With [`period_bars: true`](General-Settings#option-period_bars) *(v2027.01.1)* the tooltip header names the hovered period and prints the pattern for both of its ends (*05/10 12:00 – 05/10 13:00*); day and week periods print only the date part, and a single day only once (*05/10*). A pattern without a time prints the date once on hourly and multi-hour bars, and one without a date, such as `HH:mm`, only the start on day and week bars (*00:00*). A comparison's date line names its period the same way.
+- With [`tooltip_match_axis: true`](General-Settings#option-tooltip_match_axis) the tooltip header follows the axis instead: the axis pattern when the axis prints it, otherwise the card's own short date or time. With `period_bars` it shows the axis texts of both ends of the period (*12:00 – 13:00*).
 - The State Timeline axis, the timestamps at the edges of a zoom selection and the date picker's range label keep their own format.
 - While an `auto_scale_rules` rule is active, the rule's own `datetime_format` / `x_axis_datetime_format` take the place of the card-level ones — see [Custom Scale Rules](#-auto-scale-points) below.
 

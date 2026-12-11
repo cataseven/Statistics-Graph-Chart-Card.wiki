@@ -175,7 +175,7 @@ entities:
 
 - Off by default. Enable with `period_highlight: true`.
 - `period_highlight_color` accepts any CSS color (hex, rgba, name) or variable. You can also set the `--sgc-period-highlight-color` CSS variable from a theme or `card_mod`. Leave it empty for a subtle theme grey.
-- The band follows the hovered period, so it lines up exactly with the bar group beneath it.
+- The band follows the hovered period, so it lines up exactly with the bar group beneath it. With [`period_bars: true`](General-Settings#option-period_bars) *(v2027.01.1)* it covers the whole period, from one hour label to the next on an hourly chart.
 - Works whether or not `show_tooltip` is enabled — turn the tooltip off and you still get the period band on hover.
 - In the visual editor it lives in the **Tooltip** section.
 - Available in Timeline mode (bar and line charts).
