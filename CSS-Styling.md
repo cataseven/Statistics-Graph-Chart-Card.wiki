@@ -90,7 +90,7 @@ card_mod:
 | **Mode-specific** | | |
 | `.sgc-stl-cell` | State Timeline | One state segment in the timeline. Round corners, color, or per-state styling go here. |
 | `.sgc-ann-label` | Annotations | Every annotation caption, further qualified by `.sgc-ann-threshold-label`, `.sgc-ann-band-label`, `.sgc-ann-span-label`, `.sgc-ann-event-label`. Useful because in v3.32 label opacity is derived proportionally from the annotation's `opacity` — target these classes (or use `label_opacity`) to override it. |
-| `.sgc-ann-threshold` / `.sgc-ann-band` / `.sgc-ann-span` / `.sgc-ann-event` | Annotations | The annotation shapes themselves, drawn into `.sgc-annotations-bg` / `.sgc-annotations-fg`. |
+| `.sgc-ann-threshold` / `.sgc-ann-band` / `.sgc-ann-span` / `.sgc-ann-event` | Annotations | The annotation shapes themselves, drawn into `.sgc-annotations-bg` / `.sgc-annotations-fg`. A span with `under` is drawn inside the `.sgc-series` group of the entity it names and also has the class `.sgc-ann-under` *(v2027.01.1)*. |
 | `.sgc-extrema` | Min/Max labels | The `<g>` holding all floating Min/Max value labels on bars / data points. |
 | `.sgc-dp-wrap` / `.sgc-dp-bar` | Date picker bar | `.sgc-dp-wrap` is the slot in the card; `.sgc-dp-bar` is the bar itself (variants `.dp-split` — navigator and shortcuts in different zones; this bar wraps onto a second row when they do not fit — and `.dp-center-stacked`). Inner parts include `.sgc-dp-nav`, `.sgc-dp-label`, `.sgc-dp-modes`, `.sgc-dp-preset`, `.sgc-dp-panel`. |
 | `.sgc-ip-wrap` / `.sgc-ip` / `.sgc-ip-btn` | Interval picker | `.sgc-ip-wrap` is the slot, `.sgc-ip` the row (with `.align-left` / `.align-center` / `.align-right`), `.sgc-ip-btn` each quick-select button (`.active` on the selected one). |

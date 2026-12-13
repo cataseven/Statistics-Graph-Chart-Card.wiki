@@ -31,7 +31,7 @@ Click and drag on any Timeline mode graph to zoom into a specific time range. No
 - **Progressive zoom** — zoom again within an already-zoomed view to drill deeper into spikes or anomalies
 - **Touch support** — works on mobile: long-press, then drag to select; once zoomed, a one-finger drag pans the window *(v4.03)* — with a mouse, **Shift + drag** *(v4.09)*; see [Mouse & Touch Behavior](#mouse--touch-behavior)
 - **Minimum 15px selection** — prevents accidental zoom from regular clicks or taps
-- **Time formatting** — selection labels show time only for ranges under 24H, date + time for longer ranges
+- **Time formatting** — selection labels show the date and the time, for example *10/12 11:00*
 - **Interval picker aware** — changing the time range via the interval picker resets any active zoom and fetches fresh data
 
 
@@ -311,7 +311,7 @@ annotations:
 | `threshold` | Horizontal dashed line at a fixed value, entity state, or entity attribute |
 | `band` | Horizontal shaded band between `value` and `value_end`. Both accept numbers, entity IDs, or `entity.attribute` paths |
 | `event` | Vertical marker — entity-driven (at each transition into a state or attribute value) or manual (fixed timestamp) |
-| `span` | Vertical shaded band — entity-driven (duration in a specific state or attribute value) or manual (fixed start/end timestamps) |
+| `span` | Vertical shaded band — entity-driven (duration in a specific state or attribute value) or manual (fixed start/end timestamps). With `under` it fills only the [area under a line](#area-under-a-line) *(v2027.01.1)* |
 
 An entity-driven `span` stops at *now* *(v4.03)*: the current state is never shaded into the future, even with `show_full_period: true` (see [Show Full Period](Time-History-and-Comparison#-show-full-period)).
 
@@ -320,7 +320,8 @@ An entity-driven `span` stops at *now* *(v4.03)*: the current state is never sha
 | `entity` | event, span | Entity whose history drives the annotation |
 | `state` | event, span | The state to match — or, with `attribute`, the attribute value to match. Default: `on`. Numbers compare numerically, so `100` also matches `100.0` |
 | `attribute` | event, span | Match one of the entity's attributes instead of its state, e.g. `percentage`. Dots reach nested attributes (`hvac_action`, `forecast.0.condition`) *(v4.03)* |
-| `opacity` | All types | Prominence of the annotation (0–1) — fill for bands/spans, stroke for thresholds/events, **and its label** *(v3.32)*. Default: 0.15 for bands/spans, 1 for thresholds/events |
+| `under` | span | *(v2027.01.1)* Fill only the area under the line of one entity, or part of its bars, instead of the full height of the chart. Takes the ID of an entity on this card, `entity.attribute`, the name shown on the card, or `true` for the first entity drawn. Default: none (full height). See [Area under a line](#area-under-a-line) |
+| `opacity` | All types | Prominence of the annotation (0–1) — fill for bands/spans, stroke for thresholds/events, **and its label** *(v3.32)*. Default: 0.15 for bands/spans, 0.5 for spans with `under` *(v2027.01.1)*, 1 for thresholds/events |
 | `label_opacity` | All types | Opacity of the label only (0–1), overriding whatever `opacity` would give it. Default: none *(v3.32)* |
 | `show_values` | threshold, band | Show numeric values alongside the label. Default: true |
 | `label` | All types | Text label displayed on the annotation |
@@ -332,7 +333,7 @@ An entity-driven `span` stops at *now* *(v4.03)*: the current state is never sha
 | `line_style` | threshold, event | `solid`, `dashed` or `dotted`. Default: `dashed` for thresholds, `dotted` for events |
 | `y_axis` | threshold, band | Set to `secondary` to position the annotation against the secondary Y axis |
 
-> The editor's annotation rows expose **Type**, **Source/Value** (for entity-driven events and spans: **Entity**, **Attribute** and **State**), **Label**, **Color**, **Opacity** and **Show Values**. The remaining options — `label_opacity`, `label_color`, `label_font_size`, `label_position`, `line_width`, `line_style` and `y_axis` — are YAML only.
+> The editor's annotation rows expose **Type**, **Source/Value** (for entity-driven events and spans: **Entity**, **Attribute** and **State**), **Fill Under** for time spans *(v2027.01.1)*, **Label**, **Color**, **Opacity** and **Show Values**. The remaining options — `label_opacity`, `label_color`, `label_font_size`, `label_position`, `line_width`, `line_style` and `y_axis` — are YAML only.
 
 Threshold and band values accept: `22.5` (number), `sensor.x` (entity state), `sensor.x.attribute` (entity attribute with nested path support).
 
@@ -405,6 +406,72 @@ annotations:
 ```
 
 Numbers compare numerically (`100` matches `100.0`), everything else compares as text. Nested attributes are reached with dots (`forecast.0.condition`). The card asks Home Assistant for the full attribute history of that entity, including updates that changed only the attribute, so a speed change while the fan stays `on` is seen. In the editor, switch the row to the Entity source and fill **Entity**, **Attribute** and **State**.
+
+<a id="area-under-a-line"></a>
+
+**Area under a line** *(v2027.01.1)* — a time span colors the full height of the chart. Add `under` with an entity of the card, and it colors only the area under the line of that entity. Home Assistant's own history shows a thermostat this way: orange under the temperature while it is heating. `state` takes one value, so heating and cooling are two annotations under the same line:
+
+```yaml
+type: custom:statistics-graph-chart-card
+card_header: Living Room
+hours_to_show: 24
+points_per_hour: 12            # one value every 5 minutes
+lower_bound: 15                # a few degrees below your lowest temperature
+entities:
+  - entity: sensor.living_room_temperature
+    name: Temperature
+    graph_type: step
+    show_fill: false           # only the heating and cooling times are filled
+    color: "#90a4ae"
+annotations:
+  - type: span
+    entity: climate.living_room
+    attribute: hvac_action     # what the thermostat is doing
+    state: heating
+    under: sensor.living_room_temperature
+    color: "#ff9800"           # orange while heating
+  - type: span
+    entity: climate.living_room
+    attribute: hvac_action
+    state: cooling
+    under: sensor.living_room_temperature
+    color: "#2196f3"           # blue while cooling
+```
+
+It works with bars too. Here the electricity price turns green while the car is charging:
+
+```yaml
+type: custom:statistics-graph-chart-card
+card_header: Electricity Price
+graph_start: day
+show_full_period: true
+group_by: hour
+lower_bound: "~0"              # bars from zero, so that cheap hours stay visible
+entities:
+  - entity: sensor.electricity_price
+    name: Price
+    graph_type: bar
+    decimals: 3
+    color: "#90a4ae"
+annotations:
+  - type: span
+    entity: binary_sensor.car_charging
+    state: "on"
+    under: sensor.electricity_price
+    color: "#2ecc71"           # green while the car is charging
+```
+
+- **What `under` takes:** the ID of an entity on this card, its `statistic_id`, or the name shown on the card. If the card shows several attributes of one entity, add the attribute: `climate.living_room.current_temperature`. `true` means the first entity drawn. If an entity is on the card more than once, its first drawn line or bars count.
+- **Lines, areas and steps:** the color fills the area from the line down to the bottom of the chart, or to the zero line if the chart shows it, also with [`show_fill: false`](Entity-Settings#option-show_fill). For values below zero, such as a freezer's, it fills the area above the line, up to the zero line or to the top of the chart. In a stack only the layer of that entity is colored.
+- **Bars:** every bar stands for its own period, so on an hourly chart a span that starts at 01:30 colors the right half of the 01:00 bar. The colored part shows when, not how much. In a stack only the segment of that entity is colored.
+- **Height of the area:** the axis does not start at zero by itself. A [`lower_bound`](General-Settings#option-lower_bound) a few degrees below the lowest temperature gives the area its height; for values below zero it is an [`upper_bound`](General-Settings#option-upper_bound) a few degrees above the highest one.
+- **The look of Home Assistant's history** comes from `graph_type: step`, `show_fill: false` and `points_per_hour: 12`, as in the first example. With `group_by: raw` the line would end at the last change of the sensor.
+- **Color and label:** `opacity` is 0.5 unless you set it. `color`, `label` and a manual `start` / `end` work as for every span, and the label stays at the top of the chart. The label fades only when `opacity` is below 0.15, as on every span; `label_opacity` sets its strength directly.
+- **Several lines:** list the colored entity first, or give it a lower [`z_index`](Entity-Settings#option-z_index), so that its color does not cover the other lines.
+- **Hidden entities:** while the entity is not drawn (hidden in the legend, `show_graph: false`, `enabled: false`, on another [chart page](Layout-and-Appearance#-chart-pages), or without data), its spans are not drawn either. If `under` names something that is not on the card, or an entity drawn as a state strip or as candlesticks, the span keeps the full height.
+- **More ideas:** the battery level while it is charging, the humidity while the fan runs, CO₂ while a window is open, the price in the cheap hours, or your holiday with a fixed `start` and `end`.
+
+> **Editor:** Chart Settings → **Overlay** tab → *Annotations* → an annotation of the type *Time span* → **Fill Under**, beside *Source*: *Full height* or an entity of the card. If the same entity is on the card twice, give the second row a name to see it in the list; rows with an attribute are listed anyway.
 
 **Opacity** — control the prominence of each annotation with the `opacity` option (0–1). Applies to all types: fill opacity for bands and spans, stroke opacity for threshold lines and event markers, **and the annotation's label** *(v3.32)* — so a faded annotation fades as a whole instead of keeping a solid caption on top.
 

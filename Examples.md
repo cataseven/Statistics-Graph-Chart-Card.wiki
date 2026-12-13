@@ -85,14 +85,14 @@ entities:
 ```yaml
 type: custom:statistics-graph-chart-card
 card_header: Energy Today
+group_by: hour
 entities:
   - entity: sensor.daily_energy
     name: Consumption
     graph_type: bar
     color: "#2ecc71"
     show_in_legend: true
-    aggregate_func: sum
-    group_by: hour
+    aggregate_func: change
 ```
 
 `show_in_legend: true` prints the stats row; choose which numbers with `legend_stats` — any combination of `min`, `avg`, `max`, `last`, `sum` and, new in v3.32, `live` (the entity's state right now, whatever period the chart shows); add `unit` *(v4.09)* to print the unit after each value.
@@ -163,22 +163,25 @@ On bar charts, hovering a bar shades the background of the entire period under t
 
 ```yaml
 type: custom:statistics-graph-chart-card
+hours_to_show: 168
 period_highlight: true
 period_highlight_color: rgba(128,128,128,0.3)   # optional; empty = subtle theme grey
-graph_type: bar
 group_by: date
 entities:
-  - sensor.garage_temp
-  - sensor.kids_room_temp
-  - sensor.living_room_temp
+  - entity: sensor.garage_temp
+    graph_type: bar
+  - entity: sensor.kids_room_temp
+    graph_type: bar
+  - entity: sensor.living_room_temp
+    graph_type: bar
 ```
 
 - Off by default. Enable with `period_highlight: true`.
 - `period_highlight_color` accepts any CSS color (hex, rgba, name) or variable. You can also set the `--sgc-period-highlight-color` CSS variable from a theme or `card_mod`. Leave it empty for a subtle theme grey.
-- The band follows the hovered period, so it lines up exactly with the bar group beneath it. With [`period_bars: true`](General-Settings#option-period_bars) *(v2027.01.1)* it covers the whole period, from one hour label to the next on an hourly chart.
+- The band follows the hovered period, so it lines up exactly with the bar group beneath it. On an hourly chart it runs from one hour label to the next, like the [bars](Layout-and-Appearance#-period-bars) *(v2027.01.1)*.
 - Works whether or not `show_tooltip` is enabled — turn the tooltip off and you still get the period band on hover.
 - In the visual editor it lives in the **Tooltip** section.
-- Available in Timeline mode (bar and line charts).
+- Available in Timeline mode, on charts with bars.
 
 ---
 
@@ -591,6 +594,7 @@ annotations:
 - The same works for an `event` marker — `attribute: hvac_action` with `state: heating` on a `climate.` entity puts a marker at every heating start.
 - The card asks Home Assistant for the full attribute history of that entity, including updates that changed only the attribute, so a speed change while the fan stays `on` is seen.
 - An entity-driven span ends at *now* — it is never drawn into the future, even with `show_full_period: true`.
+- The span colors the full height of the chart. Add `under: sensor.wetroom_humidity` to it *(v2027.01.1)*, and it colors only the area under the humidity line: see [Area under a line](Zoom-Export-and-Tools#area-under-a-line).
 - In the editor, entity-driven annotation rows have **Entity**, **Attribute** and **State** fields. All annotation types and options: [Annotations](Zoom-Export-and-Tools#-annotations).
 
 ---

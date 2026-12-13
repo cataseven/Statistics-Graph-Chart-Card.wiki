@@ -33,6 +33,7 @@ The complete [Examples](Examples) page contains ready-to-use YAML. Use this inde
 - [State Map for non-numeric entities](Examples#-state-map--non-numeric-entities)
 - [State strip under a temperature curve](Examples#-state-strip-under-a-temperature-curve-v403) *(v4.03)*
 - [Span annotation from a fan attribute](Examples#-span-annotation-from-a-fan-attribute-v403) *(v4.03)*
+- [Color the area under a line while a device runs](Zoom-Export-and-Tools#area-under-a-line) *(v2027.01.1)*
 - [Dynamic graph hours](Examples#-dynamic-graph-hours)
 - [Sparse data and points per hour](Examples#-sparse-data-with-points-per-hour)
 

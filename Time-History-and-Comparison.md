@@ -365,8 +365,8 @@ Place the card on the same dashboard as an Energy date picker. When the user sel
 |---|---|---|
 | **Today** | 00:00 → current time | ✅ Active — graph updates in real time |
 | **Yesterday** | 00:00 → 23:59 | ❌ Paused — historical data is frozen |
-| **This week** | Monday 00:00 → current time | ✅ Active |
-| **Last week** | Monday 00:00 → Sunday 23:59 | ❌ Paused |
+| **This week** | First day of your week, 00:00 → current time | ✅ Active |
+| **Last week** | First to last day of your week, 00:00 → 23:59 | ❌ Paused |
 | **This month** | 1st 00:00 → current time | ✅ Active |
 | **Custom range** | Start → End (clamped to now if end is in the future) | Depends on whether end is today |
 
@@ -406,7 +406,7 @@ Chart Settings → **Calendar** tab → *Date Navigation* → **Energy Date Sync
 <summary><strong>📅 Show Full Period</strong></summary>
 <a id="-show-full-period"></a>
 
-Extends the X-axis to cover a complete calendar period, leaving empty space after the current time. A dashed vertical "now" line marks where live data ends. On a card that mixes bars and a line grouped by `hour`, `date` or `week`, the now line walks through the running bar and the line's point for that period is drawn on the bar's centre, like every completed period; with multi-hour grouping (`2h` … `24h`) the line's points sit on their bars the same way, while the now line keeps showing the exact time (beside bars from an attribute array or the solar forecast it walks through the running bar) *(v4.09)*. Beside a step that covers its bars and goes on past now, such as a price list, the now line walks through the running bar too, also with the default grouping *(v2026.12.2)*.
+Extends the X-axis to cover a complete calendar period, leaving empty space after the current time. A dashed vertical "now" line marks where live data ends. On a chart with bars grouped by `hour`, `2h` … `24h`, `date` or `week` the now line stands at the exact time, inside the running [bar](Layout-and-Appearance#-period-bars) *(v2027.01.1)*, and a line's point for that period is drawn on the bar's centre, like every completed period *(v4.09)*. Beside a step that covers its bars and goes on past now, such as a price list, the now line walks through the running bar too, also with the default grouping *(v2026.12.2)*.
 
 ```yaml
 graph_start_hour: 0
@@ -419,7 +419,7 @@ The end of the period is determined by `graph_start`:
 | `graph_start` | X-axis extends to |
 |---------------|-------------------|
 | off | End of today (next midnight) |
-| `week` | End of week (next Monday 00:00) |
+| `week` | End of week (next first day of your week, 00:00) |
 | `month` | End of month (1st of next month) |
 | `year` | End of year (Jan 1st next year) |
 | any value + [`graph_span`](General-Settings#option-graph_span) | End of the span *(v2027.01.1)* |
@@ -541,7 +541,7 @@ When `graph_start` is set, `hours_to_show` is ignored — the calendar period di
 
 | Value | Behavior |
 |-------|----------|
-| `week` | Start from Monday 00:00 |
+| `week` | Start from the first day of your week, 00:00 |
 | `month` | Start from the 1st of the month |
 | `year` | Start from January 1st, or from the day set with [`year_start_month`](General-Settings#option-year_start_month) and [`year_start_day`](General-Settings#option-year_start_day) |
 
@@ -657,14 +657,14 @@ x_grid_opacity: 0.3
 
 The X-axis automatically adapts to the `group_by` setting:
 
-- **Week** — Ticks on Mondays: "3 Mar", "10 Mar"
+- **Week** — Ticks on the first day of your week: "3 Mar", "10 Mar"
 - **Month** — Ticks on the 1st: "Jan", "Feb" (with year when spanning multiple years)
-- **Date** — Daily ticks: "3 Mar", "4 Mar"
+- **Date** — Daily ticks with the weekday: "3 Tue", "4 Wed"; on charts of 30 days and more the day of the month, with the month on the first label and where a new month begins: "3 Mar", "8", "13"
 - **Hour** — Hourly ticks; midnight shows date instead of "00:00"
 
 In `interval` mode, midnight labels also show the date for any view longer than 12 hours.
 
-With [`period_bars: true`](General-Settings#option-period_bars) *(v2027.01.1)* the clock labels stay on the hour boundaries between the bars, while the day and week labels sit under the middle of their bar, like the month labels.
+On a chart with hourly, multi-hour, daily or weekly [bars](Layout-and-Appearance#-period-bars) the clock labels stay on the hour boundaries between the bars, while the day and week labels sit under the middle of their bar, like the month labels *(v2027.01.1)*.
 
 These are the card's own labels, shown with the Date Format *Default*. A picked [`datetime_format`](General-Settings#option-datetime_format) (or [`x_axis_datetime_format`](General-Settings#option-x_axis_datetime_format)) prints its pattern on every one of these labels instead *(v2026.12.1)*, at midnight only its date *(v2026.12.2)* — see [Date Formats](Reference#-date-formats).
 
@@ -681,7 +681,7 @@ Everything week-shaped on the card follows Home Assistant's **"First day of the 
 
 - **Weekly buckets** — `group_by: week` buckets start on your configured weekday
 - **Date picker** — the Week view's window and the calendar popup's day grid both start on that day
-- **X-axis ticks** — weekly tick marks (automatic weekly labels and `x_axis_interval: 1w`) land on that weekday
+- **X-axis ticks** — weekly tick marks (automatic weekly labels and `x_axis_interval: 1w`) land on that weekday; under weekly [bars](Layout-and-Appearance#-period-bars) they sit in the middle of the bar that starts on that day *(v2027.01.1)*
 - **Box Plot** — weekly box buckets align to the same boundary
 
 **Automatic** (the setting's default) derives the first day from your language, exactly like the rest of HA — Monday for most European locales, Sunday for `en-US`.
@@ -931,8 +931,8 @@ entities:
 - A main entity with its own `offset` compares against the previous period of its **shifted** window.
 - *(v4.03)* In week and month views (one point per day or week) a ghost whose last bucket is complete is drawn flat to the end of that bucket, so the comparison reaches the right edge of the chart — see [Show Full Period](#-show-full-period). The extension is drawing only; tooltips, statistics and exports ignore it.
 - Clicking the entity in the legend or its state row toggles the main series and its ghosts **together**.
-- *(improved in v3.28)* Under `stacked: true`, ghosts stack **with each other** — the previous period appears as its own faded stacked column next to the current one (one ghost stack per comparison entry, honoring `stack_group` and the main entity's own [`stacked`](Entity-Settings#option-stacked) override *(v4.07)*). Ghosts never stack onto the current period and stay excluded from the tooltip's grand Total.
-- *(new in v3.28)* With stacked comparisons the tooltip also shows the **previous period's stack total** — e.g. *"Aktuell Total (previous period)"*, fully translated — and the current stack's Total row carries a Δ% against it.
+- *(improved in v3.28)* Under `stacked: true`, ghosts stack **with each other** — the previous period appears as its own faded stacked column next to the current one (one ghost stack per comparison entry, honoring `stack_group` and the main entity's own [`stacked`](Entity-Settings#option-stacked) override *(v4.07)*). Ghosts never stack onto the current period and stay excluded from the tooltip's grand Total, so one entity with its comparison has no Total row.
+- *(new in v3.28)* With stacked comparisons the tooltip also shows the **previous period's stack total**, fully translated, together with the total of the stack itself. A named stack reads *"Home Total"*, with a Δ% against the earlier period, and *"Home Total (yesterday)"*; a stack without a name reads *"Total"* and *"Total (yesterday)"*. The two rows appear as soon as one of the two stacks lists at least two values. [`tooltip_stacked_total: false`](General-Settings#option-tooltip_stacked_total) hides the stack totals; for a stack without a name, [`show_tooltip_total: false`](General-Settings#option-show_tooltip_total) hides both rows.
 - Ghost values go through **exactly the same aggregation pipeline** as the main entity (`aggregate_func`, `points_per_hour`, `group_by`, transforms) — the comparison is truly like-for-like.
 - Works in the **Timeline** and **State Timeline** chart modes. Ignored for `candlestick`, `fixed_value`, and `data_attribute` entities, and in sparkline mode.
 

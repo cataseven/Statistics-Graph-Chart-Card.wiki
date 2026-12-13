@@ -619,7 +619,7 @@ By default, the time field is parsed as an ISO date string. Set `data_time_unit`
 
 | Unit | Range | Behavior |
 |---|---|---|
-| `iso` (default) | string / epoch ms | `new Date(t)` — existing behavior |
+| `iso` (default) | string / epoch ms | `new Date(t)`; a date without a time, such as `2026-12-10`, is that day in your time zone *(v2027.01.1)* |
 | `epoch_seconds` | number | Unix timestamp in seconds |
 | `epoch_ms` | number | Unix timestamp in milliseconds |
 | `month_of_year` | 1..12 | First day of that month in `data_time_year` (default: current year) |
@@ -634,7 +634,7 @@ Example — a sensor exposing monthly yield expectations as `[{Month: 1, Expecta
 type: custom:statistics-graph-chart-card
 group_by: month
 graph_start: year
-hours_to_show: 8760
+show_full_period: true
 entities:
   - entity: sensor.sma_month_yield_expectation
     data_attribute: Expectation
@@ -679,8 +679,7 @@ Day view — hourly forecast next to the real production:
 type: custom:statistics-graph-chart-card
 graph_start: day
 show_full_period: true
-group_by: hour            # one bar per hour
-period_bars: true         # each bar between its two hour labels
+group_by: hour            # one bar per hour, between its two hour labels
 show_legend: true
 entities:
   - entity: sensor.pv_energy_today
@@ -693,7 +692,7 @@ entities:
     line_style: dashed
 ```
 
-`group_by: hour` gives one production bar per hour, and [`period_bars: true`](General-Settings#option-period_bars) *(v2027.01.1)* draws each bar between its two hour labels, as on the Energy dashboard: the forecast point sits in the middle of its bar and the tooltip names the hour (*Oct 5, 12:00 – 13:00*). Forecast rows between the full hours, such as Forecast.Solar's at sunrise and sunset, are added to their hour, as on the Energy dashboard.
+`group_by: hour` gives one production bar per hour, drawn between its two hour labels as on the Energy dashboard *(v2027.01.1)* (see [Period Bars](Layout-and-Appearance#-period-bars)): the forecast point sits in the middle of its bar and the tooltip names the hour (*Oct 5, 12:00 – 13:00*). Forecast rows between the full hours, such as Forecast.Solar's at sunrise and sunset, are added to their hour, as on the Energy dashboard.
 
 Week view — one bar per day, one source only:
 
@@ -770,6 +769,23 @@ entities:
 ```
 
 You can mix external statistics with regular entities on the same card.
+
+### Deleted or replaced entities
+
+Home Assistant keeps the long-term statistics of an entity after you delete it. Put its old entity ID into `statistic_id` to show them, for example next to the sensor that replaced it:
+
+```yaml
+type: custom:statistics-graph-chart-card
+hours_to_show: 2880
+group_by: date
+entities:
+  - statistic_id: sensor.old_temperature   # deleted entity
+    name: Living room (old)
+  - entity: sensor.new_temperature
+    name: Living room
+```
+
+This works for sensors that had a `state_class`; other sensors have no long-term statistics. You find the old IDs under Developer Tools → Statistics. Do not use *Fix issue* there for an entity you still want to see: it offers to delete the old data.
 
 ### How it works
 
