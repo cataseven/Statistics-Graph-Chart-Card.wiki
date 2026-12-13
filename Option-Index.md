@@ -120,7 +120,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 
 | Option | Scope | Section | Type | Default |
 |---|---|---|---|---|
-| [`fill_opacity`](Entity-Settings#option-fill_opacity) | Entity | [Colors](Entity-Settings#colors) | number | `0.4` |
+| [`fill_opacity`](Entity-Settings#option-fill_opacity) | Entity | [Colors](Entity-Settings#colors) | number | `0.4`, bars `0.85` |
 | [`fixed_value`](Entity-Settings#option-fixed_value) | Entity | [Advanced](Entity-Settings#advanced) | boolean | `false` |
 | [`forecast_horizon`](Entity-Settings#option-forecast_horizon) | Entity | [Advanced](Entity-Settings#advanced) | number | `null` |
 | [`fullscreen_button`](General-Settings#option-fullscreen_button) *(v2026.12.1)* | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
