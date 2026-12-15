@@ -178,7 +178,7 @@ entities:
 
 - Off by default. Enable with `period_highlight: true`.
 - `period_highlight_color` accepts any CSS color (hex, rgba, name) or variable. You can also set the `--sgc-period-highlight-color` CSS variable from a theme or `card_mod`. Leave it empty for a subtle theme grey.
-- The band follows the hovered period, so it lines up exactly with the bar group beneath it. On an hourly chart it runs from one hour label to the next, like the [bars](Layout-and-Appearance#-period-bars) *(v2027.01.1)*.
+- The band follows the hovered period, so it lines up exactly with the bar group beneath it. On an hourly chart it runs from one hour label to the next, like the [bars](Layout-and-Appearance#-period-bars) *(v2026.12.3)*.
 - Works whether or not `show_tooltip` is enabled — turn the tooltip off and you still get the period band on hover.
 - In the visual editor it lives in the **Tooltip** section.
 - Available in Timeline mode, on charts with bars.
@@ -594,7 +594,7 @@ annotations:
 - The same works for an `event` marker — `attribute: hvac_action` with `state: heating` on a `climate.` entity puts a marker at every heating start.
 - The card asks Home Assistant for the full attribute history of that entity, including updates that changed only the attribute, so a speed change while the fan stays `on` is seen.
 - An entity-driven span ends at *now* — it is never drawn into the future, even with `show_full_period: true`.
-- The span colors the full height of the chart. Add `under: sensor.wetroom_humidity` to it *(v2027.01.1)*, and it colors only the area under the humidity line: see [Area under a line](Zoom-Export-and-Tools#area-under-a-line).
+- The span colors the full height of the chart. Add `under: sensor.wetroom_humidity` to it *(v2026.12.3)*, and it colors only the area under the humidity line: see [Area under a line](Zoom-Export-and-Tools#area-under-a-line).
 - In the editor, entity-driven annotation rows have **Entity**, **Attribute** and **State** fields. All annotation types and options: [Annotations](Zoom-Export-and-Tools#-annotations).
 
 ---

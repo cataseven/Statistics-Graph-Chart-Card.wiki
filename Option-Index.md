@@ -137,7 +137,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`gradient`](Entity-Settings#option-gradient) | Entity | [Colors](Entity-Settings#colors) | boolean | `true` |
 | [`graph_end_hour`](General-Settings#option-graph_end_hour) | General Settings | [Calendar](General-Settings#calendar) | number / entity | `null` |
 | [`graph_group`](Entity-Settings#option-graph_group) *(v4.08)* | Entity | [Graph](Entity-Settings#graph) | string | `null` |
-| [`graph_span`](General-Settings#option-graph_span) *(v2027.01.1)* | General Settings | [Calendar](General-Settings#calendar) | string | `null` |
+| [`graph_span`](General-Settings#option-graph_span) *(v2026.12.3)* | General Settings | [Calendar](General-Settings#calendar) | string | `null` |
 | [`graph_start`](General-Settings#option-graph_start) | General Settings | [Calendar](General-Settings#calendar) | string | `null` |
 | [`graph_start_hour`](General-Settings#option-graph_start_hour) | General Settings | [Calendar](General-Settings#calendar) | number / entity | `null` |
 | [`graph_type`](Entity-Settings#option-graph_type) | Entity | [Graph](Entity-Settings#graph) | string | `"line"` |
@@ -217,7 +217,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 
 | Option | Scope | Section | Type | Default |
 |---|---|---|---|---|
-| [`period_bars`](General-Settings#option-period_bars) *(v2027.01.1)* | General Settings | [Chart](General-Settings#chart) | boolean | `true` |
+| [`period_bars`](General-Settings#option-period_bars) *(v2026.12.3)* | General Settings | [Chart](General-Settings#chart) | boolean | `true` |
 | [`period_highlight`](General-Settings#option-period_highlight) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |
 | [`period_highlight_color`](General-Settings#option-period_highlight_color) | General Settings | [Chart](General-Settings#chart) | string | `null` |
 | [`pie_3d`](General-Settings#option-pie_3d) | General Settings | [Chart](General-Settings#chart) | boolean | `false` |

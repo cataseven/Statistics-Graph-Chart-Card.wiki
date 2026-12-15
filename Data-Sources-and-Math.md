@@ -619,7 +619,7 @@ By default, the time field is parsed as an ISO date string. Set `data_time_unit`
 
 | Unit | Range | Behavior |
 |---|---|---|
-| `iso` (default) | string / epoch ms | `new Date(t)`; a date without a time, such as `2026-12-10`, is that day in your time zone *(v2027.01.1)* |
+| `iso` (default) | string / epoch ms | `new Date(t)`; a date without a time, such as `2026-12-10`, is that day in your time zone *(v2026.12.3)* |
 | `epoch_seconds` | number | Unix timestamp in seconds |
 | `epoch_ms` | number | Unix timestamp in milliseconds |
 | `month_of_year` | 1..12 | First day of that month in `data_time_year` (default: current year) |
@@ -692,7 +692,7 @@ entities:
     line_style: dashed
 ```
 
-`group_by: hour` gives one production bar per hour, drawn between its two hour labels as on the Energy dashboard *(v2027.01.1)* (see [Period Bars](Layout-and-Appearance#-period-bars)): the forecast point sits in the middle of its bar and the tooltip names the hour (*Oct 5, 12:00 – 13:00*). Forecast rows between the full hours, such as Forecast.Solar's at sunrise and sunset, are added to their hour, as on the Energy dashboard.
+`group_by: hour` gives one production bar per hour, drawn between its two hour labels as on the Energy dashboard *(v2026.12.3)* (see [Period Bars](Layout-and-Appearance#-period-bars)): the forecast point sits in the middle of its bar and the tooltip names the hour (*Oct 5, 12:00 – 13:00*). Forecast rows between the full hours, such as Forecast.Solar's at sunrise and sunset, are added to their hour, as on the Energy dashboard.
 
 Week view — one bar per day, one source only:
 
@@ -796,7 +796,7 @@ This works for sensors that had a `state_class`; other sensors have no long-term
 
 ### Editor
 
-Entity → General → **Statistic ID**, below the entity picker: a searchable list of all long-term statistics *(v2027.01.1)*, with the imported ones and those of deleted entities (shown as *Entity without state*). Leave the entity picker empty and choose the statistic. You can also type an ID that is not in the list.
+Entity → General → **Statistic ID**, below the entity picker: a searchable list of all long-term statistics *(v2026.12.3)*, with the imported ones and those of deleted entities (shown as *Entity without state*). Leave the entity picker empty and choose the statistic. You can also type an ID that is not in the list.
 
 ### Finding your statistic IDs
 

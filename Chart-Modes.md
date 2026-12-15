@@ -29,7 +29,7 @@ The `chart_mode` option at the card level controls the overall visualization. Ea
 
 ### Timeline *(default)*
 
-Classic time-series chart. Entities can individually be `line`, `step`, `bar`, or `candlestick` — or, since **v4.03**, `state_strip`, a band of states drawn under the X axis (see [State Strips](#state-strips-new-in-v403)). Bars grouped by `hour`, `2h` … `24h`, `date` or `week` fill their whole [period](General-Settings#option-period_bars) *(v2027.01.1)*: the 12:00 bar runs from the 12:00 to the 13:00 label, and day and week labels sit under the middle of their bar. Interval bars and candles align to clean clock boundaries and sit centered on the X-axis ticks; a `step` next to bars covers the bar of its own period from edge to edge. All Timeline-specific options (axes, grid, stacked, scroll, annotations, offset, zoom) are available.
+Classic time-series chart. Entities can individually be `line`, `step`, `bar`, or `candlestick` — or, since **v4.03**, `state_strip`, a band of states drawn under the X axis (see [State Strips](#state-strips-new-in-v403)). Bars grouped by `hour`, `2h` … `24h`, `date` or `week` fill their whole [period](General-Settings#option-period_bars) *(v2026.12.3)*: the 12:00 bar runs from the 12:00 to the 13:00 label, and day and week labels sit under the middle of their bar. Interval bars and candles align to clean clock boundaries and sit centered on the X-axis ticks; a `step` next to bars covers the bar of its own period from edge to edge. All Timeline-specific options (axes, grid, stacked, scroll, annotations, offset, zoom) are available.
 
 ![image2](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/bar.png)
 
@@ -44,7 +44,7 @@ entities:
     graph_type: bar
 ```
 
-**Bars across their period** *(v2027.01.1)* — a bar fills the whole period it stands for, like the bars on Home Assistant's Energy dashboard: with `group_by: hour` the 12:00 bar fills the space between the 12:00 and 13:00 labels, a `3h` bar spans 12:00–15:00, a `date` bar runs from midnight to midnight and a `week` bar from your first day of the week to the next. This needs no setting. Lines and dots of the same grouping sit in the middle of their period, so a line meets its bar in the middle, and the tooltip names the period: *Oct 5, 12:00 – 13:00*. `interval` and `raw` bars are centered on their start time; month and year bars fill their month or year. If you prefer the 12:00 bar on the 12:00 label, add [`period_bars: false`](General-Settings#option-period_bars) to the YAML of the card: hourly, multi-hour, daily and weekly bars are then centered on the start of their period. Timeline mode only. More in [Period Bars](Layout-and-Appearance#-period-bars).
+**Bars across their period** *(v2026.12.3)* — a bar fills the whole period it stands for, like the bars on Home Assistant's Energy dashboard: with `group_by: hour` the 12:00 bar fills the space between the 12:00 and 13:00 labels, a `3h` bar spans 12:00–15:00, a `date` bar runs from midnight to midnight and a `week` bar from your first day of the week to the next. This needs no setting. Lines and dots of the same grouping sit in the middle of their period, so a line meets its bar in the middle, and the tooltip names the period: *Oct 5, 12:00 – 13:00*. `interval` and `raw` bars are centered on their start time; month and year bars fill their month or year. If you prefer the 12:00 bar on the 12:00 label, add [`period_bars: false`](General-Settings#option-period_bars) to the YAML of the card: hourly, multi-hour, daily and weekly bars are then centered on the start of their period. Timeline mode only. More in [Period Bars](Layout-and-Appearance#-period-bars).
 
 ```yaml
 type: custom:statistics-graph-chart-card
@@ -64,7 +64,7 @@ Set `graph_type: candlestick` on any entity to draw it as trading-style candles 
 - **Wick** — the thin line spanning the bucket's high (max) and low (min)
 - **Color** — green when the value rose over the bucket (close ≥ open), red when it fell
 
-Hovering a candle shows its Open / High / Low / Close in the tooltip. Candles align to clean clock intervals (e.g. :00 / :15 / :30) and stay centered on the matching X-axis tick, so they don't drift as time advances. On a card that also has bars grouped by `hour`, `2h` … `24h`, `date` or `week`, the candles stand inside their [period](Layout-and-Appearance#-period-bars), beside the bars *(v2027.01.1)*.
+Hovering a candle shows its Open / High / Low / Close in the tooltip. Candles align to clean clock intervals (e.g. :00 / :15 / :30) and stay centered on the matching X-axis tick, so they don't drift as time advances. On a card that also has bars grouped by `hour`, `2h` … `24h`, `date` or `week`, the candles stand inside their [period](Layout-and-Appearance#-period-bars), beside the bars *(v2026.12.3)*.
 
 **Custom colors:** the green/red defaults can be overridden with the entity's existing [Rise/Fall Colors](Reference#-risefall-colors) feature — turn it on and the **Rising** color paints up candles while the **Falling** color paints down candles. No separate candlestick color options are needed.
 

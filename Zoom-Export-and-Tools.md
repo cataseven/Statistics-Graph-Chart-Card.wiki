@@ -311,7 +311,7 @@ annotations:
 | `threshold` | Horizontal dashed line at a fixed value, entity state, or entity attribute |
 | `band` | Horizontal shaded band between `value` and `value_end`. Both accept numbers, entity IDs, or `entity.attribute` paths |
 | `event` | Vertical marker — entity-driven (at each transition into a state or attribute value) or manual (fixed timestamp) |
-| `span` | Vertical shaded band — entity-driven (duration in a specific state or attribute value) or manual (fixed start/end timestamps). With `under` it fills only the [area under a line](#area-under-a-line) *(v2027.01.1)* |
+| `span` | Vertical shaded band — entity-driven (duration in a specific state or attribute value) or manual (fixed start/end timestamps). With `under` it fills only the [area under a line](#area-under-a-line) *(v2026.12.3)* |
 
 An entity-driven `span` stops at *now* *(v4.03)*: the current state is never shaded into the future, even with `show_full_period: true` (see [Show Full Period](Time-History-and-Comparison#-show-full-period)).
 
@@ -320,8 +320,8 @@ An entity-driven `span` stops at *now* *(v4.03)*: the current state is never sha
 | `entity` | event, span | Entity whose history drives the annotation |
 | `state` | event, span | The state to match — or, with `attribute`, the attribute value to match. Default: `on`. Numbers compare numerically, so `100` also matches `100.0` |
 | `attribute` | event, span | Match one of the entity's attributes instead of its state, e.g. `percentage`. Dots reach nested attributes (`hvac_action`, `forecast.0.condition`) *(v4.03)* |
-| `under` | span | *(v2027.01.1)* Fill only the area under the line of one entity, or part of its bars, instead of the full height of the chart. Takes the ID of an entity on this card, `entity.attribute`, the name shown on the card, or `true` for the first entity drawn. Default: none (full height). See [Area under a line](#area-under-a-line) |
-| `opacity` | All types | Prominence of the annotation (0–1) — fill for bands/spans, stroke for thresholds/events, **and its label** *(v3.32)*. Default: 0.15 for bands/spans, 0.5 for spans with `under` *(v2027.01.1)*, 1 for thresholds/events |
+| `under` | span | *(v2026.12.3)* Fill only the area under the line of one entity, or part of its bars, instead of the full height of the chart. Takes the ID of an entity on this card, `entity.attribute`, the name shown on the card, or `true` for the first entity drawn. Default: none (full height). See [Area under a line](#area-under-a-line) |
+| `opacity` | All types | Prominence of the annotation (0–1) — fill for bands/spans, stroke for thresholds/events, **and its label** *(v3.32)*. Default: 0.15 for bands/spans, 0.5 for spans with `under` *(v2026.12.3)*, 1 for thresholds/events |
 | `label_opacity` | All types | Opacity of the label only (0–1), overriding whatever `opacity` would give it. Default: none *(v3.32)* |
 | `show_values` | threshold, band | Show numeric values alongside the label. Default: true |
 | `label` | All types | Text label displayed on the annotation |
@@ -333,7 +333,7 @@ An entity-driven `span` stops at *now* *(v4.03)*: the current state is never sha
 | `line_style` | threshold, event | `solid`, `dashed` or `dotted`. Default: `dashed` for thresholds, `dotted` for events |
 | `y_axis` | threshold, band | Set to `secondary` to position the annotation against the secondary Y axis |
 
-> The editor's annotation rows expose **Type**, **Source/Value** (for entity-driven events and spans: **Entity**, **Attribute** and **State**), **Fill Under** for time spans *(v2027.01.1)*, **Label**, **Color**, **Opacity** and **Show Values**. The remaining options — `label_opacity`, `label_color`, `label_font_size`, `label_position`, `line_width`, `line_style` and `y_axis` — are YAML only.
+> The editor's annotation rows expose **Type**, **Source/Value** (for entity-driven events and spans: **Entity**, **Attribute** and **State**), **Fill Under** for time spans *(v2026.12.3)*, **Label**, **Color**, **Opacity** and **Show Values**. The remaining options — `label_opacity`, `label_color`, `label_font_size`, `label_position`, `line_width`, `line_style` and `y_axis` — are YAML only.
 
 Threshold and band values accept: `22.5` (number), `sensor.x` (entity state), `sensor.x.attribute` (entity attribute with nested path support).
 
@@ -409,7 +409,7 @@ Numbers compare numerically (`100` matches `100.0`), everything else compares as
 
 <a id="area-under-a-line"></a>
 
-**Area under a line** *(v2027.01.1)* — a time span colors the full height of the chart. Add `under` with an entity of the card, and it colors only the area under the line of that entity. Home Assistant's own history shows a thermostat this way: orange under the temperature while it is heating. `state` takes one value, so heating and cooling are two annotations under the same line:
+**Area under a line** *(v2026.12.3)* — a time span colors the full height of the chart. Add `under` with an entity of the card, and it colors only the area under the line of that entity. Home Assistant's own history shows a thermostat this way: orange under the temperature while it is heating. `state` takes one value, so heating and cooling are two annotations under the same line:
 
 ```yaml
 type: custom:statistics-graph-chart-card

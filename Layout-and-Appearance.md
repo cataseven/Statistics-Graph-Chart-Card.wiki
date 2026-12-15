@@ -318,7 +318,7 @@ When used with **line or area charts** (not just bars), the fill correctly stops
 </details>
 
 <details>
-<summary><strong>📊 Period Bars</strong> <em>(v2027.01.1)</em></summary>
+<summary><strong>📊 Period Bars</strong> <em>(v2026.12.3)</em></summary>
 <a id="-period-bars"></a>
 
 Bars fill the whole period they stand for, like the bars on Home Assistant's Energy dashboard: with `group_by: hour` the 12:00 bar stands between the 12:00 and 13:00 labels, and the tooltip names that hour. This works without any setting when the card is grouped by hour, several hours, day or week (month and year bars fill their month or year anyway):

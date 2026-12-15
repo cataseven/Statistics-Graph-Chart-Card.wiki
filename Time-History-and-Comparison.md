@@ -406,7 +406,7 @@ Chart Settings → **Calendar** tab → *Date Navigation* → **Energy Date Sync
 <summary><strong>📅 Show Full Period</strong></summary>
 <a id="-show-full-period"></a>
 
-Extends the X-axis to cover a complete calendar period, leaving empty space after the current time. A dashed vertical "now" line marks where live data ends. On a chart with bars grouped by `hour`, `2h` … `24h`, `date` or `week` the now line stands at the exact time, inside the running [bar](Layout-and-Appearance#-period-bars) *(v2027.01.1)*, and a line's point for that period is drawn on the bar's centre, like every completed period *(v4.09)*. Beside a step that covers its bars and goes on past now, such as a price list, the now line walks through the running bar too, also with the default grouping *(v2026.12.2)*.
+Extends the X-axis to cover a complete calendar period, leaving empty space after the current time. A dashed vertical "now" line marks where live data ends. On a chart with bars grouped by `hour`, `2h` … `24h`, `date` or `week` the now line stands at the exact time, inside the running [bar](Layout-and-Appearance#-period-bars) *(v2026.12.3)*, and a line's point for that period is drawn on the bar's centre, like every completed period *(v4.09)*. Beside a step that covers its bars and goes on past now, such as a price list, the now line walks through the running bar too, also with the default grouping *(v2026.12.2)*.
 
 ```yaml
 graph_start_hour: 0
@@ -422,7 +422,7 @@ The end of the period is determined by `graph_start`:
 | `week` | End of week (next first day of your week, 00:00) |
 | `month` | End of month (1st of next month) |
 | `year` | End of year (Jan 1st next year) |
-| any value + [`graph_span`](General-Settings#option-graph_span) | End of the span *(v2027.01.1)* |
+| any value + [`graph_span`](General-Settings#option-graph_span) | End of the span *(v2026.12.3)* |
 
 ### What ends at *now* *(v4.03)*
 
@@ -545,7 +545,7 @@ When `graph_start` is set, `hours_to_show` is ignored — the calendar period di
 | `month` | Start from the 1st of the month |
 | `year` | Start from January 1st, or from the day set with [`year_start_month`](General-Settings#option-year_start_month) and [`year_start_day`](General-Settings#option-year_start_day) |
 
-[`graph_span`](General-Settings#option-graph_span) sets how long the window runs from that start, for example today and tomorrow *(v2027.01.1)*: see [Graph Span](#graph-span-today-and-tomorrow-in-one-chart-v2027011).
+[`graph_span`](General-Settings#option-graph_span) sets how long the window runs from that start, for example today and tomorrow *(v2026.12.3)*: see [Graph Span](#graph-span-today-and-tomorrow-in-one-chart-v2026123).
 
 > **Editor:** Chart Settings → **Calendar** tab → *Time Window* → *Graph Start*
 
@@ -597,7 +597,7 @@ entities:
     unit: c/kWh
 ```
 
-### Graph Span: today and tomorrow in one chart *(v2027.01.1)*
+### Graph Span: today and tomorrow in one chart *(v2026.12.3)*
 
 [`graph_start`](General-Settings#option-graph_start) snaps the start of the window to a calendar boundary, and [`graph_span`](General-Settings#option-graph_span) sets how long the window runs from there. Today and tomorrow, from 00:00 to 24:00, in one chart:
 
@@ -664,7 +664,7 @@ The X-axis automatically adapts to the `group_by` setting:
 
 In `interval` mode, midnight labels also show the date for any view longer than 12 hours.
 
-On a chart with hourly, multi-hour, daily or weekly [bars](Layout-and-Appearance#-period-bars) the clock labels stay on the hour boundaries between the bars, while the day and week labels sit under the middle of their bar, like the month labels *(v2027.01.1)*.
+On a chart with hourly, multi-hour, daily or weekly [bars](Layout-and-Appearance#-period-bars) the clock labels stay on the hour boundaries between the bars, while the day and week labels sit under the middle of their bar, like the month labels *(v2026.12.3)*.
 
 These are the card's own labels, shown with the Date Format *Default*. A picked [`datetime_format`](General-Settings#option-datetime_format) (or [`x_axis_datetime_format`](General-Settings#option-x_axis_datetime_format)) prints its pattern on every one of these labels instead *(v2026.12.1)*, at midnight only its date *(v2026.12.2)* — see [Date Formats](Reference#-date-formats).
 
@@ -681,7 +681,7 @@ Everything week-shaped on the card follows Home Assistant's **"First day of the 
 
 - **Weekly buckets** — `group_by: week` buckets start on your configured weekday
 - **Date picker** — the Week view's window and the calendar popup's day grid both start on that day
-- **X-axis ticks** — weekly tick marks (automatic weekly labels and `x_axis_interval: 1w`) land on that weekday; under weekly [bars](Layout-and-Appearance#-period-bars) they sit in the middle of the bar that starts on that day *(v2027.01.1)*
+- **X-axis ticks** — weekly tick marks (automatic weekly labels and `x_axis_interval: 1w`) land on that weekday; under weekly [bars](Layout-and-Appearance#-period-bars) they sit in the middle of the bar that starts on that day *(v2026.12.3)*
 - **Box Plot** — weekly box buckets align to the same boundary
 
 **Automatic** (the setting's default) derives the first day from your language, exactly like the rest of HA — Monday for most European locales, Sunday for `en-US`.
@@ -794,7 +794,7 @@ entities:
 
 | Value | Ghost shows |
 |---|---|
-| `previous_period` | The window immediately before the visible one (a 24h view compares against the 24h before it; with [`graph_span`](General-Settings#option-graph_span) the span before *(v2027.01.1)*) |
+| `previous_period` | The window immediately before the visible one (a 24h view compares against the 24h before it; with [`graph_span`](General-Settings#option-graph_span) the span before *(v2026.12.3)*) |
 | `yesterday` | Same window, one day earlier — same wall-clock time, so a daylight-saving change does not slide the ghost |
 | `last_week` | Same window, one week earlier — same wall-clock time |
 | `last_month` | Same window, one month earlier |
