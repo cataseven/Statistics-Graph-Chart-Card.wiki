@@ -796,9 +796,11 @@ This works for sensors that had a `state_class`; other sensors have no long-term
 
 ### Editor
 
-Entity → General → **Statistic ID** input field (monospace, below the entity picker). Set the entity picker to empty and fill in the statistic ID.
+Entity → General → **Statistic ID**, below the entity picker: a searchable list of all long-term statistics *(v2027.01.1)*, with the imported ones and those of deleted entities (shown as *Entity without state*). Leave the entity picker empty and choose the statistic. You can also type an ID that is not in the list.
 
 ### Finding your statistic IDs
+
+The **Statistic ID** list in the editor shows them all. For YAML:
 
 1. Go to **Developer Tools → Statistics** in HA
 2. Search for the integration name (e.g. "gazpar")
