@@ -165,7 +165,7 @@ The "Add Entity" button automatically hides when the chart mode's limit is reach
 | Chart Mode | Max Entities | Notes |
 |---|---|---|
 | Timeline | Unlimited | Mix line, step, bar freely |
-| Scatter | 2 | Entities labeled **X** and **Y** in the editor |
+| Scatter | Unlimited (at least 2) | The first is **X**, the others **Y** with one common unit *(v2026.12.4)* |
 | Pie / Ranking | Unlimited | Each entity = one slice / bar |
 | Radial Bar | Unlimited | Each entity = one concentric ring |
 | Polar Area | Unlimited | Each entity = one equal-angle slice |

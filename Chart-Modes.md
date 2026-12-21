@@ -136,7 +136,7 @@ While the helper is on the strips, their legend entries, state-row items and too
 
 ### Scatter
 
-Plots the first entity on the X axis and the second on the Y axis to reveal correlations. Exactly 2 entities required.
+Plots the first entity on the X axis and the second on the Y axis to reveal correlations. Add more entities to compare several of them against the same X entity *(v2026.12.4)*.
 
 ![Scatter Example](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/scatter-example.png)
 
@@ -151,7 +151,23 @@ entities:
 
 Points are matched by timestamp (5-minute tolerance). Older dots are faded, newer dots are vivid. X/Y axes show entity value ranges, not time.
 
-The points take the `color` and `point_size` of the second entity, the one on the Y axis *(v2026.12.4)*; if only the first entity has a color, they use that one. A dashed trend line shows the overall direction; hide it with `scatter_trend_line: false` *(v2026.12.4)*, in the editor *Trend Line* next to *Grid* in the Chart tab.
+**Several Y entities** *(v2026.12.4)*: every entity after the first is drawn over the same axes with its own color, trend line and tooltip, for example the daily runtime of a heat pump and of its auxiliary heater against the outdoor temperature:
+
+```yaml
+chart_mode: scatter
+hours_to_show: 2160            # 90 days
+group_by: date                 # one point per day
+entities:
+  - entity: sensor.outdoor_temperature       # X
+  - entity: sensor.heat_pump_runtime         # Y
+    color: "#ff9800"
+  - entity: sensor.aux_heat_runtime          # Y
+    color: "#4caf50"
+```
+
+All Y entities share one axis, so they need the same unit. An entity with another unit than the first Y entity is not drawn; the editor marks it *Not drawn*.
+
+The points take the `color` and `point_size` of their Y entity *(v2026.12.4)*; with a single Y entity that has no color, they use the color of the X entity. A dashed trend line shows the overall direction; hide it with `scatter_trend_line: false` *(v2026.12.4)*, in the editor *Trend Line* next to *Grid* in the Chart tab.
 
 ### Pie Chart
 
