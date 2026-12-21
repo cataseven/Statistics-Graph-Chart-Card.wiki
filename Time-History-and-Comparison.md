@@ -462,9 +462,11 @@ Visualize data over weeks, months, and years with calendar-aware grouping and na
 
 ```yaml
 group_by: week
-graph_start: month         # this month's weeks
-aggregate_func: change     # consumption per week
-graph_type: bar
+graph_start: month               # this month's weeks
+entities:
+  - entity: sensor.energy_total
+    graph_type: bar
+    aggregate_func: change       # consumption per week
 ```
 
 ```yaml
@@ -474,9 +476,11 @@ graph_start: year          # start from Jan 1
 
 ```yaml
 group_by: year
-hours_to_show: 87600       # ~10 years
-aggregate_func: change     # annual consumption
-graph_type: bar
+hours_to_show: 87600             # ~10 years
+entities:
+  - entity: sensor.energy_total
+    graph_type: bar
+    aggregate_func: change       # annual consumption
 ```
 
 When `group_by` is set to `date`, `week`, `month`, or `year`, the card fetches data using native HA statistics periods (`period: 'day'`, `'week'`, `'month'`). Year mode fetches monthly data and aggregates client-side. This enables Home Assistant's native `change` column for counters (a `change` series on a sensor without that column — `state_class: measurement` — reads hourly rows instead, like `diff`, `max`, `first` and `last` on such sensors *(v4.06)*) and bypasses the database retention limit — you can display a full year of data even if your recorder purge is set to 10 days.
