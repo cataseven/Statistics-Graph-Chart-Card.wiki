@@ -39,7 +39,7 @@ Graph type, lines and fills, points, extrema, averages, range bands, labels, lay
 | <a id="option-show_line"></a>`show_line` | boolean | `true` | Show the line edge. Timeline mode only. |
 | <a id="option-show_range_band"></a>`show_range_band` | boolean | `false` | Draw a min/max shaded band behind the line showing the value range within each aggregation bucket. The line shows the average while the band shows how much the value fluctuated. See [Range Band](Data-Sources-and-Math#-range-band). Timeline mode only. |
 | <a id="option-show_points"></a>`show_points` | boolean | `false` | Show a dot at each data point. Timeline mode only. |
-| <a id="option-point_size"></a>`point_size` | number | auto | Radius of the data point dots in pixels (0.5–20). Leave unset for automatic sizing based on `line_width`. Also sets the dot size in scatter and radar modes (via YAML; in scatter, set it on the first entity — the one that styles the dots). In the editor the field appears under the **Data Points** toggle when it is enabled. *(v3.29)* |
+| <a id="option-point_size"></a>`point_size` | number | auto | Radius of the data point dots in pixels (0.5–20). Leave unset for automatic sizing based on `line_width`. Also sets the dot size in scatter and radar modes (via YAML; in scatter, set it on the second entity, the one on the Y axis *(v2026.12.4)*). In the editor the field appears under the **Data Points** toggle when it is enabled. *(v3.29)* |
 | <a id="option-smooth"></a>`smooth` | boolean | `true` | Bezier curve smoothing. Timeline mode only. |
 | <a id="option-line_width"></a>`line_width` | number | `2.5` | Line thickness in pixels. Timeline mode only. |
 | <a id="option-line_style"></a>`line_style` | string | `solid` | Line type: `solid`, `dashed`, `dotted`. |

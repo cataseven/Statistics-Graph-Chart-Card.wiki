@@ -151,6 +151,8 @@ entities:
 
 Points are matched by timestamp (5-minute tolerance). Older dots are faded, newer dots are vivid. X/Y axes show entity value ranges, not time.
 
+The points take the `color` and `point_size` of the second entity, the one on the Y axis *(v2026.12.4)*; if only the first entity has a color, they use that one. A dashed trend line shows the overall direction; hide it with `scatter_trend_line: false` *(v2026.12.4)*, in the editor *Trend Line* next to *Grid* in the Chart tab.
+
 ### Pie Chart
 
 Centered chart showing proportional shares. Slice labels show the actual value with the unit (or percentage in Ranking mode).

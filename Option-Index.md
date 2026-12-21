@@ -255,6 +255,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 
 | Option | Scope | Section | Type | Default |
 |---|---|---|---|---|
+| [`scatter_trend_line`](General-Settings#option-scatter_trend_line) | General Settings | [Chart](General-Settings#chart) | boolean | `true` |
 | [`scroll_mode`](General-Settings#option-scroll_mode) | General Settings | [Chart](General-Settings#chart) | string | `"scrollbar"` |
 | [`scroll_sync`](General-Settings#option-scroll_sync) | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
 | [`scroll_sync_group`](General-Settings#option-scroll_sync_group) | General Settings | [Overlay](General-Settings#overlay) | string | `null` |
