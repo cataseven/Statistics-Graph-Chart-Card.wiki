@@ -42,7 +42,27 @@ An entity-level `data_source` overrides the card-level one; entities without the
 
 ### How `avg` differs between the two sources
 
-On raw history — cards of 24 hours or less, `data_source: history`, and date-picker day views — a bucket's `avg`, `mean` and `median` are computed over the readings recorded inside that bucket, each reading counting once. Home Assistant records a sensor only when its value changes, so a value held for 59 minutes and then changed once has no reading inside that hour's bucket: the hour shows the new reading only. Long-term statistics are summarised by Home Assistant with every value weighted by how long it was valid, so the same hour on a statistics-fed card — a window over 24 hours, a calendar grouping, `data_source: statistics`, or a sensor that fell back to statistics for a refresh — shows the time-weighted value, close to the held one. Sensors that report at a steady pace give the same number either way; sensors that change rarely can show a different average when a card crosses the 24-hour switch, and the legend's Avg follows the plotted buckets. This is the convention most history-based cards share. Set `data_source: statistics` on the card or entity if you want Home Assistant's time-weighted means on every window.
+On raw history — cards of 24 hours or less, `data_source: history`, and date-picker day views — a bucket's `avg`, `mean` and `median` are computed over the readings recorded inside that bucket, each reading counting once. Home Assistant records a sensor only when its value changes, so a value held for 59 minutes and then changed once has no reading inside that hour's bucket: the hour shows the new reading only. Long-term statistics are summarised by Home Assistant with every value weighted by how long it was valid, so the same hour on a statistics-fed card — a window over 24 hours, a calendar grouping, `data_source: statistics`, or a sensor that fell back to statistics for a refresh — shows the time-weighted value, close to the held one. Sensors that report at a steady pace give the same number either way; sensors that change rarely can show a different average when a card crosses the 24-hour switch, and the legend's Avg follows the plotted buckets. This is the convention most history-based cards share. Set `data_source: statistics` on the card or entity if you want Home Assistant's time-weighted means on every window, or `aggregate_func: time_weighted_avg` for the same kind of average from raw history.
+
+### `time_weighted_avg`: the average by time
+
+*(v2026.12.4)* With `aggregate_func: time_weighted_avg` every value counts for as long as it lasted. A pump that takes 1 kW for 45 minutes and 3 kW for 15 minutes reports two readings in that hour: `avg` gives 2 kW, `time_weighted_avg` gives 1.5 kW.
+
+```yaml
+type: custom:statistics-graph-chart-card
+group_by: hour
+data_source: history
+entities:
+  - entity: sensor.pump_power
+    aggregate_func: time_weighted_avg
+    graph_type: bar
+```
+
+- **Time without a value does not count.** If the sensor was `unavailable` for 20 minutes, the hour is the average of the other 40. A period with no value at all keeps the last one, or stays empty with [`break_on_null: true`](Entity-Settings#option-break_on_null).
+- **The current period ends now.** The running hour or day is averaged over the time that has passed.
+- **One number for the whole period:** Pie, Polar Area, Radial Bar, Ranking, Radar and Waterfall, the *Avg* of the legend and `primary_state_as: avg` are weighted by time too, so a short last bucket does not count as much as a full one.
+- **Long-term statistics** are averaged by time already. When the card reads statistics (more than 24 hours, a calendar `group_by` with a sensor that has them, or `data_source: statistics`), `time_weighted_avg` and `avg` are the same.
+- With `group_by: raw` nothing is averaged, so it changes nothing.
 
 Raw history is requested over the WebSocket connection, the same way Home Assistant's own history cards fetch it; only a Home Assistant build too old to know that command falls back to the REST history API. *(v4.03)*
 
@@ -109,7 +129,9 @@ Chart Settings → **Overlay** tab → *Card Overlays* → **Points/Hour Picker*
 <summary><strong>🧲 Raw Grouping (group_by: raw)</strong></summary>
 <a id="-raw-grouping-group_by-raw"></a>
 
-`group_by: raw` turns bucketing off entirely: every recorded sample is drawn at its exact timestamp, with no averaging and no resampling — `points_per_hour` is ignored.
+`group_by: raw` turns bucketing off entirely: every recorded sample is drawn at its exact timestamp, with no averaging and no resampling — `points_per_hour` is ignored. It works for steps and for lines.
+
+**More than 24 hours:** with the source on `auto` the card reads 5-minute or hourly statistics there, as in every other grouping. Add `data_source: history` to see every recorded change; Home Assistant keeps them for about 10 days.
 
 ```yaml
 type: custom:statistics-graph-chart-card
@@ -132,7 +154,15 @@ entities:
 
 ### Editor
 
-The Group By dropdown offers **"Raw (no grouping)"** whenever at least one entity uses `graph_type: step` — and always when the config already contains `group_by: raw`.
+The Group By dropdown offers **"Raw (no grouping)"** whenever at least one entity is a step or, in a Timeline chart, a line *(v2026.12.4)* — and always when the config already contains `group_by: raw`.
+
+### The end of the line and outages
+
+*(v2026.12.4)* Home Assistant records a sensor only when it changes, so the last recorded value is still valid:
+
+- **The line runs to the end of the chart**, or to now. [`carry_forward_ms`](Entity-Settings#option-carry_forward_ms) sets a limit: `3600000` ends the line one hour after the last change.
+- **Outages:** by default the line runs through the time in which the sensor was `unavailable`. With [`break_on_null: true`](Entity-Settings#option-break_on_null) it stops when the sensor drops out and goes on when it comes back.
+- The added end is only drawn. Statistics in the legend and the CSV export contain the recorded values only.
 
 </details>
 

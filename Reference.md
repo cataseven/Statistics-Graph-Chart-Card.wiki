@@ -21,6 +21,7 @@ Controls how raw data points within each time bucket (interval / hour / date / w
 | Value | Formula | Best for |
 |-------|---------|----------|
 | `avg` *(default)* | Σ(values) ÷ count — the mean of the readings recorded inside the bucket, each reading counting once however long it stayed valid. Buckets built from long-term statistics (windows over 24 hours, calendar groupings, `data_source: statistics`, a sensor that fell back to statistics) average Home Assistant's period means, which are weighted by time — see [Data Sources and Math](Data-Sources-and-Math#how-avg-differs-between-the-two-sources) | Smooth lines for measurement sensors (temperature, power, humidity) |
+| `time_weighted_avg` *(v2026.12.4)* | Σ(value × how long it was valid) ÷ known time in the bucket. A value counts until the next change, also across the edges of the buckets; time in which the sensor was `unavailable` or `unknown` does not count | The true average of sensors that report only when they change: power, setpoints. With 0 and 1 from a [state map](#-state-map) it is the share of time a device was on, from 0 to 1. See [Data Sources and Math](Data-Sources-and-Math#time_weighted_avg-the-average-by-time) |
 | `min` | Lowest value in the bucket | Coldest temperature, minimum pressure, etc. |
 | `max` | Highest value in the bucket | Peak temperature, max demand |
 | `first` | Value at the start of the bucket (earliest) | Opening price, state at midnight |
