@@ -160,8 +160,10 @@ group_by: date                 # one point per day
 entities:
   - entity: sensor.outdoor_temperature       # X
   - entity: sensor.heat_pump_runtime         # Y
+    aggregate_func: max                      # the total of a day, for a sensor that counts up during the day
     color: "#ff9800"
   - entity: sensor.aux_heat_runtime          # Y
+    aggregate_func: max
     color: "#4caf50"
 ```
 
