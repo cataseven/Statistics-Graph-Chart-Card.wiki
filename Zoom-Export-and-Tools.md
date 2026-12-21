@@ -14,7 +14,7 @@
 <summary><strong>🔍 Brush Zoom</strong></summary>
 <a id="-brush-zoom"></a>
 
-Click and drag on any Timeline mode graph to zoom into a specific time range. No configuration needed — it's always available.
+Click and drag on any Timeline mode graph to zoom into a specific time range. It is on by default; `brush_zoom: false` switches it off.
 
 ![Brush Zoom Example](https://raw.githubusercontent.com/cataseven/Statistics-Graph-Chart-Card/main/images/brush.gif)
 

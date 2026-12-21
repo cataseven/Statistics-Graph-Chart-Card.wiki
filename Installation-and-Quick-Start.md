@@ -13,12 +13,12 @@ HACS installs `translations.js` (the card's 16 interface languages) together wit
 
 ### Manual
 
-1. Download `Home Assistant - Statistics Graph Chart Card.js` and `translations.js` from the [latest release](https://github.com/cataseven/Statistics-Graph-Chart-Card/releases/latest)
+1. Download `statistics-graph-chart-card.js` and `translations.js` from the [latest release](https://github.com/cataseven/Statistics-Graph-Chart-Card/releases/latest)
 2. Copy both to `/config/www/` — the card loads `translations.js` from the folder it sits in; without it the card works, but its labels stay in English
 3. Add the resource in **Settings → Dashboards → Resources** (the card file only — `translations.js` needs no resource entry):
 
 ```yaml
-url: /local/Home Assistant - Statistics Graph Chart Card.js
+url: /local/statistics-graph-chart-card.js
 type: module
 ```
 

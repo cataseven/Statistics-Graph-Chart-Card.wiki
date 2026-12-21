@@ -33,6 +33,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`battery_entity`](General-Settings#option-battery_entity) | General Settings | [Overlay](General-Settings#overlay) | string | `null` |
 | [`battery_low_threshold`](General-Settings#option-battery_low_threshold) | General Settings | [Overlay](General-Settings#overlay) | string/number | `20` |
 | [`break_on_null`](Entity-Settings#option-break_on_null) | Entity | [Graph](Entity-Settings#graph) | boolean | `false` |
+| [`brush_zoom`](General-Settings#option-brush_zoom) | General Settings | [Overlay](General-Settings#overlay) | boolean | `true` |
 
 ## C
 
@@ -174,6 +175,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 
 | Option | Scope | Section | Type | Default |
 |---|---|---|---|---|
+| [`language`](General-Settings#option-language) | General Settings | [X Axis](General-Settings#x-axis) | string | `"auto"` |
 | [`legend_click_mode`](General-Settings#option-legend_click_mode) *(v2026.12.1)* | General Settings | [Chart](General-Settings#chart) | number | `1` |
 | [`legend_position`](General-Settings#option-legend_position) | General Settings | [Chart](General-Settings#chart) | string | `"center"` |
 | [`legend_stats`](Entity-Settings#option-legend_stats) | Entity | [State Row](Entity-Settings#state-row) | list | `["min","avg","max"]` |
@@ -331,14 +333,18 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | Option | Scope | Section | Type | Default |
 |---|---|---|---|---|
 | [`tap_action`](Entity-Settings#option-tap_action) | Entity | [General](Entity-Settings#general) | object | `null` |
+| [`time_zone`](General-Settings#option-time_zone) | General Settings | [X Axis](General-Settings#x-axis) | string | `"auto"` |
 | [`tooltip_match_axis`](General-Settings#option-tooltip_match_axis) | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
 | [`tooltip_name`](Entity-Settings#option-tooltip_name) | Entity | [General](Entity-Settings#general) | string | `null` |
 | [`tooltip_order`](General-Settings#option-tooltip_order) | General Settings | [Overlay](General-Settings#overlay) | string | `"default"` |
 | [`tooltip_stacked_total`](General-Settings#option-tooltip_stacked_total) | General Settings | [Overlay](General-Settings#overlay) | boolean | `true` |
 | [`tooltip_sync`](General-Settings#option-tooltip_sync) | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |
 | [`tooltip_sync_group`](General-Settings#option-tooltip_sync_group) | General Settings | [Overlay](General-Settings#overlay) | string | `null` |
+| [`trend_down_color`](Entity-Settings#option-trend_down_color) | Entity | [State Row](Entity-Settings#state-row) | string | `null` |
 | [`trend_icon_size`](Entity-Settings#option-trend_icon_size) | Entity | [State Row](Entity-Settings#state-row) | string | `null` |
 | [`trend_period_hours`](Entity-Settings#option-trend_period_hours) | Entity | [State Row](Entity-Settings#state-row) | number | `1` |
+| [`trend_stable_color`](Entity-Settings#option-trend_stable_color) | Entity | [State Row](Entity-Settings#state-row) | string | `null` |
+| [`trend_up_color`](Entity-Settings#option-trend_up_color) | Entity | [State Row](Entity-Settings#state-row) | string | `null` |
 
 ## U
 
