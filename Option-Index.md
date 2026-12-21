@@ -406,6 +406,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`y_grid_width`](General-Settings#option-y_grid_width) | General Settings | [Y Axis](General-Settings#y-axis) | number | `1` |
 | [`y2_axis_format`](General-Settings#option-y2_axis_format) | General Settings | [Y Axis](General-Settings#y-axis) | string | `null` |
 | [`y2_axis_label`](General-Settings#option-y2_axis_label) | General Settings | [Y Axis](General-Settings#y-axis) | string | `null` |
+| [`y2_axis_ticks`](General-Settings#option-y2_axis_ticks) | General Settings | [Y Axis](General-Settings#y-axis) | number | `null` |
 | [`year_start_day`](General-Settings#option-year_start_day) *(v2026.12.1)* | General Settings | [Calendar](General-Settings#calendar) | number | `null` |
 | [`year_start_month`](General-Settings#option-year_start_month) *(v4.05)* | General Settings | [Calendar](General-Settings#calendar) | number | `null` |
 

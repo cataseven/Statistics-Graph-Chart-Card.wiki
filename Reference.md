@@ -185,6 +185,28 @@ entities:
 
 This produces labels at **40, 50, 60, 70, 80, 90, 100** — similar to setting `tickAmount: 6` in Apex Charts or an interval of 10 in Excel.
 
+**Two axes with different divisions** *(v2026.12.4)* — the numbers of the right axis stand at the same heights as those of the left axis, so that both share the grid lines. If the two ranges need different steps, give the right axis its own number with `y2_axis_ticks`:
+
+```yaml
+type: custom:statistics-graph-chart-card
+show_y2_axis: true
+lower_bound: 0
+upper_bound: 24
+lower_bound_secondary: 0
+upper_bound_secondary: 60
+y_axis_round_ticks: false     # divide both ranges exactly
+y_axis_ticks: 4               # left: 0, 6, 12, 18, 24
+y2_axis_ticks: 6              # right: 0, 10, 20 … 60
+entities:
+  - entity: sensor.heat_pump_runtime
+  - entity: sensor.outdoor_temperature
+    y_axis: secondary
+```
+
+The grid lines stay with the left axis. With `y_axis_round_ticks: true` (the default) the right axis picks round numbers of its own, about as many as you ask for.
+
+> **Editor:** Chart Settings → **Y Axis** tab → **Y2 Axis Ticks**, beside *Y Axis Ticks*.
+
 ---
 
 ### ⚡ Auto Scale Points
