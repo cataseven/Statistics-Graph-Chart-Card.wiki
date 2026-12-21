@@ -62,7 +62,7 @@ Find any YAML option alphabetically. Each option links directly to its row in th
 | [`change_ignore_zero`](Entity-Settings#option-change_ignore_zero) | Entity | [Basic](Entity-Settings#basic) | boolean | `false` |
 | [`chart_align`](General-Settings#option-chart_align) | General Settings | [Card](General-Settings#card) | string | `"center"` |
 | [`chart_mode`](General-Settings#option-chart_mode) | General Settings | [Chart](General-Settings#chart) | string | `"timeline"` |
-| [`color`](Entity-Settings#option-color) | Entity | [Colors](Entity-Settings#colors) | string | `"#ff4757"` |
+| [`color`](Entity-Settings#option-color) | Entity | [Colors](Entity-Settings#colors) | string | automatic |
 | [`color_thresholds`](Entity-Settings#option-color_thresholds) | Entity | [Colors](Entity-Settings#colors) | object | `null` |
 | [`compare`](Entity-Settings#option-compare) | Entity | [Graph](Entity-Settings#graph) | string/number/object/list | `null` |
 | [`crosshair`](General-Settings#option-crosshair) *(v4.03)* | General Settings | [Overlay](General-Settings#overlay) | boolean | `false` |

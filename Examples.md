@@ -316,7 +316,7 @@ color_thresholds:
 
 ### 📈 Rise/Fall Colors
 
-Color each graph segment green when rising and red when falling — without needing to define any value thresholds. `trend_period_hours` controls how sensitive the detection is.
+Color each graph segment green when rising and red when falling — without needing to define any value thresholds. Every point is compared with the one before it; fewer points make the colors calmer.
 
 
 ```yaml
@@ -329,7 +329,6 @@ entities:
       increase: "#2ecc71"
       decrease: "#e74c3c"
       stable: "#95a5a6"
-    trend_period_hours: 2
 ```
 
 ---

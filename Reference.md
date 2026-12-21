@@ -133,10 +133,10 @@ The number of labels on the X-axis follows their width, which depends on the fon
 | `DD MMM YYYY` | 24 Jan 2026 |
 | `DD-MM-YYYY` | 24-01-2026 |
 | `MM-YYYY` | 01-2026 |
-| `ddd` | Mon (Mo / Pzt …) |
-| `dddd` | Monday |
-| `ddd DD MMM` | Mon 24 Jan |
-| `ddd DD/MM` | Mon 24/01 |
+| `ddd` | Sat (Sa / Cmt …) |
+| `dddd` | Saturday |
+| `ddd DD MMM` | Sat 24 Jan |
+| `ddd DD/MM` | Sat 24/01 |
 
 **Custom patterns** can also be written directly in YAML using these tokens: `dddd` / `ddd` (full / short weekday name, localized), `YYYY` / `YY` (year), `MMMM` / `MMM` (full / short month name, localized), `MM` (month number), `DD` (day), `HH` / `hh` (24h / 12h hour), `mm` (minute), `ss` (second), `A` / `a` (AM/PM). Month names follow the dashboard language — e.g. `MMM YY` shows *Jan 26* in English and *Jan 26* / *Jän 26* in German depending on locale.
 
@@ -163,7 +163,7 @@ Both entity-level (`lower_bound`, `upper_bound`) and card-level axis options (`l
 | `"~input_number.x"` | **Soft dynamic bound** — the helper's value is a preference, not a lock: data beyond it still expands the axis |
 | `"!input_number.x"` | **Dynamic limit** *(v2026.12.1)* — the helper's value is a limit |
 
-Card-level bounds set the baseline for the axis; entity-level bounds can further tighten or extend the range. When both are present, the most restrictive hard bound or the widest soft bound wins.
+For an edge that never moves, set the plain number on the card. In a Timeline chart a plain number on an entity is where the axis starts or ends when the values stay inside it: values beyond it, of this or another entity, still widen the axis. When several entities have a bound, the widest one counts, and a plain number on the card comes before all of them. Gauge, Radial Bar and Radar take the number of the entity as the fixed end of its scale.
 
 > **Limits *(v2026.12.1)*:** they suit values with a natural end, such as 0 and 100 % for humidity or a battery: a quiet day fills the chart, and the axis still never shows 105 %. Readings past a limit are cut off, and `min_bound_range` stays inside the limits. The two ends of an axis can have different kinds of bounds, for example `lower_bound: 0` with `upper_bound: "!100"`. A limit on an entity holds for that entity; another entity on the same axis can take the axis further. In Heatmap and Calendar charts a limit holds for the color scale, in a Scatter chart it only ends the free space around the dots, and Gauge, Radial Bar and Radar read it like the plain number. In YAML the quotes are required: an unquoted `!100` is an error.
 
@@ -275,7 +275,7 @@ auto_scale_rules:
 
 ### 📈 Rise/Fall Colors
 
-Colors each graph segment based on its slope relative to the previous point. Unlike color thresholds (which react to the value itself), rise/fall coloring reacts to *direction of change* — making it easy to spot momentum shifts at a glance. The `trend_period_hours` setting on the entity controls the smoothing window used to determine whether a segment counts as rising, falling, or stable.
+Colors each graph segment based on its slope relative to the previous point. Unlike color thresholds (which react to the value itself), rise/fall coloring reacts to *direction of change* — making it easy to spot momentum shifts at a glance. Every point is compared with the one before it, so fewer points (`points_per_hour`, `group_by`) make the colors calmer. A color you leave out is the color of the entity.
 
 ```yaml
 rise_fall_colors:
@@ -357,8 +357,9 @@ The colors adapt when you zoom, pick another period or new data arrives. One ext
 | `none` | No action *(default)* |
 | `more-info` | Open entity detail dialog |
 | `navigate` | Navigate to a dashboard path (requires `navigation_path`) |
-| `url` | Open an external URL (requires `url`) |
-| `call-service` | Call an HA service (requires `service` and optional `service_data`) |
+| `url` | Open an external URL (requires `url_path`) |
+| `toggle` | Switch the entity on or off |
+| `perform-action` | Run a Home Assistant action (requires `perform_action`, optional `target` and `data`). The older `call-service` with `service` and `service_data` works too |
 
 ---
 
