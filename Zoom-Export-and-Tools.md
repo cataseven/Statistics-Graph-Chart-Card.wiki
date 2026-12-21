@@ -321,6 +321,7 @@ An entity-driven `span` stops at *now* *(v4.03)*: the current state is never sha
 | `state` | event, span | The state to match — or, with `attribute`, the attribute value to match. Default: `on`. Numbers compare numerically, so `100` also matches `100.0` |
 | `attribute` | event, span | Match one of the entity's attributes instead of its state, e.g. `percentage`. Dots reach nested attributes (`hvac_action`, `forecast.0.condition`) *(v4.03)* |
 | `under` | span | *(v2026.12.3)* Fill only the area under the line of one entity, or part of its bars, instead of the full height of the chart. Takes the ID of an entity on this card, `entity.attribute`, the name shown on the card, or `true` for the first entity drawn. Default: none (full height). See [Area under a line](#area-under-a-line) |
+| `fill_from` | span | *(v2026.12.4)* Where the color starts: `bottom` = at the lower edge of the chart, `zero` = at the zero line. Default: `zero` with `under`, otherwise `bottom`. See [Where the color starts](#where-the-color-starts) |
 | `opacity` | All types | Prominence of the annotation (0–1) — fill for bands/spans, stroke for thresholds/events, **and its label** *(v3.32)*. Default: 0.15 for bands/spans, 0.5 for spans with `under` *(v2026.12.3)*, 1 for thresholds/events |
 | `label_opacity` | All types | Opacity of the label only (0–1), overriding whatever `opacity` would give it. Default: none *(v3.32)* |
 | `show_values` | threshold, band | Show numeric values alongside the label. Default: true |
@@ -462,7 +463,7 @@ annotations:
 ```
 
 - **What `under` takes:** the ID of an entity on this card, its `statistic_id`, or the name shown on the card. If the card shows several attributes of one entity, add the attribute: `climate.living_room.current_temperature`. `true` means the first entity drawn. If an entity is on the card more than once, its first drawn line or bars count.
-- **Lines, areas and steps:** the color fills the area from the line down to the bottom of the chart, or to the zero line if the chart shows it, also with [`show_fill: false`](Entity-Settings#option-show_fill). For values below zero, such as a freezer's, it fills the area above the line, up to the zero line or to the top of the chart. In a stack only the layer of that entity is colored.
+- **Lines, areas and steps:** the color fills the area from the line down to the bottom of the chart, or to the zero line if the chart shows it, also with [`show_fill: false`](Entity-Settings#option-show_fill). `fill_from: bottom` always fills down to the bottom: see [Where the color starts](#where-the-color-starts). For values below zero, such as a freezer's, it fills the area above the line, up to the zero line or to the top of the chart. In a stack only the layer of that entity is colored.
 - **Bars:** every bar stands for its own period, so on an hourly chart a span that starts at 01:30 colors the right half of the 01:00 bar. The colored part shows when, not how much. In a stack only the segment of that entity is colored.
 - **Height of the area:** the axis does not start at zero by itself. A [`lower_bound`](General-Settings#option-lower_bound) a few degrees below the lowest temperature gives the area its height; for values below zero it is an [`upper_bound`](General-Settings#option-upper_bound) a few degrees above the highest one.
 - **The look of Home Assistant's history** comes from `graph_type: step`, `show_fill: false` and `points_per_hour: 12`, as in the first example. `group_by: raw` instead of `points_per_hour` draws every change at its exact time.
@@ -471,7 +472,38 @@ annotations:
 - **Hidden entities:** while the entity is not drawn (hidden in the legend, `show_graph: false`, `enabled: false`, on another [chart page](Layout-and-Appearance#-chart-pages), or without data), its spans are not drawn either. If `under` names something that is not on the card, or an entity drawn as a state strip or as candlesticks, the span keeps the full height.
 - **More ideas:** the battery level while it is charging, the humidity while the fan runs, CO₂ while a window is open, the price in the cheap hours, or your holiday with a fixed `start` and `end`.
 
-> **Editor:** Chart Settings → **Overlay** tab → *Annotations* → an annotation of the type *Time span* → **Fill Under**, beside *Source*: *Full height* or an entity of the card. If the same entity is on the card twice, give the second row a name to see it in the list; rows with an attribute are listed anyway.
+> **Editor:** Chart Settings → **Overlay** tab → *Annotations* → an annotation of the type *Time span* → **Fill Under**: *Full height* or an entity of the card, and beside it **Fill From** *(v2026.12.4)*: *Bottom of the chart* or *Zero line*. If the same entity is on the card twice, give the second row a name to see it in the list; rows with an attribute are listed anyway.
+
+<a id="where-the-color-starts"></a>
+
+**Where the color starts** *(v2026.12.4)* — if the axis goes below zero, the color under a line starts at the zero line. An outdoor temperature in winter is then colored below the line on mild hours and above the line in the frost. With `fill_from: bottom` the color always starts at the lower edge of the chart:
+
+```yaml
+type: custom:statistics-graph-chart-card
+card_header: Outdoor Temperature
+hours_to_show: 48
+entities:
+  - entity: sensor.outdoor_temperature
+    name: Outside
+    show_fill: false
+annotations:
+  - type: span
+    entity: binary_sensor.heat_pump
+    state: "on"
+    under: sensor.outdoor_temperature
+    fill_from: bottom          # always from the lower edge, also below zero
+    color: "#ff9800"
+```
+
+| | `fill_from: bottom` | `fill_from: zero` |
+|---|---|---|
+| Full height (no `under`) | from the lower edge to the top *(default)* | from the zero line to the top. The part below zero stays free, for example for the bars of another entity |
+| `under` a line | from the lower edge up to the line | between the zero line and the line *(default)* |
+| `under` bars | the bar and the space below it, down to the lower edge | the bar *(default)* |
+
+- If the chart does not show zero, `zero` changes nothing: the full height stays the full height.
+- With `bottom`, an entity in a stack is colored down through the layers below it.
+- The full height takes the zero line of the left axis; `y_axis: secondary` takes the one of the right axis.
 
 **Opacity** — control the prominence of each annotation with the `opacity` option (0–1). Applies to all types: fill opacity for bands and spans, stroke opacity for threshold lines and event markers, **and the annotation's label** *(v3.32)* — so a faded annotation fades as a whole instead of keeping a solid caption on top.
 

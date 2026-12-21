@@ -215,6 +215,7 @@ Some options depend on or conflict with each other:
 | `date_picker_reset: true` *(v4.03)* | Adds a ↺ button to the date picker bar that returns to `date_picker_default_mode` (or the first visible mode) and clears any custom range. A controller shows the button by default and `false` hides it there. Calendar tab → Picker Sync → **Reset Button** |
 | `attribute` on an `event` / `span` annotation *(v4.03)* | The annotation matches that attribute's value instead of the entity's state — `state` then holds the value to match (numbers compare numerically, dots reach nested attributes). The editor's annotation row shows Entity, Attribute and State side by side. See [Annotations](Zoom-Export-and-Tools#-annotations) |
 | `under` on a `span` annotation *(v2026.12.3)* | The span fills only the area under the line of the entity named in `under`, or part of its bars, instead of the full height of the chart. While that entity is not drawn (hidden in the legend, `show_graph: false` …), the span is not drawn either. In the editor it is the **Fill Under** list of a *Time span*. See [Area under a line](Zoom-Export-and-Tools#area-under-a-line) |
+| `fill_from` on a `span` annotation *(v2026.12.4)* | The color starts at the lower edge of the chart (`bottom`) or at the zero line (`zero`). In the editor it is the **Fill From** list beside **Fill Under**. See [Where the color starts](Zoom-Export-and-Tools#where-the-color-starts) |
 
 ---
 
